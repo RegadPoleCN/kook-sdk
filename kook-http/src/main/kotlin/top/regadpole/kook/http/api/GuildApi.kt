@@ -62,34 +62,34 @@ public class GuildApi internal constructor(private val http: KookHttp) {
         )
     }
 
-    /** `GET /guild/mute/list`：麦克风与耳机两侧的静音名单。 */
+    /** `GET /guild-mute/list`：麦克风与耳机两侧的静音名单。 */
     public suspend fun muteList(guildId: String, returnType: String? = null): GuildMuteList {
         val query = buildList {
             add("guild_id" to guildId)
             if (returnType != null) add("return_type" to returnType)
         }
         return http.request(
-            http.get("/guild/mute/list", "guild-mute-list", query),
+            http.get("/guild-mute/list", "guild-mute-list", query),
             GuildMuteList.serializer(),
         )
     }
 
-    /** `POST /guild/mute/create`：闭麦/闭耳。`type` 1 麦克风、2 耳机。 */
+    /** `POST /guild-mute/create`：闭麦/闭耳。`type` 1 麦克风、2 耳机。 */
     public suspend fun muteCreate(guildId: String, userId: String, type: Int) {
         http.requestUnit(
             http.post(
-                "/guild/mute/create",
+                "/guild-mute/create",
                 "guild-mute-create",
                 http.json.bodyOf(GuildMuteRequest(guildId, userId, type)),
             )
         )
     }
 
-    /** `POST /guild/mute/delete`：解除闭麦/闭耳。 */
+    /** `POST /guild-mute/delete`：解除闭麦/闭耳。 */
     public suspend fun muteDelete(guildId: String, userId: String, type: Int) {
         http.requestUnit(
             http.post(
-                "/guild/mute/delete",
+                "/guild-mute/delete",
                 "guild-mute-delete",
                 http.json.bodyOf(GuildMuteRequest(guildId, userId, type)),
             )
