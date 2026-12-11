@@ -23,7 +23,7 @@ public final class GuildEmojiApi {
         return Bridge.blocking(cont -> delegate.list(guildId, page, pageSize, cont));
     }
 
-    public GuildEmoji create(String guildId, String emoji, String name) {
+    public GuildEmoji create(String guildId, byte[] emoji, String name) {
         return Bridge.blocking(cont -> delegate.create(guildId, emoji, name, cont));
     }
 

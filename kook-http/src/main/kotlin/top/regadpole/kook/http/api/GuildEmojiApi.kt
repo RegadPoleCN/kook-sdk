@@ -3,6 +3,8 @@ package top.regadpole.kook.http.api
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import top.regadpole.kook.http.KookHttp
+import top.regadpole.kook.http.transport.KookPart
+import top.regadpole.kook.http.transport.KookRequestBody
 import top.regadpole.kook.model.GuildEmoji
 import top.regadpole.kook.model.KookPage
 import top.regadpole.kook.serialization.FlexibleIntSerializer
@@ -20,16 +22,28 @@ public class GuildEmojiApi internal constructor(private val http: KookHttp) {
         return http.requestPage(http.get("/guild-emoji/list", "guild-emoji-list", query), GuildEmoji.serializer())
     }
 
-    /** `POST /guild-emoji/create`：上传表情。`emoji` 是 `/asset/create` 拿到的 URL。 */
-    public suspend fun create(guildId: String, emoji: String, name: String? = null): GuildEmoji =
-        http.request(
+    /**
+     * `POST /guild-emoji/create`：上传 PNG 表情。
+     *
+     * `emoji` 是 PNG 字节，服务端按 multipart binary 解析；超过 256 KB 会在客户端提前拒绝。
+     */
+    public suspend fun create(guildId: String, emoji: ByteArray, name: String? = null): GuildEmoji {
+        require(emoji.isNotEmpty()) { "emoji 不能为空" }
+        require(emoji.size <= 256 * 1024) { "emoji 不能超过 256 KB" }
+        val parts = buildList {
+            add(KookPart("guild_id", guildId.toByteArray(Charsets.UTF_8)))
+            add(KookPart("emoji", emoji, fileName = "emoji.png", contentType = "image/png"))
+            if (name != null) add(KookPart("name", name.toByteArray(Charsets.UTF_8)))
+        }
+        return http.request(
             http.post(
                 "/guild-emoji/create",
                 "guild-emoji-create",
-                http.json.bodyOf(GuildEmojiCreateRequest(guildId, emoji, name)),
+                KookRequestBody.Multipart(parts),
             ),
             GuildEmoji.serializer(),
         )
+    }
 
     /** `POST /guild-emoji/update`：重命名表情。 */
     public suspend fun update(id: String, name: String) {
@@ -49,14 +63,6 @@ public class GuildEmojiApi internal constructor(private val http: KookHttp) {
         )
     }
 }
-
-/** `POST /guild-emoji/create` 的请求体。 */
-@Serializable
-public data class GuildEmojiCreateRequest(
-    @SerialName("guild_id") public val guildId: String,
-    public val emoji: String,
-    public val name: String? = null,
-)
 
 /** `POST /guild-emoji/update` 的请求体。 */
 @Serializable
