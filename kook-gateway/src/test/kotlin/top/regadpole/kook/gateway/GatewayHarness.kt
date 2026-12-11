@@ -87,8 +87,11 @@ internal fun messageBody(id: String): String =
     "\",\"msg_id\":\"" + id + "\",\"msg_timestamp\":1,\"nonce\":\"n\",\"extra\":{}}"
 
 /** 构造一个不碰网络的 [KookClient]。 */
-internal fun fakeClient(transport: KookHttpTransport = FakeHttpTransport()): KookClient = KookClient(
-    token = "fake-token",
+internal fun fakeClient(
+    transport: KookHttpTransport = FakeHttpTransport(),
+    token: String = "fake-token",
+): KookClient = KookClient(
+    token = token,
     transport = transport,
     rateLimiter = NoopRateLimiter,
     json = KookJson,

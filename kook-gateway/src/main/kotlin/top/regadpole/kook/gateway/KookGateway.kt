@@ -21,6 +21,8 @@ import top.regadpole.kook.http.KookClient
 import top.regadpole.kook.gateway.transport.KookWsTransport
 import top.regadpole.kook.gateway.transport.OkHttpWsTransport
 import org.slf4j.LoggerFactory
+import java.net.URLEncoder
+import java.nio.charset.StandardCharsets
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.LongAdder
 
@@ -415,11 +417,16 @@ public class KookGateway(
     /**
      * 拼网关 URL。参数名是 `session_id`（下划线），以 gateway.md 的 PHP 示例为准；
      * 同文档的示意 URL 写成 `sessionId`，接收端两种都容忍。
+     *
+     * token 来自 [KookClient.http] 的 [top.regadpole.kook.http.KookHttp.token]；完整 URL
+     * 含凭据，禁止写入日志或异常 message。
      */
     private fun buildUrl(baseUrl: String, resume: Boolean): String {
         val sb = StringBuilder(baseUrl)
         sb.append(if (baseUrl.contains("?")) "&" else "?")
         sb.append("compress=").append(if (config.compression) 1 else 0)
+        sb.append("&token=")
+            .append(URLEncoder.encode(client.http.token, StandardCharsets.UTF_8))
         if (resume) {
             sb.append("&resume=1")
             sb.append("&sn=").append(snTracker.resumeSn)

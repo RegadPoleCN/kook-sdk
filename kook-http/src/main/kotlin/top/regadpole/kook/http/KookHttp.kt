@@ -34,7 +34,10 @@ import kotlin.coroutines.cancellation.CancellationException
  */
 public class KookHttp(
     public val transport: KookHttpTransport,
-    private val token: String,
+    /**
+     * Bot token。仅供鉴权头与网关拼 URL 使用，禁止写入日志、异常 message 或调试输出。
+     */
+    public val token: String,
     public val rateLimiter: RateLimiter = NoopRateLimiter,
     public val json: Json = KookJson,
     /** 429 的最大重试次数。默认 [MAX_RETRY]。 */
