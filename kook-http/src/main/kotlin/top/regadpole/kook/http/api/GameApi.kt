@@ -16,19 +16,17 @@ public class GameApi internal constructor(private val http: KookHttp) {
         return http.requestPage(http.get("/game", "game", query), Game.serializer())
     }
 
-    /** `POST /game/create`：新增游戏。 */
-    public suspend fun create(name: String, icon: String? = null) {
-        http.requestUnit(
-            http.post("/game/create", "game-create", http.json.bodyOf(GameCreateRequest(name, icon)))
-        )
-    }
+    /** `POST /game/create`：新增游戏。返回创建后的 [Game]。 */
+    public suspend fun create(name: String, icon: String? = null): Game = http.request(
+        http.post("/game/create", "game-create", http.json.bodyOf(GameCreateRequest(name, icon))),
+        Game.serializer(),
+    )
 
-    /** `POST /game/update`：改游戏。`id` 是 **integer**。 */
-    public suspend fun update(id: Int, name: String? = null, icon: String? = null) {
-        http.requestUnit(
-            http.post("/game/update", "game-update", http.json.bodyOf(GameUpdateRequest(id, name, icon)))
-        )
-    }
+    /** `POST /game/update`：改游戏。`id` 是 **integer**。返回更新后的 [Game]。 */
+    public suspend fun update(id: Int, name: String? = null, icon: String? = null): Game = http.request(
+        http.post("/game/update", "game-update", http.json.bodyOf(GameUpdateRequest(id, name, icon))),
+        Game.serializer(),
+    )
 
     /** `POST /game/delete`：删游戏。`id` 是 **integer**。 */
     public suspend fun delete(id: Int) {

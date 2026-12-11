@@ -24,18 +24,12 @@ public final class GameApi {
         return Bridge.blocking(cont -> delegate.list(type, cont));
     }
 
-    public void create(String name, String icon) {
-        Bridge.blocking(cont -> {
-            delegate.create(name, icon, cont);
-            return kotlin.Unit.INSTANCE;
-        });
+    public Game create(String name, String icon) {
+        return Bridge.blocking(cont -> delegate.create(name, icon, cont));
     }
 
-    public void update(int id, String name, String icon) {
-        Bridge.blocking(cont -> {
-            delegate.update(id, name, icon, cont);
-            return kotlin.Unit.INSTANCE;
-        });
+    public Game update(int id, String name, String icon) {
+        return Bridge.blocking(cont -> delegate.update(id, name, icon, cont));
     }
 
     public void delete(int id) {
