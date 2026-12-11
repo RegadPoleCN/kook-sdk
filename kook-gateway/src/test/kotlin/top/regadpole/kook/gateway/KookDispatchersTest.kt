@@ -1,0 +1,60 @@
+package top.regadpole.kook.gateway
+
+import kotlinx.coroutines.joinAll
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
+import java.util.concurrent.CopyOnWriteArrayList
+
+/**
+ * 执行器选择（DESIGN 15.1）。
+ *
+ * 这两条不是「能跑就行」的细节：
+ * - handler 必须跑在**虚拟线程**上。用 Dispatchers.Default 会让阻塞式 handler 把
+ *   CPU 池占满，网关读循环跟着饿死，表现为「心跳超时但 CPU 不高」。
+ * - gateway 必须是**单线程**。zlib 的 Inflater、sn 水位、写 socket 都不是线程安全的。
+ */
+internal class KookDispatchersTest {
+
+    @Test
+    fun `handler 池跑在虚拟线程上`() = runBlocking {
+        val dispatchers = KookDispatchers.defaults()
+        try {
+            val names = CopyOnWriteArrayList<String>()
+            val jobs = (1..8).map {
+                launch(dispatchers.handler) {
+                    val thread = Thread.currentThread()
+                    assertTrue(thread.isVirtual, "handler 线程必须是虚拟线程，实际 " + thread)
+                    names += thread.name
+                }
+            }
+            jobs.joinAll()
+            assertEquals(8, names.size)
+            assertTrue(names.all { it.startsWith("kook-handler-") }, "线程名 " + names)
+        } finally {
+            dispatchers.close()
+        }
+    }
+
+    @Test
+    fun `gateway 是单线程且不共享`() = runBlocking {
+        val dispatchers = KookDispatchers.defaults()
+        try {
+            val threads = CopyOnWriteArrayList<Thread>()
+            val jobs = (1..20).map {
+                launch(dispatchers.gateway) { threads += Thread.currentThread() }
+            }
+            jobs.joinAll()
+            val distinct = threads.map { it.name }.distinct()
+            assertEquals(1, distinct.size, "gateway 必须固定在一个线程上，实际 " + distinct)
+            assertEquals("kook-gateway", distinct.first())
+            assertFalse(threads.first().isVirtual, "网关线程应当是平台线程，便于 jstack 定位")
+        } finally {
+            dispatchers.close()
+        }
+    }
+}
