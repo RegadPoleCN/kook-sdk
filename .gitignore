@@ -1,0 +1,39 @@
+# ===== Gradle =====
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# ===== Kotlin =====
+.kotlin/
+
+# ===== IDE =====
+.idea/
+*.iml
+.vscode/
+out/
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+
+# ===== 本地工具产物（临时 dump，不入库） =====
+.tooling/
+.tooling-endpoints.json
+
+# ===== 本地暂存发布库 =====
+**/staging-repo/
+
+# ===== 内部方案与复查材料 =====
+/review/
+
+# ===== 自动生成产物 =====
+/ENDPOINTS.generated.md
+
+# ===== 临时文件 =====
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+*.swp
+*~
