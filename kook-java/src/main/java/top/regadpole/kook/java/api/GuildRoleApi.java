@@ -45,11 +45,8 @@ public final class GuildRoleApi {
         return Bridge.blocking(cont -> delegate.grant(guildId, userId, roleId, cont));
     }
 
-    public void revoke(String guildId, String userId, String roleId) {
-        Bridge.blocking(cont -> {
-            delegate.revoke(guildId, userId, roleId, cont);
-            return kotlin.Unit.INSTANCE;
-        });
+    public UserRoleResult revoke(String guildId, String userId, String roleId) {
+        return Bridge.blocking(cont -> delegate.revoke(guildId, userId, roleId, cont));
     }
 
 }

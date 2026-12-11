@@ -62,16 +62,16 @@ public class GuildRoleApi internal constructor(private val http: KookHttp) {
             UserRoleResult.serializer(),
         )
 
-    /** `POST /guild-role/revoke`：移除用户的角色。 */
-    public suspend fun revoke(guildId: String, userId: String, roleId: String) {
-        http.requestUnit(
+    /** `POST /guild-role/revoke`：移除用户的角色，返回变更后的角色 id 列表。 */
+    public suspend fun revoke(guildId: String, userId: String, roleId: String): UserRoleResult =
+        http.request(
             http.post(
                 "/guild-role/revoke",
                 "guild-role-revoke",
                 http.json.bodyOf(GuildRoleGrantRequest(guildId, userId, roleId)),
-            )
+            ),
+            UserRoleResult.serializer(),
         )
-    }
 }
 
 /** `POST /guild-role/create` 的请求体。 */
