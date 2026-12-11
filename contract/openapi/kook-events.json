@@ -1,0 +1,4225 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "KOOK 开放平台事件与信令契约",
+    "version": "docs-71c9cd56a",
+    "description": "从 KOOK 官方文档 docs/zh-cn/event/*.md 与 websocket.md / webhook.md 抽取的事件与信令结构，供 SDK 生成强类型事件回调。\n事件不是 HTTP 端点，因此本契约 paths 为空对象；HTTP 端点见 kook-openapi.generated.yaml。\n事件区分方式：d.type = 255 为系统事件，再用 d.extra.type 判别具体类型；d.type 为 1/2/3/4/8/9/10/12 为消息事件。\n示例来自官方文档，其中含行内注释或尾随逗号的示例已按容错规则修复，修复路径记录在每个 schema 的 x-example-parse 注解。",
+    "x-generator-version": "gen-events 1.0.0",
+    "x-source": {
+      "repo": "kaiheila/api-docs",
+      "fork": "RegadPoleCN/kook-api-docs",
+      "branch": "main",
+      "commit": "71c9cd56a86f493171e687ed3a40fe74db7452de",
+      "docsDir": "official/docs/zh-cn",
+      "eventFiles": 8,
+      "events": 41,
+      "signals": 7
+    },
+    "x-event-types": [
+      "added_block_list",
+      "added_channel",
+      "added_emoji",
+      "added_reaction",
+      "added_role",
+      "deleted_block_list",
+      "deleted_channel",
+      "deleted_guild",
+      "deleted_message",
+      "deleted_private_message",
+      "deleted_reaction",
+      "deleted_role",
+      "exited_channel",
+      "exited_guild",
+      "guild_member_offline",
+      "guild_member_online",
+      "joined_channel",
+      "joined_guild",
+      "message_btn_click",
+      "pinned_message",
+      "private_added_reaction",
+      "private_deleted_reaction",
+      "removed_emoji",
+      "self_exited_guild",
+      "self_joined_guild",
+      "unpinned_message",
+      "updated_channel",
+      "updated_emoji",
+      "updated_guild",
+      "updated_guild_member",
+      "updated_message",
+      "updated_private_message",
+      "updated_role",
+      "user_updated"
+    ],
+    "x-envelope": {
+      "fields": [
+        "s",
+        "d",
+        "sn"
+      ],
+      "dType": "1 文字 / 2 图片 / 3 视频 / 4 文件 / 8 音频 / 9 KMarkdown / 10 card / 255 系统",
+      "source": "docs/zh-cn/event/event-introduction.md"
+    },
+    "x-signals": [
+      {
+        "s": 1,
+        "name": "HELLO",
+        "direction": "server->client",
+        "description": "客户端连接 ws 时, 服务端返回握手结果"
+      },
+      {
+        "s": 0,
+        "name": "EVENT",
+        "direction": "server->client",
+        "description": "消息(包含聊天和通知消息)"
+      },
+      {
+        "s": 2,
+        "name": "PING",
+        "direction": "client->server",
+        "description": "心跳，ping"
+      },
+      {
+        "s": 3,
+        "name": "PONG",
+        "direction": "server->client",
+        "description": "心跳，pong"
+      },
+      {
+        "s": 4,
+        "name": "RESUME",
+        "direction": "client->server",
+        "description": "resume, 恢复会话"
+      },
+      {
+        "s": 5,
+        "name": "RECONNECT",
+        "direction": "server->client",
+        "description": "reconnect, 要求客户端断开当前连接重新连接"
+      },
+      {
+        "s": 6,
+        "name": "RESUME ACK",
+        "direction": "server->client",
+        "description": "resume ack"
+      }
+    ]
+  },
+  "externalDocs": {
+    "description": "KOOK 开放平台开发者文档",
+    "url": "https://developer.kookapp.cn/doc/event/event-introduction"
+  },
+  "paths": {},
+  "components": {
+    "schemas": {
+      "SystemEventAddedReaction": {
+        "type": "object",
+        "title": "频道内用户添加 reaction",
+        "description": "系统事件（d.type=255），d.extra.type = added_reaction",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `added_reaction`",
+                "const": "added_reaction"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "channel_id": {
+                    "type": "string",
+                    "description": "频道 id"
+                  },
+                  "channel_type": {
+                    "type": "integer",
+                    "description": "频道类型 1：文字 2：语音"
+                  },
+                  "emoji": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "description": "消息对象, 包含 `id` 表情 id, `name` 表情名称"
+                  },
+                  "user_id": {
+                    "type": "string",
+                    "description": "点击的用户"
+                  },
+                  "msg_id": {
+                    "type": "string",
+                    "description": "用户点击的消息 id"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "added_reaction",
+        "x-event-section": "频道内用户添加 reaction",
+        "x-source-file": "event/channel.md",
+        "x-source-lines": "5-51",
+        "x-source-sha256": "e717e3454a119449",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/channel",
+        "x-example-parse": "raw"
+      },
+      "SystemEventDeletedReaction": {
+        "type": "object",
+        "title": "频道内用户取消 reaction",
+        "description": "系统事件（d.type=255），d.extra.type = deleted_reaction",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `deleted_reaction`",
+                "const": "deleted_reaction"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "channel_id": {
+                    "type": "string",
+                    "description": "频道 id"
+                  },
+                  "channel_type": {
+                    "type": "integer",
+                    "description": "频道类型 1：文字 2：语音"
+                  },
+                  "emoji": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "description": "消息对象, 包含 `id` 表情 id, `name` 表情名称"
+                  },
+                  "user_id": {
+                    "type": "string",
+                    "description": "点击的用户"
+                  },
+                  "msg_id": {
+                    "type": "string",
+                    "description": "用户点击的消息 id"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "deleted_reaction",
+        "x-event-section": "频道内用户取消 reaction",
+        "x-source-file": "event/channel.md",
+        "x-source-lines": "52-99",
+        "x-source-sha256": "0bec1378bbe011fd",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/channel",
+        "x-example-parse": "raw"
+      },
+      "SystemEventUpdatedMessage": {
+        "type": "object",
+        "title": "频道消息更新",
+        "description": "系统事件（d.type=255），d.extra.type = updated_message",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `updated_message`",
+                "const": "updated_message"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "channel_id": {
+                    "type": "string",
+                    "description": "频道 id"
+                  },
+                  "content": {
+                    "type": "string",
+                    "description": "更新后的文本"
+                  },
+                  "mention": {
+                    "type": "array",
+                    "items": {},
+                    "description": "提及的用户 id 组成的列表"
+                  },
+                  "mention_all": {
+                    "type": "boolean",
+                    "description": "是否提及 `全体成员`"
+                  },
+                  "mention_here": {
+                    "type": "boolean",
+                    "description": "是否提及 `在线成员`"
+                  },
+                  "mention_roles": {
+                    "type": "array",
+                    "items": {},
+                    "description": "提及的角色 id 组成的列表"
+                  },
+                  "updated_at": {
+                    "type": "integer",
+                    "description": "更新时间戳(毫秒)"
+                  },
+                  "msg_id": {
+                    "type": "string",
+                    "description": "被更新的消息的 id"
+                  },
+                  "channel_type": {
+                    "type": "integer",
+                    "description": "频道类型 1：文字 2：语音"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "updated_message",
+        "x-event-section": "频道消息更新",
+        "x-source-file": "event/channel.md",
+        "x-source-lines": "100-150",
+        "x-source-sha256": "f16b8502beecaea2",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/channel",
+        "x-example-parse": "raw"
+      },
+      "SystemEventDeletedMessage": {
+        "type": "object",
+        "title": "频道消息被删除",
+        "description": "系统事件（d.type=255），d.extra.type = deleted_message",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `deleted_message`",
+                "const": "deleted_message"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "channel_id": {
+                    "type": "string",
+                    "description": "频道 id"
+                  },
+                  "msg_id": {
+                    "type": "string",
+                    "description": "被更新的消息的 id"
+                  },
+                  "channel_type": {
+                    "type": "integer",
+                    "description": "频道类型 1：文字 2：语音"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "deleted_message",
+        "x-event-section": "频道消息被删除",
+        "x-source-file": "event/channel.md",
+        "x-source-lines": "151-191",
+        "x-source-sha256": "3b1f0f7c72eeb06c",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/channel",
+        "x-example-parse": "raw"
+      },
+      "SystemEventAddedChannel": {
+        "type": "object",
+        "title": "新增频道",
+        "description": "系统事件（d.type=255），d.extra.type = added_channel",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `added_channel`",
+                "const": "added_channel"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "user_id": {
+                    "type": "string"
+                  },
+                  "guild_id": {
+                    "type": "string"
+                  },
+                  "is_category": {
+                    "type": "integer"
+                  },
+                  "parent_id": {
+                    "type": "string"
+                  },
+                  "level": {
+                    "type": "integer"
+                  },
+                  "slow_mode": {
+                    "type": "integer"
+                  },
+                  "topic": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "integer"
+                  },
+                  "permission_overwrites": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "role_id": {
+                          "type": "string"
+                        },
+                        "allow": {
+                          "type": "integer"
+                        },
+                        "deny": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  },
+                  "permission_users": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "user": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "username": {
+                              "type": "string"
+                            },
+                            "identify_num": {
+                              "type": "string"
+                            },
+                            "online": {
+                              "type": "boolean"
+                            },
+                            "os": {
+                              "type": "string"
+                            },
+                            "status": {
+                              "type": "integer"
+                            },
+                            "avatar": {
+                              "type": "string"
+                            },
+                            "mobile_verified": {
+                              "type": "boolean"
+                            },
+                            "nickname": {
+                              "type": "string"
+                            },
+                            "roles": {
+                              "type": "array",
+                              "items": {}
+                            },
+                            "joined_at": {
+                              "type": "integer"
+                            },
+                            "active_time": {
+                              "type": "integer"
+                            }
+                          }
+                        },
+                        "allow": {
+                          "type": "integer"
+                        },
+                        "deny": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  },
+                  "permission_sync": {
+                    "type": "integer"
+                  }
+                },
+                "description": "参考[对象-频道 Channel](https://developer.kookapp.cn/doc/objects#频道Channel)"
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "added_channel",
+        "x-event-section": "新增频道",
+        "x-source-file": "event/channel.md",
+        "x-source-lines": "192-263",
+        "x-source-sha256": "1f168a8cce8e9590",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/channel",
+        "x-example-parse": "raw"
+      },
+      "SystemEventUpdatedChannel": {
+        "type": "object",
+        "title": "修改频道信息",
+        "description": "系统事件（d.type=255），d.extra.type = updated_channel",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `updated_channel`",
+                "const": "updated_channel"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "user_id": {
+                    "type": "string"
+                  },
+                  "guild_id": {
+                    "type": "string"
+                  },
+                  "is_category": {
+                    "type": "integer"
+                  },
+                  "parent_id": {
+                    "type": "string"
+                  },
+                  "level": {
+                    "type": "integer"
+                  },
+                  "slow_mode": {
+                    "type": "integer"
+                  },
+                  "topic": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "integer"
+                  },
+                  "permission_overwrites": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "role_id": {
+                          "type": "string"
+                        },
+                        "allow": {
+                          "type": "integer"
+                        },
+                        "deny": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  },
+                  "permission_users": {
+                    "type": "array",
+                    "items": {}
+                  },
+                  "permission_sync": {
+                    "type": "integer"
+                  }
+                },
+                "description": "参考[对象-频道 Channel](https://developer.kookapp.cn/doc/objects#频道Channel)"
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "updated_channel",
+        "x-event-section": "修改频道信息",
+        "x-source-file": "event/channel.md",
+        "x-source-lines": "264-316",
+        "x-source-sha256": "3fdb6eb1f043f1a0",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/channel",
+        "x-example-parse": "raw"
+      },
+      "SystemEventDeletedChannel": {
+        "type": "object",
+        "title": "删除频道",
+        "description": "系统事件（d.type=255），d.extra.type = deleted_channel",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `deleted_channel`",
+                "const": "deleted_channel"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "被删掉的频道 id"
+                  },
+                  "deleted_at": {
+                    "type": "integer",
+                    "description": "删除时间(毫秒)"
+                  },
+                  "type": {
+                    "type": "integer",
+                    "description": "频道类型 1：文字 2：语音"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "deleted_channel",
+        "x-event-section": "删除频道",
+        "x-source-file": "event/channel.md",
+        "x-source-lines": "317-356",
+        "x-source-sha256": "dafc0117783f27ca",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/channel",
+        "x-example-parse": "raw"
+      },
+      "SystemEventPinnedMessage": {
+        "type": "object",
+        "title": "新的频道置顶消息",
+        "description": "系统事件（d.type=255），d.extra.type = pinned_message",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `pinned_message`",
+                "const": "pinned_message"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "channel_id": {
+                    "type": "string",
+                    "description": "频道 id"
+                  },
+                  "operator_id": {
+                    "type": "string",
+                    "description": "操作人 id"
+                  },
+                  "msg_id": {
+                    "type": "string",
+                    "description": "被置顶的消息 id"
+                  },
+                  "channel_type": {
+                    "type": "integer",
+                    "description": "频道类型 1：文字 2：语音"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "pinned_message",
+        "x-event-section": "新的频道置顶消息",
+        "x-source-file": "event/channel.md",
+        "x-source-lines": "357-398",
+        "x-source-sha256": "d44598e8a88fd898",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/channel",
+        "x-example-parse": "raw"
+      },
+      "SystemEventUnpinnedMessage": {
+        "type": "object",
+        "title": "取消频道置顶消息",
+        "description": "系统事件（d.type=255），d.extra.type = unpinned_message",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `unpinned_message`",
+                "const": "unpinned_message"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "channel_id": {
+                    "type": "string",
+                    "description": "频道 id"
+                  },
+                  "operator_id": {
+                    "type": "string",
+                    "description": "操作人 id"
+                  },
+                  "msg_id": {
+                    "type": "string",
+                    "description": "被取消置顶的消息 id"
+                  },
+                  "channel_type": {
+                    "type": "integer",
+                    "description": "频道类型 1：文字 2：语音"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "unpinned_message",
+        "x-event-section": "取消频道置顶消息",
+        "x-source-file": "event/channel.md",
+        "x-source-lines": "399-440",
+        "x-source-sha256": "6c2d5b853e59d087",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/channel",
+        "x-example-parse": "raw"
+      },
+      "SystemEventUpdatedPrivateMessage": {
+        "type": "object",
+        "title": "私聊消息更新",
+        "description": "系统事件（d.type=255），d.extra.type = updated_private_message",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `updated_private_message`",
+                "const": "updated_private_message"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "author_id": {
+                    "type": "string",
+                    "description": "被更新的消息的创建者 id"
+                  },
+                  "target_id": {
+                    "type": "string",
+                    "description": "被更新的消息的目标用户 id"
+                  },
+                  "msg_id": {
+                    "type": "string",
+                    "description": "被更新的消息的 id"
+                  },
+                  "content": {
+                    "type": "string",
+                    "description": "更新后的文本"
+                  },
+                  "updated_at": {
+                    "type": "integer",
+                    "description": "更新时间戳(毫秒)"
+                  },
+                  "chat_code": {
+                    "type": "string",
+                    "description": "私聊 code"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "updated_private_message",
+        "x-event-section": "私聊消息更新",
+        "x-source-file": "event/direct-message.md",
+        "x-source-lines": "5-50",
+        "x-source-sha256": "ff04adadd7a156ea",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/direct-message",
+        "x-example-parse": "raw"
+      },
+      "SystemEventDeletedPrivateMessage": {
+        "type": "object",
+        "title": "私聊消息被删除",
+        "description": "系统事件（d.type=255），d.extra.type = deleted_private_message",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `deleted_private_message`",
+                "const": "deleted_private_message"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "chat_code": {
+                    "type": "string",
+                    "description": "私聊 code"
+                  },
+                  "msg_id": {
+                    "type": "string",
+                    "description": "被删除的消息的 id"
+                  },
+                  "author_id": {
+                    "type": "string",
+                    "description": "被删除的消息的创建者 id"
+                  },
+                  "target_id": {
+                    "type": "string",
+                    "description": "被删除的消息的目标用户 id"
+                  },
+                  "deleted_at": {
+                    "type": "integer",
+                    "description": "删除的时间戳(毫秒)"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "deleted_private_message",
+        "x-event-section": "私聊消息被删除",
+        "x-source-file": "event/direct-message.md",
+        "x-source-lines": "51-94",
+        "x-source-sha256": "bc38b6ae5f08ce70",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/direct-message",
+        "x-example-parse": "raw"
+      },
+      "SystemEventPrivateAddedReaction": {
+        "type": "object",
+        "title": "私聊内用户添加 reaction",
+        "description": "系统事件（d.type=255），d.extra.type = private_added_reaction",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `private_added_reaction`",
+                "const": "private_added_reaction"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "emoji": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "description": "消息对象, 包含 `id` 表情 id, `name` 表情名称"
+                  },
+                  "user_id": {
+                    "type": "string",
+                    "description": "点击的用户的 id"
+                  },
+                  "chat_code": {
+                    "type": "string",
+                    "description": "私聊 code"
+                  },
+                  "msg_id": {
+                    "type": "string",
+                    "description": "用户点击的消息 id"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "private_added_reaction",
+        "x-event-section": "私聊内用户添加 reaction",
+        "x-source-file": "event/direct-message.md",
+        "x-source-lines": "95-139",
+        "x-source-sha256": "d7af76775dab3f3a",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/direct-message",
+        "x-example-parse": "raw"
+      },
+      "SystemEventPrivateDeletedReaction": {
+        "type": "object",
+        "title": "私聊内用户取消 reaction",
+        "description": "系统事件（d.type=255），d.extra.type = private_deleted_reaction",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `private_deleted_reaction`",
+                "const": "private_deleted_reaction"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "emoji": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "description": "消息对象, 包含 `id` 表情 id, `name` 表情名称"
+                  },
+                  "user_id": {
+                    "type": "string",
+                    "description": "点击的用户的 id"
+                  },
+                  "chat_code": {
+                    "type": "string",
+                    "description": "私聊 code"
+                  },
+                  "msg_id": {
+                    "type": "string",
+                    "description": "用户点击的消息 id"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "private_deleted_reaction",
+        "x-event-section": "私聊内用户取消 reaction",
+        "x-source-file": "event/direct-message.md",
+        "x-source-lines": "140-184",
+        "x-source-sha256": "7e9614d67ef7a4ed",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/direct-message",
+        "x-example-parse": "raw"
+      },
+      "SystemEventJoinedGuild": {
+        "type": "object",
+        "title": "新成员加入服务器",
+        "description": "系统事件（d.type=255），d.extra.type = joined_guild",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `joined_guild`",
+                "const": "joined_guild"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "user_id": {
+                    "type": "string",
+                    "description": "用户 id"
+                  },
+                  "joined_at": {
+                    "type": "integer",
+                    "description": "加入服务器的时间"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "joined_guild",
+        "x-event-section": "新成员加入服务器",
+        "x-source-file": "event/guild-member.md",
+        "x-source-lines": "5-42",
+        "x-source-sha256": "7215a39792345a9f",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/guild-member",
+        "x-example-parse": "raw"
+      },
+      "SystemEventExitedGuild": {
+        "type": "object",
+        "title": "服务器成员退出",
+        "description": "系统事件（d.type=255），d.extra.type = exited_guild",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `exited_guild`",
+                "const": "exited_guild"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "user_id": {
+                    "type": "string",
+                    "description": "用户 id"
+                  },
+                  "exited_at": {
+                    "type": "integer",
+                    "description": "退出服务器的时间"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "exited_guild",
+        "x-event-section": "服务器成员退出",
+        "x-source-file": "event/guild-member.md",
+        "x-source-lines": "43-80",
+        "x-source-sha256": "828f16dd4dce5e36",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/guild-member",
+        "x-example-parse": "raw"
+      },
+      "SystemEventUpdatedGuildMember": {
+        "type": "object",
+        "title": "服务器成员信息更新",
+        "description": "系统事件（d.type=255），d.extra.type = updated_guild_member",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `updated_guild_member`",
+                "const": "updated_guild_member"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "user_id": {
+                    "type": "string",
+                    "description": "用户 id（已废弃，等价于 `id`，仅为兼容保留）"
+                  },
+                  "nickname": {
+                    "type": "string",
+                    "description": "用户在当前服务器的昵称"
+                  },
+                  "id": {
+                    "type": "string",
+                    "description": "用户的 id（标准字段，推荐使用）"
+                  },
+                  "username": {
+                    "type": "string",
+                    "description": "用户的名称"
+                  },
+                  "identify_num": {
+                    "type": "string",
+                    "description": "用户名的认证数字，用户名正常为：user_name#identify_num"
+                  },
+                  "online": {
+                    "type": "boolean",
+                    "description": "当前是否在线"
+                  },
+                  "avatar": {
+                    "type": "string",
+                    "description": "用户的头像的 url 地址"
+                  },
+                  "vip_avatar": {
+                    "type": "string",
+                    "description": "vip 用户的头像的 url 地址，可能为 gif 动图"
+                  },
+                  "bot": {
+                    "type": "boolean",
+                    "description": "是否为机器人"
+                  },
+                  "status": {
+                    "type": "integer",
+                    "description": "用户的状态, 0 和 1 代表正常，10 代表被封禁"
+                  },
+                  "mobile_verified": {
+                    "type": "boolean",
+                    "description": "是否手机号已验证"
+                  },
+                  "roles": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "description": "用户在当前服务器中的角色 id 组成的列表"
+                  },
+                  "boost_start_at": {
+                    "type": "integer",
+                    "description": "用户在当前服务器中开始助力的起始时间, 为 `null` 代表未助力"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "updated_guild_member",
+        "x-event-section": "服务器成员信息更新",
+        "x-source-file": "event/guild-member.md",
+        "x-source-lines": "81-147",
+        "x-source-sha256": "115e31875220fb12",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/guild-member",
+        "x-example-parse": "raw"
+      },
+      "SystemEventGuildMemberOnline": {
+        "type": "object",
+        "title": "服务器成员上线",
+        "description": "系统事件（d.type=255），d.extra.type = guild_member_online",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `guild_member_online`",
+                "const": "guild_member_online"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "user_id": {
+                    "type": "string",
+                    "description": "用户 id"
+                  },
+                  "event_time": {
+                    "type": "integer",
+                    "description": "事件发生的时间"
+                  },
+                  "guilds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "服务器 id 组成的数组, 代表与该用户所在的共同的服务器"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "guild_member_online",
+        "x-event-section": "服务器成员上线",
+        "x-source-file": "event/guild-member.md",
+        "x-source-lines": "148-187",
+        "x-source-sha256": "c2c26cca76da7057",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/guild-member",
+        "x-example-parse": "raw"
+      },
+      "SystemEventGuildMemberOffline": {
+        "type": "object",
+        "title": "服务器成员下线",
+        "description": "系统事件（d.type=255），d.extra.type = guild_member_offline",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `guild_member_offline`",
+                "const": "guild_member_offline"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "user_id": {
+                    "type": "string",
+                    "description": "用户 id"
+                  },
+                  "event_time": {
+                    "type": "integer",
+                    "description": "事件发生的时间"
+                  },
+                  "guilds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "服务器 id 组成的数组, 代表与该用户所在的共同的服务器"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "guild_member_offline",
+        "x-event-section": "服务器成员下线",
+        "x-source-file": "event/guild-member.md",
+        "x-source-lines": "188-227",
+        "x-source-sha256": "d97a13d0e6f77e93",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/guild-member",
+        "x-example-parse": "raw"
+      },
+      "SystemEventAddedRole": {
+        "type": "object",
+        "title": "服务器角色增加",
+        "description": "系统事件（d.type=255），d.extra.type = added_role",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `added_role`",
+                "const": "added_role"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "role_id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "color": {
+                    "type": "integer"
+                  },
+                  "position": {
+                    "type": "integer"
+                  },
+                  "hoist": {
+                    "type": "integer"
+                  },
+                  "mentionable": {
+                    "type": "integer"
+                  },
+                  "permissions": {
+                    "type": "integer"
+                  }
+                },
+                "description": "参考[对象-角色 Role](https://developer.kookapp.cn/doc/objects#角色Role)"
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "added_role",
+        "x-event-section": "服务器角色增加",
+        "x-source-file": "event/guild-role.md",
+        "x-source-lines": "5-45",
+        "x-source-sha256": "edcd5c333eb5a446",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/guild-role",
+        "x-example-parse": "raw"
+      },
+      "SystemEventDeletedRole": {
+        "type": "object",
+        "title": "服务器角色删除",
+        "description": "系统事件（d.type=255），d.extra.type = deleted_role",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `deleted_role`",
+                "const": "deleted_role"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "role_id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "color": {
+                    "type": "integer"
+                  },
+                  "position": {
+                    "type": "integer"
+                  },
+                  "hoist": {
+                    "type": "integer"
+                  },
+                  "mentionable": {
+                    "type": "integer"
+                  },
+                  "permissions": {
+                    "type": "integer"
+                  }
+                },
+                "description": "参考[对象-角色 Role](https://developer.kookapp.cn/doc/objects#角色Role)"
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "deleted_role",
+        "x-event-section": "服务器角色删除",
+        "x-source-file": "event/guild-role.md",
+        "x-source-lines": "46-86",
+        "x-source-sha256": "27eaa62dc16c81bb",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/guild-role",
+        "x-example-parse": "raw"
+      },
+      "SystemEventUpdatedRole": {
+        "type": "object",
+        "title": "服务器角色更新",
+        "description": "系统事件（d.type=255），d.extra.type = updated_role",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `updated_role`",
+                "const": "updated_role"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "role_id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "color": {
+                    "type": "integer"
+                  },
+                  "position": {
+                    "type": "integer"
+                  },
+                  "hoist": {
+                    "type": "integer"
+                  },
+                  "mentionable": {
+                    "type": "integer"
+                  },
+                  "permissions": {
+                    "type": "integer"
+                  }
+                },
+                "description": "参考[对象-角色 Role](https://developer.kookapp.cn/doc/objects#角色Role)"
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "updated_role",
+        "x-event-section": "服务器角色更新",
+        "x-source-file": "event/guild-role.md",
+        "x-source-lines": "87-127",
+        "x-source-sha256": "630f922e31775f19",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/guild-role",
+        "x-example-parse": "raw"
+      },
+      "SystemEventUpdatedGuild": {
+        "type": "object",
+        "title": "服务器信息更新",
+        "description": "系统事件（d.type=255），d.extra.type = updated_guild",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `updated_guild`",
+                "const": "updated_guild"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "服务器 id"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "服务器名称"
+                  },
+                  "user_id": {
+                    "type": "string",
+                    "description": "服务器主 id"
+                  },
+                  "icon": {
+                    "type": "string",
+                    "description": "服务器 logo 图片地址"
+                  },
+                  "notify_type": {
+                    "type": "integer",
+                    "description": "通知类型 `1`接受所有通知 `2`仅接收被提及消息 `3`不接收通知"
+                  },
+                  "region": {
+                    "type": "string",
+                    "description": "服务器所在区域"
+                  },
+                  "enable_open": {
+                    "type": "integer",
+                    "description": "是否为公开服务器, 1 or 0"
+                  },
+                  "open_id": {
+                    "type": "string",
+                    "description": "公开服务器 id"
+                  },
+                  "default_channel_id": {
+                    "type": "string",
+                    "description": "默认文字频道 id"
+                  },
+                  "welcome_channel_id": {
+                    "type": "string",
+                    "description": "欢迎频道 id"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "updated_guild",
+        "x-event-section": "服务器信息更新",
+        "x-source-file": "event/guild.md",
+        "x-source-lines": "5-58",
+        "x-source-sha256": "d16302b01c7d8df9",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/guild",
+        "x-example-parse": "raw"
+      },
+      "SystemEventDeletedGuild": {
+        "type": "object",
+        "title": "服务器删除",
+        "description": "系统事件（d.type=255），d.extra.type = deleted_guild",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `deleted_guild`",
+                "const": "deleted_guild"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "服务器 id"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "服务器名称"
+                  },
+                  "user_id": {
+                    "type": "string",
+                    "description": "服务器主 id"
+                  },
+                  "icon": {
+                    "type": "string",
+                    "description": "服务器 logo 图片地址"
+                  },
+                  "notify_type": {
+                    "type": "integer",
+                    "description": "通知类型 `1`接受所有通知 `2`仅接收被提及消息 `3`不接收通知"
+                  },
+                  "region": {
+                    "type": "string",
+                    "description": "服务器所在区域"
+                  },
+                  "enable_open": {
+                    "type": "integer",
+                    "description": "是否为公开服务器, 1 or 0"
+                  },
+                  "open_id": {
+                    "type": "string",
+                    "description": "公开服务器 id"
+                  },
+                  "default_channel_id": {
+                    "type": "string",
+                    "description": "默认文字频道 id"
+                  },
+                  "welcome_channel_id": {
+                    "type": "string",
+                    "description": "欢迎频道 id"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "deleted_guild",
+        "x-event-section": "服务器删除",
+        "x-source-file": "event/guild.md",
+        "x-source-lines": "59-112",
+        "x-source-sha256": "8054c61b61f49145",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/guild",
+        "x-example-parse": "raw"
+      },
+      "SystemEventAddedBlockList": {
+        "type": "object",
+        "title": "服务器封禁用户",
+        "description": "系统事件（d.type=255），d.extra.type = added_block_list",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `added_block_list`",
+                "const": "added_block_list"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "operator_id": {
+                    "type": "string",
+                    "description": "操作人 id"
+                  },
+                  "remark": {
+                    "type": "string",
+                    "description": "封禁理由"
+                  },
+                  "user_id": {
+                    "type": "string",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "被封禁成员 id 列表",
+                    "x-original-type": "array",
+                    "x-id-rule": "字段名以 _id 结尾，按统一约定强制 string（CONFLICTS CH-001）"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "added_block_list",
+        "x-event-section": "服务器封禁用户",
+        "x-source-file": "event/guild.md",
+        "x-source-lines": "113-154",
+        "x-source-sha256": "a466fd8d1e4b2d76",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/guild",
+        "x-example-parse": "raw"
+      },
+      "SystemEventDeletedBlockList": {
+        "type": "object",
+        "title": "服务器取消封禁用户",
+        "description": "系统事件（d.type=255），d.extra.type = deleted_block_list",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `deleted_block_list`",
+                "const": "deleted_block_list"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "operator_id": {
+                    "type": "string",
+                    "description": "操作人 id"
+                  },
+                  "user_id": {
+                    "type": "string",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "被封禁成员 id 列表",
+                    "x-original-type": "array",
+                    "x-id-rule": "字段名以 _id 结尾，按统一约定强制 string（CONFLICTS CH-001）"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "deleted_block_list",
+        "x-event-section": "服务器取消封禁用户",
+        "x-source-file": "event/guild.md",
+        "x-source-lines": "155-192",
+        "x-source-sha256": "791a115395b51f90",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/guild",
+        "x-example-parse": "raw"
+      },
+      "SystemEventAddedEmoji": {
+        "type": "object",
+        "title": "服务器添加新表情",
+        "description": "系统事件（d.type=255），d.extra.type = added_emoji",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `added_emoji`",
+                "const": "added_emoji"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "表情 ID"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "表情名称"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "added_emoji",
+        "x-event-section": "服务器添加新表情",
+        "x-source-file": "event/guild.md",
+        "x-source-lines": "193-230",
+        "x-source-sha256": "b0a37e7b473f812a",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/guild",
+        "x-example-parse": "raw"
+      },
+      "SystemEventRemovedEmoji": {
+        "type": "object",
+        "title": "服务器删除表情",
+        "description": "系统事件（d.type=255），d.extra.type = removed_emoji",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `removed_emoji`",
+                "const": "removed_emoji"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "表情 ID"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "表情名称"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "removed_emoji",
+        "x-event-section": "服务器删除表情",
+        "x-source-file": "event/guild.md",
+        "x-source-lines": "231-269",
+        "x-source-sha256": "893e4d84bea58f6e",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/guild",
+        "x-example-parse": "raw"
+      },
+      "SystemEventUpdatedEmoji": {
+        "type": "object",
+        "title": "服务器更新表情",
+        "description": "系统事件（d.type=255），d.extra.type = updated_emoji",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `updated_emoji`",
+                "const": "updated_emoji"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "表情 ID"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "表情名称"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "updated_emoji",
+        "x-event-section": "服务器更新表情",
+        "x-source-file": "event/guild.md",
+        "x-source-lines": "270-309",
+        "x-source-sha256": "f5ce6456ac060e3a",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/guild",
+        "x-example-parse": "raw"
+      },
+      "MessageEventText": {
+        "type": "object",
+        "title": "文字消息",
+        "description": "消息事件，d.type = 1",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 1
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "integer",
+                "description": "同上面 type",
+                "const": 1
+              },
+              "guild_id": {
+                "type": "string",
+                "description": "服务器 id"
+              },
+              "channel_name": {
+                "type": "string",
+                "description": "频道名"
+              },
+              "mention": {
+                "type": "array",
+                "items": {},
+                "description": "提及到的用户 id 的列表"
+              },
+              "mention_all": {
+                "type": "boolean",
+                "description": "是否 mention 所有用户"
+              },
+              "mention_roles": {
+                "type": "array",
+                "items": {},
+                "description": "mention 用户角色的数组"
+              },
+              "mention_here": {
+                "type": "boolean",
+                "description": "是否 mention 在线用户"
+              },
+              "code": {
+                "type": "string"
+              },
+              "author": {
+                "type": "object",
+                "properties": {
+                  "identify_num": {
+                    "type": "string"
+                  },
+                  "avatar": {
+                    "type": "string"
+                  },
+                  "username": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "nickname": {
+                    "type": "string"
+                  },
+                  "roles": {
+                    "type": "array",
+                    "items": {}
+                  }
+                },
+                "description": "用户信息, 见[对象-用户 User](https://developer.kookapp.cn/doc/objects#用户User)"
+              },
+              "channel_type": {
+                "type": "integer",
+                "description": "频道类型，1：文本 2：语音"
+              }
+            }
+          }
+        },
+        "x-event-kind": "message",
+        "x-event-type": 1,
+        "x-event-section": "文字消息",
+        "x-source-file": "event/message.md",
+        "x-source-lines": "5-57",
+        "x-source-sha256": "034f89eeb822610a",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/message",
+        "x-example-parse": "raw"
+      },
+      "MessageEventImage": {
+        "type": "object",
+        "title": "图片消息",
+        "description": "消息事件，d.type = 2",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 2
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "integer",
+                "description": "同上面 type",
+                "const": 2
+              },
+              "code": {
+                "type": "string"
+              },
+              "guild_id": {
+                "type": "string",
+                "description": "服务器 id"
+              },
+              "attachments": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  }
+                },
+                "description": "附件"
+              },
+              "author": {
+                "type": "object",
+                "properties": {
+                  "identify_num": {
+                    "type": "string"
+                  },
+                  "avatar": {
+                    "type": "string"
+                  },
+                  "username": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "nickname": {
+                    "type": "string"
+                  },
+                  "roles": {
+                    "type": "array",
+                    "items": {}
+                  }
+                },
+                "description": "用户信息, 见[对象-用户 User](https://developer.kookapp.cn/doc/objects#用户User)"
+              },
+              "channel_type": {
+                "type": "integer",
+                "description": "频道类型，1：文本 2：语音"
+              },
+              "channel_name": {
+                "type": "string",
+                "description": "频道名"
+              }
+            }
+          }
+        },
+        "x-event-kind": "message",
+        "x-event-type": 2,
+        "x-event-section": "图片消息",
+        "x-source-file": "event/message.md",
+        "x-source-lines": "58-108",
+        "x-source-sha256": "1e8fd026ea344d12",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/message",
+        "x-example-parse": "raw"
+      },
+      "MessageEventVideo": {
+        "type": "object",
+        "title": "视频消息",
+        "description": "消息事件，d.type = 3",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 3
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "integer",
+                "description": "同上面 type",
+                "const": 3
+              },
+              "guild_id": {
+                "type": "string",
+                "description": "服务器 id"
+              },
+              "code": {
+                "type": "string"
+              },
+              "attachments": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "file_type": {
+                    "type": "string"
+                  },
+                  "size": {
+                    "type": "integer"
+                  },
+                  "duration": {
+                    "type": "number"
+                  },
+                  "width": {
+                    "type": "integer"
+                  },
+                  "height": {
+                    "type": "integer"
+                  }
+                },
+                "description": "附件"
+              },
+              "author": {
+                "type": "object",
+                "properties": {
+                  "identify_num": {
+                    "type": "string"
+                  },
+                  "avatar": {
+                    "type": "string"
+                  },
+                  "username": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "nickname": {
+                    "type": "string"
+                  },
+                  "roles": {
+                    "type": "array",
+                    "items": {}
+                  }
+                },
+                "description": "用户信息, 见[对象-用户 User](https://developer.kookapp.cn/doc/objects#用户User)"
+              },
+              "channel_type": {
+                "type": "integer",
+                "description": "频道类型，1：文本 2：语音"
+              }
+            }
+          }
+        },
+        "x-event-kind": "message",
+        "x-event-type": 3,
+        "x-event-section": "视频消息",
+        "x-source-file": "event/message.md",
+        "x-source-lines": "109-162",
+        "x-source-sha256": "5cf0bbe9502b1a31",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/message",
+        "x-example-parse": "raw"
+      },
+      "MessageEventFile": {
+        "type": "object",
+        "title": "文件消息",
+        "description": "消息事件，d.type = 4",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 4
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "integer",
+                "description": "同上面 type",
+                "const": 4
+              },
+              "guild_id": {
+                "type": "string",
+                "description": "服务器 id"
+              },
+              "code": {
+                "type": "string"
+              },
+              "attachments": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "file_type": {
+                    "type": "string"
+                  },
+                  "size": {
+                    "type": "integer"
+                  }
+                },
+                "description": "附件"
+              },
+              "author": {
+                "type": "object",
+                "properties": {
+                  "identify_num": {
+                    "type": "string"
+                  },
+                  "avatar": {
+                    "type": "string"
+                  },
+                  "username": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "nickname": {
+                    "type": "string"
+                  },
+                  "roles": {
+                    "type": "array",
+                    "items": {}
+                  }
+                },
+                "description": "用户信息, 见[对象-用户 User](https://developer.kookapp.cn/doc/objects#用户User)"
+              },
+              "channel_type": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "x-event-kind": "message",
+        "x-event-type": 4,
+        "x-event-section": "文件消息",
+        "x-source-file": "event/message.md",
+        "x-source-lines": "163-214",
+        "x-source-sha256": "58144bc6f054dd68",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/message",
+        "x-example-parse": "raw"
+      },
+      "MessageEventKMarkdown": {
+        "type": "object",
+        "title": "KMarkdown 消息",
+        "description": "消息事件，d.type = 9",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 9
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "integer",
+                "description": "同上面 type",
+                "const": 9
+              },
+              "guild_id": {
+                "type": "string",
+                "description": "服务器 id"
+              },
+              "channel_name": {
+                "type": "string",
+                "description": "频道名"
+              },
+              "mention": {
+                "type": "array",
+                "items": {},
+                "description": "提及到的用户 id 的列表"
+              },
+              "mention_all": {
+                "type": "boolean",
+                "description": "是否 mention 所有用户"
+              },
+              "mention_roles": {
+                "type": "array",
+                "items": {},
+                "description": "mention 用户角色的数组"
+              },
+              "mention_here": {
+                "type": "boolean",
+                "description": "是否 mention 在线用户"
+              },
+              "nav_channels": {
+                "type": "array",
+                "items": {}
+              },
+              "code": {
+                "type": "string"
+              },
+              "author": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "username": {
+                    "type": "string"
+                  },
+                  "identify_num": {
+                    "type": "string"
+                  },
+                  "online": {
+                    "type": "boolean"
+                  },
+                  "os": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "integer"
+                  },
+                  "avatar": {
+                    "type": "string"
+                  },
+                  "tag_info": {
+                    "type": "object",
+                    "properties": {
+                      "color": {
+                        "type": "string"
+                      },
+                      "text": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "nickname": {
+                    "type": "string"
+                  },
+                  "roles": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "description": "用户信息, 见[对象-用户 User](https://developer.kookapp.cn/doc/objects#用户User)"
+              },
+              "kmarkdown": {
+                "type": "object",
+                "properties": {
+                  "raw_content": {
+                    "type": "string"
+                  },
+                  "mention_part": {
+                    "type": "array",
+                    "items": {}
+                  },
+                  "mention_role_part": {
+                    "type": "array",
+                    "items": {}
+                  }
+                }
+              },
+              "channel_type": {
+                "type": "integer",
+                "description": "频道类型，1：文本 2：语音"
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "message",
+        "x-event-type": 9,
+        "x-event-section": "KMarkdown 消息",
+        "x-source-file": "event/message.md",
+        "x-source-lines": "215-284",
+        "x-source-sha256": "a7526815eec7b2ff",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/message",
+        "x-example-parse": "raw"
+      },
+      "MessageEventCard": {
+        "type": "object",
+        "title": "Card 消息",
+        "description": "消息事件，d.type = 10",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 10
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "integer",
+                "description": "同上面 type",
+                "const": 10
+              },
+              "guild_id": {
+                "type": "string",
+                "description": "服务器 id"
+              },
+              "channel_name": {
+                "type": "string",
+                "description": "频道名"
+              },
+              "mention": {
+                "type": "array",
+                "items": {},
+                "description": "提及到的用户 id 的列表"
+              },
+              "mention_all": {
+                "type": "boolean",
+                "description": "是否 mention 所有用户"
+              },
+              "mention_roles": {
+                "type": "array",
+                "items": {},
+                "description": "mention 用户角色的数组"
+              },
+              "mention_here": {
+                "type": "boolean",
+                "description": "是否 mention 在线用户"
+              },
+              "nav_channels": {
+                "type": "array",
+                "items": {}
+              },
+              "code": {
+                "type": "string"
+              },
+              "author": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "username": {
+                    "type": "string"
+                  },
+                  "identify_num": {
+                    "type": "string"
+                  },
+                  "online": {
+                    "type": "boolean"
+                  },
+                  "os": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "integer"
+                  },
+                  "avatar": {
+                    "type": "string"
+                  },
+                  "tag_info": {
+                    "type": "object",
+                    "properties": {
+                      "color": {
+                        "type": "string"
+                      },
+                      "text": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "nickname": {
+                    "type": "string"
+                  },
+                  "roles": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "description": "用户信息, 见[对象-用户 User](https://developer.kookapp.cn/doc/objects#用户User)"
+              },
+              "channel_type": {
+                "type": "integer",
+                "description": "频道类型，1：文本 2：语音"
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "message",
+        "x-event-type": 10,
+        "x-event-section": "Card 消息",
+        "x-source-file": "event/message.md",
+        "x-source-lines": "285-353",
+        "x-source-sha256": "5782945f718b8732",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/message",
+        "x-example-parse": "raw"
+      },
+      "MessageEventItem": {
+        "type": "object",
+        "title": "道具 消息",
+        "description": "消息事件，d.type = 12",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 12
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "枚举string，动作：item"
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "user_id": {
+                    "type": "string",
+                    "description": "发起用户id"
+                  },
+                  "target_id": {
+                    "type": "string",
+                    "description": "目标用户id"
+                  },
+                  "item_id": {
+                    "type": "string",
+                    "description": "动作道具id"
+                  }
+                },
+                "description": "见下",
+                "x-doc-type-mismatch": "文档把 content.data 的类型写作 Array，官方示例是对象；此处按示例建模"
+              }
+            }
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "integer",
+                "description": "同上面 type",
+                "const": 12
+              },
+              "mention": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "提及到的用户 id 的列表"
+              },
+              "author": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "username": {
+                    "type": "string"
+                  },
+                  "identify_num": {
+                    "type": "string"
+                  },
+                  "online": {
+                    "type": "boolean"
+                  },
+                  "os": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "integer"
+                  },
+                  "avatar": {
+                    "type": "string"
+                  },
+                  "tag_info": {
+                    "type": "object",
+                    "properties": {
+                      "color": {
+                        "type": "string"
+                      },
+                      "text": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "nickname": {
+                    "type": "string"
+                  },
+                  "roles": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "description": "用户信息, 见[对象-用户 User](https://developer.kookapp.cn/doc/objects#用户User)"
+              },
+              "kmarkdown": {
+                "type": "object",
+                "properties": {
+                  "mention": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "mention_part": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "username": {
+                          "type": "string"
+                        },
+                        "full_name": {
+                          "type": "string"
+                        },
+                        "avatar": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "item_part": {
+                    "type": "array",
+                    "items": {}
+                  }
+                }
+              },
+              "channel_type": {
+                "type": "integer",
+                "description": "频道类型，1：文本 2：语音"
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "message",
+        "x-event-type": 12,
+        "x-event-section": "道具 消息",
+        "x-source-file": "event/message.md",
+        "x-source-lines": "354-442",
+        "x-source-sha256": "49062e3a6c389d95",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/message",
+        "x-example-parse": "raw",
+        "x-doc-type-mismatch": "文档把 extra.type 的类型写作 string，示例与语义均为 int 12"
+      },
+      "SystemEventJoinedChannel": {
+        "type": "object",
+        "title": "用户加入语音频道",
+        "description": "系统事件（d.type=255），d.extra.type = joined_channel",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `joined_channel`",
+                "const": "joined_channel"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "user_id": {
+                    "type": "string",
+                    "description": "用户 id"
+                  },
+                  "channel_id": {
+                    "type": "string",
+                    "description": "加入的频道 id"
+                  },
+                  "joined_at": {
+                    "type": "integer",
+                    "description": "加入时间"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "joined_channel",
+        "x-event-section": "用户加入语音频道",
+        "x-source-file": "event/user.md",
+        "x-source-lines": "5-44",
+        "x-source-sha256": "7fc500a3b4a3ac9f",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/user",
+        "x-example-parse": "raw"
+      },
+      "SystemEventExitedChannel": {
+        "type": "object",
+        "title": "用户退出语音频道",
+        "description": "系统事件（d.type=255），d.extra.type = exited_channel",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `exited_channel`",
+                "const": "exited_channel"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "user_id": {
+                    "type": "string",
+                    "description": "用户 id"
+                  },
+                  "channel_id": {
+                    "type": "string",
+                    "description": "加入的频道 id"
+                  },
+                  "exited_at": {
+                    "type": "integer",
+                    "description": "退出时间"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "exited_channel",
+        "x-event-section": "用户退出语音频道",
+        "x-source-file": "event/user.md",
+        "x-source-lines": "45-84",
+        "x-source-sha256": "a94dbbc0a13ebbcd",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/user",
+        "x-example-parse": "raw"
+      },
+      "SystemEventUserUpdated": {
+        "type": "object",
+        "title": "用户信息更新",
+        "description": "系统事件（d.type=255），d.extra.type = user_updated",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `user_updated`",
+                "const": "user_updated"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "user_id": {
+                    "type": "string",
+                    "description": "用户 id"
+                  },
+                  "username": {
+                    "type": "string",
+                    "description": "用户名"
+                  },
+                  "avatar": {
+                    "type": "string",
+                    "description": "头像图片地址"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "user_updated",
+        "x-event-section": "用户信息更新",
+        "x-source-file": "event/user.md",
+        "x-source-lines": "85-133",
+        "x-source-sha256": "de8fd38ead3850e6",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/user",
+        "x-example-parse": "raw"
+      },
+      "SystemEventSelfJoinedGuild": {
+        "type": "object",
+        "title": "自己新加入服务器",
+        "description": "系统事件（d.type=255），d.extra.type = self_joined_guild",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `self_joined_guild`",
+                "const": "self_joined_guild"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "guild_id": {
+                    "type": "string",
+                    "description": "服务器 id"
+                  },
+                  "state": {
+                    "type": "string",
+                    "description": "oauth2传递的state参数"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "self_joined_guild",
+        "x-event-section": "自己新加入服务器",
+        "x-source-file": "event/user.md",
+        "x-source-lines": "134-173",
+        "x-source-sha256": "b62c8cfe87f300bb",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/user",
+        "x-example-parse": "raw"
+      },
+      "SystemEventSelfExitedGuild": {
+        "type": "object",
+        "title": "自己退出服务器",
+        "description": "系统事件（d.type=255），d.extra.type = self_exited_guild",
+        "properties": {
+          "channel_type": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 `self_exited_guild`",
+                "const": "self_exited_guild"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "guild_id": {
+                    "type": "string",
+                    "description": "服务器 id"
+                  }
+                }
+              }
+            }
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "verify_token": {
+            "type": "string"
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "self_exited_guild",
+        "x-event-section": "自己退出服务器",
+        "x-source-file": "event/user.md",
+        "x-source-lines": "174-211",
+        "x-source-sha256": "d03f320310179f4b",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/user",
+        "x-example-parse": "raw"
+      },
+      "SystemEventMessageBtnClick": {
+        "type": "object",
+        "title": "Card 消息中的 Button 点击事件",
+        "description": "系统事件（d.type=255），d.extra.type = message_btn_click",
+        "properties": {
+          "type": {
+            "type": "integer",
+            "const": 255
+          },
+          "channel_type": {
+            "type": "string"
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "msg_id": {
+            "type": "string"
+          },
+          "msg_timestamp": {
+            "type": "integer"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "消息的类型，本处为 message_btn_click",
+                "const": "message_btn_click"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "description": "return-val 的值"
+                  },
+                  "msg_id": {
+                    "type": "string",
+                    "description": "用户点击的消息 id"
+                  },
+                  "user_id": {
+                    "type": "string",
+                    "description": "点击的用户"
+                  },
+                  "target_id": {
+                    "type": "string",
+                    "description": "消息发送的目标 id,频道消息为频道"
+                  },
+                  "user_info": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "description": "用户信息，同 User Object",
+                    "properties": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-event-kind": "system",
+        "x-event-type": "message_btn_click",
+        "x-event-section": "Card 消息中的 Button 点击事件",
+        "x-source-file": "event/user.md",
+        "x-source-lines": "212-253",
+        "x-source-sha256": "f7c6693c9e70e41c",
+        "x-source-url": "https://developer.kookapp.cn/doc/event/user",
+        "x-example-parse": "raw"
+      },
+      "EventD": {
+        "title": "事件数据体",
+        "description": "网关 EVENT 信令与 Webhook 推送中的 d 字段。先用 d.type 区分消息事件（1/2/3/4/8/9/10/12）与系统事件（255），系统事件再用 d.extra.type 区分具体事件。",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/SystemEventAddedReaction"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventDeletedReaction"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventUpdatedMessage"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventDeletedMessage"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventAddedChannel"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventUpdatedChannel"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventDeletedChannel"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventPinnedMessage"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventUnpinnedMessage"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventUpdatedPrivateMessage"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventDeletedPrivateMessage"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventPrivateAddedReaction"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventPrivateDeletedReaction"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventJoinedGuild"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventExitedGuild"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventUpdatedGuildMember"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventGuildMemberOnline"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventGuildMemberOffline"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventAddedRole"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventDeletedRole"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventUpdatedRole"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventUpdatedGuild"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventDeletedGuild"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventAddedBlockList"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventDeletedBlockList"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventAddedEmoji"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventRemovedEmoji"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventUpdatedEmoji"
+          },
+          {
+            "$ref": "#/components/schemas/MessageEventText"
+          },
+          {
+            "$ref": "#/components/schemas/MessageEventImage"
+          },
+          {
+            "$ref": "#/components/schemas/MessageEventVideo"
+          },
+          {
+            "$ref": "#/components/schemas/MessageEventFile"
+          },
+          {
+            "$ref": "#/components/schemas/MessageEventKMarkdown"
+          },
+          {
+            "$ref": "#/components/schemas/MessageEventCard"
+          },
+          {
+            "$ref": "#/components/schemas/MessageEventItem"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventJoinedChannel"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventExitedChannel"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventUserUpdated"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventSelfJoinedGuild"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventSelfExitedGuild"
+          },
+          {
+            "$ref": "#/components/schemas/SystemEventMessageBtnClick"
+          }
+        ],
+        "x-event-count": 41,
+        "x-discriminator": "d.type = 255 → 系统事件，按 d.extra.type 判别；d.type ∈ {1,2,3,4,8,9,10,12} → 消息事件"
+      },
+      "EventEnvelope": {
+        "title": "事件信封",
+        "description": "网关 EVENT 信令（s=0）与 Webhook 推送共用的外层结构。",
+        "type": "object",
+        "required": [
+          "s",
+          "d"
+        ],
+        "properties": {
+          "s": {
+            "type": "integer",
+            "const": 0,
+            "description": "信令类型，事件固定为 0"
+          },
+          "d": {
+            "$ref": "#/components/schemas/EventD"
+          },
+          "sn": {
+            "type": "integer",
+            "description": "消息序号，仅网关推送携带；Webhook 不保证"
+          }
+        }
+      },
+      "SignalHello": {
+        "type": "object",
+        "properties": {
+          "s": {
+            "type": "integer",
+            "const": 1
+          },
+          "d": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer"
+              },
+              "session_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "title": "HELLO",
+        "description": "客户端连接 ws 时, 服务端返回握手结果",
+        "required": [
+          "s"
+        ],
+        "x-signal-code": 1,
+        "x-signal-direction": "server->client",
+        "x-source-file": "websocket.md",
+        "x-source-lines": "78-113",
+        "x-example-parse": "raw",
+        "x-error-codes": [
+          {
+            "code": 40100,
+            "message": "缺少参数"
+          },
+          {
+            "code": 40101,
+            "message": "无效的 token"
+          },
+          {
+            "code": 40102,
+            "message": "token 验证失败"
+          },
+          {
+            "code": 40103,
+            "message": "token 过期"
+          }
+        ]
+      },
+      "SignalEvent": {
+        "type": "object",
+        "title": "EVENT",
+        "description": "消息(包含聊天和通知消息)",
+        "required": [
+          "s",
+          "d",
+          "sn"
+        ],
+        "properties": {
+          "s": {
+            "type": "integer",
+            "const": 0
+          },
+          "d": {
+            "$ref": "#/components/schemas/EventD"
+          },
+          "sn": {
+            "type": "integer"
+          }
+        },
+        "x-signal-code": 0,
+        "x-signal-direction": "server->client",
+        "x-source-file": "websocket.md",
+        "x-source-lines": "114-143",
+        "x-example-parse": "raw:Expected property name or '}' in JSON at position 33 (line 4 column 9) -> strip-comments"
+      },
+      "SignalPing": {
+        "type": "object",
+        "properties": {
+          "s": {
+            "type": "integer",
+            "const": 2
+          },
+          "sn": {
+            "type": "integer"
+          }
+        },
+        "title": "PING",
+        "description": "心跳，ping",
+        "required": [
+          "s"
+        ],
+        "x-signal-code": 2,
+        "x-signal-direction": "client->server",
+        "x-source-file": "websocket.md",
+        "x-source-lines": "144-167",
+        "x-example-parse": "raw"
+      },
+      "SignalPong": {
+        "type": "object",
+        "properties": {
+          "s": {
+            "type": "integer",
+            "const": 3
+          }
+        },
+        "title": "PONG",
+        "description": "心跳，pong",
+        "required": [
+          "s"
+        ],
+        "x-signal-code": 3,
+        "x-signal-direction": "server->client",
+        "x-source-file": "websocket.md",
+        "x-source-lines": "168-179",
+        "x-example-parse": "raw"
+      },
+      "SignalResume": {
+        "type": "object",
+        "properties": {
+          "s": {
+            "type": "integer",
+            "const": 4
+          },
+          "sn": {
+            "type": "integer"
+          }
+        },
+        "title": "RESUME",
+        "description": "resume, 恢复会话",
+        "required": [
+          "s"
+        ],
+        "x-signal-code": 4,
+        "x-signal-direction": "client->server",
+        "x-source-file": "websocket.md",
+        "x-source-lines": "180-192",
+        "x-example-parse": "raw"
+      },
+      "SignalReconnect": {
+        "type": "object",
+        "properties": {
+          "s": {
+            "type": "integer",
+            "const": 5
+          },
+          "d": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer"
+              },
+              "err": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "title": "RECONNECT",
+        "description": "reconnect, 要求客户端断开当前连接重新连接",
+        "required": [
+          "s"
+        ],
+        "x-signal-code": 5,
+        "x-signal-direction": "server->client",
+        "x-source-file": "websocket.md",
+        "x-source-lines": "193-222",
+        "x-example-parse": "raw",
+        "x-error-codes": [
+          {
+            "code": 40106,
+            "message": "resume 失败, 缺少参数"
+          },
+          {
+            "code": 40107,
+            "message": "当前 `session` 已过期 (resume 失败, PING 的 sn 无效)"
+          },
+          {
+            "code": 40108,
+            "message": "无效的 `sn` , 或 `sn` 已经不存在 (resume 失败, PING 的 `sn` 无效)"
+          }
+        ],
+        "x-conflict": "CH-018：示例 d.code=41008，而状态码表列 40106/40107/40108"
+      },
+      "SignalResumeAck": {
+        "type": "object",
+        "properties": {
+          "s": {
+            "type": "integer",
+            "const": 6
+          },
+          "d": {
+            "type": "object",
+            "properties": {
+              "session_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "title": "RESUME ACK",
+        "description": "resume ack",
+        "required": [
+          "s"
+        ],
+        "x-signal-code": 6,
+        "x-signal-direction": "server->client",
+        "x-source-file": "websocket.md",
+        "x-source-lines": "223-237",
+        "x-example-parse": "raw"
+      },
+      "Signal": {
+        "title": "网关信令",
+        "description": "WebSocket 网关下发的信令帧，按 s 字段区分。",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/SignalHello"
+          },
+          {
+            "$ref": "#/components/schemas/SignalEvent"
+          },
+          {
+            "$ref": "#/components/schemas/SignalPing"
+          },
+          {
+            "$ref": "#/components/schemas/SignalPong"
+          },
+          {
+            "$ref": "#/components/schemas/SignalResume"
+          },
+          {
+            "$ref": "#/components/schemas/SignalReconnect"
+          },
+          {
+            "$ref": "#/components/schemas/SignalResumeAck"
+          }
+        ],
+        "x-signal-count": 7
+      },
+      "WebhookChallengeRequest": {
+        "title": "Webhook Challenge 请求",
+        "description": "配置 Webhook 时 KOOK 发来的校验请求，需在 1 秒内原样返回 challenge。",
+        "type": "object",
+        "properties": {
+          "s": {
+            "type": "integer",
+            "const": 0
+          },
+          "d": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "integer",
+                "const": 255
+              },
+              "channel_type": {
+                "type": "string",
+                "const": "WEBHOOK_CHALLENGE"
+              },
+              "challenge": {
+                "type": "string",
+                "description": "客户端需要原样返回的 Challenge 值"
+              },
+              "verify_token": {
+                "type": "string",
+                "description": "机器人的 verify token"
+              }
+            },
+            "required": [
+              "type",
+              "channel_type",
+              "challenge"
+            ]
+          },
+          "sn": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "s",
+          "d"
+        ],
+        "x-source-file": "webhook.md",
+        "x-source-lines": "31-43",
+        "x-example-parse": "raw"
+      },
+      "WebhookChallengeResponse": {
+        "title": "Webhook Challenge 响应",
+        "description": "对 Challenge 请求的应答体，原样回传 challenge。",
+        "type": "object",
+        "properties": {
+          "challenge": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "challenge"
+        ],
+        "x-source-file": "webhook.md"
+      },
+      "WebhookEncryptedPayload": {
+        "title": "Webhook 加密负载",
+        "description": "Webhook 开启 encrypt 后推送的外层结构，需先用 Encrypt Key 解密再按 EventEnvelope 解析。",
+        "type": "object",
+        "properties": {
+          "encrypt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "encrypt"
+        ],
+        "x-source-file": "webhook.md"
+      }
+    }
+  }
+}

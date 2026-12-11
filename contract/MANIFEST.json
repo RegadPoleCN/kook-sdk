@@ -1,0 +1,261 @@
+{
+  "generatedAt": "2026-12-09T10:07:23.864Z",
+  "schemaVersion": 1,
+  "generator": "export-contract 1.0.0",
+  "sourceCommit": "71c9cd56a86f493171e687ed3a40fe74db7452de",
+  "sourceNote": "dist/ 由 scripts/gen-oas.mjs 与 gen-events.mjs 从 official/docs/zh-cn 生成；docs/ 直接复制 official/docs/zh-cn。",
+  "groups": [
+    {
+      "id": "openapi",
+      "title": "机器可读契约（OpenAPI 3.1）",
+      "note": "HTTP 与事件的唯一结构化来源。generated.yaml 是规范文件，.json 供工具链直接读取，内容等价。",
+      "files": [
+        {
+          "path": "openapi/kook-openapi.yaml",
+          "from": "dist/oas/kook-openapi.generated.yaml",
+          "bytes": 423156,
+          "sha256": "b87ef81aefa62ee858dea679d4ef3323f7040c10b39d0a2c61b6de3eefaf5d89"
+        },
+        {
+          "path": "openapi/kook-openapi.json",
+          "from": "dist/oas/kook-openapi.generated.json",
+          "bytes": 540982,
+          "sha256": "4b615692bca754e413a9bac2130faf05ba6bf5331548f2d4e7389b5249839505"
+        },
+        {
+          "path": "openapi/kook-events.json",
+          "from": "dist/oas/kook-openapi.events.json",
+          "bytes": 128894,
+          "sha256": "eb35bbdd7b0d97bdeb59c77340e06276a081b838dc9115a4ad253a2c1e80d4c6"
+        }
+      ]
+    },
+    {
+      "id": "index",
+      "title": "速查索引（人读）",
+      "note": "端点总表与事件总表，写 dispatcher 的 type 映射时比翻契约快。",
+      "files": [
+        {
+          "path": "index/ENDPOINTS.md",
+          "from": "dist/ENDPOINTS.md",
+          "bytes": 13897,
+          "sha256": "533f6bab3d0e42d0cc08fe98372276d9304e5f9816931359076aa03d62bfeb49"
+        },
+        {
+          "path": "index/EVENTS.md",
+          "from": "dist/EVENTS.md",
+          "bytes": 5402,
+          "sha256": "eae251b4a6cd7daa6a451966b1aa299f4b391cf315bc22d41c893fcae01822ed"
+        }
+      ]
+    },
+    {
+      "id": "protocol",
+      "title": "协议与运行时语义（OAS 无法表达的部分）",
+      "note": "连接时序、重试、限流、鉴权、信封、分页、OAuth2 scope。这些是 SDK 骨架的直接依据。",
+      "files": [
+        {
+          "path": "docs/reference.md",
+          "from": "official/docs/zh-cn/reference.md",
+          "bytes": 6057,
+          "sha256": "e6db383ebf824867dab89ef069b8a15b47a9dd37c3cb646975114e02a899a0f2"
+        },
+        {
+          "path": "docs/websocket.md",
+          "from": "official/docs/zh-cn/websocket.md",
+          "bytes": 8394,
+          "sha256": "c2b7c1de88fe3a0734b76fba994412cd0333739fdc1133ad977446b3021cb07c"
+        },
+        {
+          "path": "docs/webhook.md",
+          "from": "official/docs/zh-cn/webhook.md",
+          "bytes": 9742,
+          "sha256": "f3417ddb709593895a659c7e45129a1f7f71b8ab880d4ab8f4737b5baa344bef"
+        },
+        {
+          "path": "docs/rate-limit.md",
+          "from": "official/docs/zh-cn/rate-limit.md",
+          "bytes": 971,
+          "sha256": "f37b6575c3d328e5d8b7b407228c516d3ac52e18a9caaa0734cf26981dc7e435"
+        },
+        {
+          "path": "docs/oauth2.md",
+          "from": "official/docs/zh-cn/oauth2.md",
+          "bytes": 3320,
+          "sha256": "ad3b1a6fed37065afa2707cfa3a1271da73e480fa72d9555ab8dd61811484161"
+        },
+        {
+          "path": "docs/http/gateway.md",
+          "from": "official/docs/zh-cn/http/gateway.md",
+          "bytes": 1641,
+          "sha256": "651fe7db9dc300e983ce34df268eb7bbe0f80f98ff254bc5e17734461d500397"
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "title": "数据模型（DTO 手写依据）",
+      "note": "OAS 的 components.schemas 为空，所有返回对象只能按这里手写。",
+      "files": [
+        {
+          "path": "docs/objects.md",
+          "from": "official/docs/zh-cn/objects.md",
+          "bytes": 9634,
+          "sha256": "3019129d09736266b8fdf45d562db7fa9bd7ae827290852a0aae3056a8920d47"
+        },
+        {
+          "path": "docs/event/event-introduction.md",
+          "from": "official/docs/zh-cn/event/event-introduction.md",
+          "bytes": 4072,
+          "sha256": "2a0c9d5c73507a68e094bcbe7129e3616fec9713e4158527fc2808ff217b832d"
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "title": "消息内容构造",
+      "note": "CardMessage 结构与 KMarkdown 语法，SDK 的消息构建器依据。",
+      "files": [
+        {
+          "path": "docs/cardmessage.md",
+          "from": "official/docs/zh-cn/cardmessage.md",
+          "bytes": 10684,
+          "sha256": "020bade3b2357a9bb08d57ba8c4927e5937c2b4769487f1fc7934301ed6fa402"
+        },
+        {
+          "path": "docs/kmarkdown.md",
+          "from": "official/docs/zh-cn/kmarkdown.md",
+          "bytes": 22421,
+          "sha256": "efb5ab352d51d98a6f6da83e6dc07b774096ff8dbc8e56814941496f0e8d01c2"
+        },
+        {
+          "path": "docs/kmarkdown-desc.md",
+          "from": "official/docs/zh-cn/kmarkdown-desc.md",
+          "bytes": 5318,
+          "sha256": "184fcfd25caa70167082a7066cc2704b2231d789ceaff19b262300896924062b"
+        }
+      ]
+    },
+    {
+      "id": "semantics",
+      "title": "功能域语义（只为其中某一节而收录）",
+      "note": "这四篇的端点部分与 OAS 重复，收录原因是其中的权限位表、消息配额、模板管道、线程配额、语音并发约束无法从 OAS 还原。",
+      "files": [
+        {
+          "path": "docs/http/guild-role.md",
+          "from": "official/docs/zh-cn/http/guild-role.md",
+          "bytes": 16196,
+          "sha256": "df512857b9dff7bc92e5be6fbf1d5fed74eeda14fe6c6e1188ff05ef17b45f75"
+        },
+        {
+          "path": "docs/http/message.md",
+          "from": "official/docs/zh-cn/http/message.md",
+          "bytes": 26543,
+          "sha256": "75e0414c832bc6be0c0a2e6a58af05deefe1032f40962901a737dbada7052f83"
+        },
+        {
+          "path": "docs/http/template.md",
+          "from": "official/docs/zh-cn/http/template.md",
+          "bytes": 17866,
+          "sha256": "aef6ae101c50611a5e05785c86f99bbacbe0a821c2dd935c2eb161cfc4565456"
+        },
+        {
+          "path": "docs/http/thread.md",
+          "from": "official/docs/zh-cn/http/thread.md",
+          "bytes": 21768,
+          "sha256": "7eb0f6fbeffdf4a1e7be3128d899fa3da0a6c86ca658e62632b83f30a748e429"
+        },
+        {
+          "path": "docs/http/voice.md",
+          "from": "official/docs/zh-cn/http/voice.md",
+          "bytes": 7582,
+          "sha256": "17e9a7ab3a04e54a83be0c858ca0d587cb6a3a3280dd5623da98f141cb1d5376"
+        },
+        {
+          "path": "docs/http/asset.md",
+          "from": "official/docs/zh-cn/http/asset.md",
+          "bytes": 1315,
+          "sha256": "a4d50fe296ec2af7afeb768a53752cdb0afcb68abf5e82beaebbda7d20557d08"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "path": "official/oas/kook-openapi-bundled.yaml",
+      "reason": "2022-11 冻结的旧 OAS：缺 reply_msg_id/template/thread/pin/keep-alive，role_id 错标 integer，含幽灵端点 /guild/index。误用会写出过时 SDK。"
+    },
+    {
+      "path": "dist/oas/kook-openapi.generated.d.ts",
+      "reason": "TypeScript 声明，Kotlin 无用。"
+    },
+    {
+      "path": "dist/oas/kook-openapi.events.d.ts",
+      "reason": "TypeScript 声明，Kotlin 无用。"
+    },
+    {
+      "path": "dist/oas/kook-openapi.events.yaml",
+      "reason": "与 kook-events.json 内容等价，只保留 json 一份避免双源。"
+    },
+    {
+      "path": "dist/INDEX.md",
+      "reason": "生成物导航页，工程溯源用。"
+    },
+    {
+      "path": "dist/MANIFEST.json",
+      "reason": "生成器元数据，工程溯源用。"
+    },
+    {
+      "path": "dist/MANIFEST.events.json",
+      "reason": "生成器元数据，工程溯源用。"
+    },
+    {
+      "path": "dist/VERIFICATION.json",
+      "reason": "校验报告，工程溯源用。"
+    },
+    {
+      "path": "docs/guideline.md",
+      "reason": "社区守则，非 SDK 内容。"
+    },
+    {
+      "path": "docs/privacy.md",
+      "reason": "隐私政策，非 SDK 内容。"
+    },
+    {
+      "path": "docs/milestones.md",
+      "reason": "历史开发计划，已过期。"
+    },
+    {
+      "path": "docs/design-resources.md",
+      "reason": "设计素材图，非 SDK 内容。"
+    },
+    {
+      "path": "docs/intro.md",
+      "reason": "站点首页介绍文案。"
+    },
+    {
+      "path": "docs/changelog.md",
+      "reason": "机器人模板引擎的更新日志，最新仅到 2024-11-15，与 API 契约无关。"
+    },
+    {
+      "path": "docs/message-preview.md",
+      "reason": "网页端 wasm 消息预览工具，客户端不需要。"
+    },
+    {
+      "path": "docs/example/gitlab.md",
+      "reason": "GitLab Webhook 对接示例，非 KOOK 契约。"
+    },
+    {
+      "path": "docs/http/（其余 15 篇）",
+      "reason": "端点与参数已被 OAS 完整收录，重复收录会形成双源维护风险。"
+    },
+    {
+      "path": "docs/event/（其余 7 篇）",
+      "reason": "事件字段已被 kook-events.json 收录（含 x-event-types 索引）。"
+    }
+  ],
+  "totals": {
+    "files": 22,
+    "bytes": 1285855
+  }
+}
