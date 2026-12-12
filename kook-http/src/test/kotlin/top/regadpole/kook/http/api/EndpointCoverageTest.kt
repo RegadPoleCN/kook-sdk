@@ -2,7 +2,6 @@ package top.regadpole.kook.http.api
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
-import org.junit.jupiter.api.Assumptions.assumeTrue
 import org.junit.jupiter.api.Test
 import java.io.File
 
@@ -14,7 +13,7 @@ import java.io.File
  */
 internal class EndpointCoverageTest {
 
-    /** operationId -> "METHOD path"。契约里的全部 ' + endpoints.length + ' 个端点。 */
+    /** operationId -> "METHOD expectedPath"（expectedPath 为去掉 /api/v3 前缀的 x-address）。 */
     private val endpoints: Map<String, String> = mapOf(
         "asset-create" to "POST /asset/create",
         "badge-guild" to "GET /badge/guild",
@@ -93,7 +92,7 @@ internal class EndpointCoverageTest {
         "message-unpin" to "POST /message/unpin",
         "message-update" to "POST /message/update",
         "message-view" to "GET /message/view",
-        "oauth2-token" to "POST /token",
+        "oauth2-token" to "POST /api/oauth2/token",
         "template-create" to "POST /template/create",
         "template-delete" to "POST /template/delete",
         "template-list" to "GET /template/list",
@@ -120,6 +119,137 @@ internal class EndpointCoverageTest {
         "voice-list" to "GET /voice/list",
     )
 
+    /** tag -> API 文件名。 */
+    private val tagToApiFile: Map<String, String> = mapOf(
+        "asset" to "AssetApi.kt",
+        "badge" to "BadgeApi.kt",
+        "blacklist" to "BlacklistApi.kt",
+        "channel" to "ChannelApi.kt",
+        "channel-user" to "ChannelUserApi.kt",
+        "direct-message" to "DirectMessageApi.kt",
+        "friend" to "FriendApi.kt",
+        "game" to "GameApi.kt",
+        "gateway" to "GatewayApi.kt",
+        "guild" to "GuildApi.kt",
+        "guild-emoji" to "GuildEmojiApi.kt",
+        "guild-role" to "GuildRoleApi.kt",
+        "intimacy" to "IntimacyApi.kt",
+        "invite" to "InviteApi.kt",
+        "message" to "MessageApi.kt",
+        "oauth" to "OAuthApi.kt",
+        "template" to "TemplateApi.kt",
+        "thread" to "ThreadApi.kt",
+        "user" to "UserApi.kt",
+        "user-chat" to "UserChatApi.kt",
+        "voice" to "VoiceApi.kt",
+    )
+
+    /** operationId -> tag。 */
+    private val operationTags: Map<String, String> = mapOf(
+        "asset-create" to "asset",
+        "badge-guild" to "badge",
+        "blacklist-create" to "blacklist",
+        "blacklist-delete" to "blacklist",
+        "blacklist-list" to "blacklist",
+        "channel-create" to "channel",
+        "channel-delete" to "channel",
+        "channel-kickout" to "channel",
+        "channel-list" to "channel",
+        "channel-move-user" to "channel",
+        "channel-role-create" to "channel",
+        "channel-role-delete" to "channel",
+        "channel-role-index" to "channel",
+        "channel-role-sync" to "channel",
+        "channel-role-update" to "channel",
+        "channel-update" to "channel",
+        "channel-user-list" to "channel",
+        "channel-view" to "channel",
+        "channel-user-get-joined-channel" to "channel-user",
+        "direct-message-add-reaction" to "direct-message",
+        "direct-message-create" to "direct-message",
+        "direct-message-delete" to "direct-message",
+        "direct-message-delete-reaction" to "direct-message",
+        "direct-message-list" to "direct-message",
+        "direct-message-reaction-list" to "direct-message",
+        "direct-message-update" to "direct-message",
+        "direct-message-view" to "direct-message",
+        "friend" to "friend",
+        "friend-block" to "friend",
+        "friend-delete" to "friend",
+        "friend-handle-request" to "friend",
+        "friend-request" to "friend",
+        "friend-unblock" to "friend",
+        "game" to "game",
+        "game-activity" to "game",
+        "game-create" to "game",
+        "game-delete" to "game",
+        "game-delete-activity" to "game",
+        "game-update" to "game",
+        "gateway-index" to "gateway",
+        "guild-boost-history" to "guild",
+        "guild-kickout" to "guild",
+        "guild-leave" to "guild",
+        "guild-list" to "guild",
+        "guild-mute-create" to "guild",
+        "guild-mute-delete" to "guild",
+        "guild-mute-list" to "guild",
+        "guild-nickname" to "guild",
+        "guild-user-list" to "guild",
+        "guild-view" to "guild",
+        "guild-emoji-create" to "guild-emoji",
+        "guild-emoji-delete" to "guild-emoji",
+        "guild-emoji-list" to "guild-emoji",
+        "guild-emoji-update" to "guild-emoji",
+        "guild-role-create" to "guild-role",
+        "guild-role-delete" to "guild-role",
+        "guild-role-grant" to "guild-role",
+        "guild-role-list" to "guild-role",
+        "guild-role-revoke" to "guild-role",
+        "guild-role-update" to "guild-role",
+        "intimacy-index" to "intimacy",
+        "intimacy-update" to "intimacy",
+        "invite-create" to "invite",
+        "invite-delete" to "invite",
+        "invite-invitees" to "invite",
+        "invite-list" to "invite",
+        "message-add-reaction" to "message",
+        "message-create" to "message",
+        "message-delete" to "message",
+        "message-delete-reaction" to "message",
+        "message-list" to "message",
+        "message-pin" to "message",
+        "message-reaction-list" to "message",
+        "message-send-pipemsg" to "message",
+        "message-unpin" to "message",
+        "message-update" to "message",
+        "message-view" to "message",
+        "oauth2-token" to "oauth",
+        "template-create" to "template",
+        "template-delete" to "template",
+        "template-list" to "template",
+        "template-update" to "template",
+        "category-list" to "thread",
+        "thread-create" to "thread",
+        "thread-delete" to "thread",
+        "thread-list" to "thread",
+        "thread-post" to "thread",
+        "thread-reply" to "thread",
+        "thread-view" to "thread",
+        "user-get-online-status" to "user",
+        "user-me" to "user",
+        "user-offline" to "user",
+        "user-online" to "user",
+        "user-view" to "user",
+        "user-chat-create" to "user-chat",
+        "user-chat-delete" to "user-chat",
+        "user-chat-list" to "user-chat",
+        "user-chat-view" to "user-chat",
+        "voice-join" to "voice",
+        "voice-keep-alive" to "voice",
+        "voice-leave" to "voice",
+        "voice-list" to "voice",
+    )
+
     @Test
     fun contractEndpointCountMatchesDesign() {
         assertEquals(102, endpoints.size)
@@ -127,33 +257,66 @@ internal class EndpointCoverageTest {
 
     @Test
     fun everyOperationIdAppearsInEndpointLayer() {
-        val source = apiSource()
-        val missing = endpoints.keys.filterNot { source.contains("\"" + it + "\"") }
-        assertTrue(missing.isEmpty(), "未实现的端点: " + missing)
+        val missing = endpoints.entries.filterNot { (id, signature) ->
+            val file = apiFile(id) ?: return@filterNot true
+            val source = file.readText()
+            val path = signature.substringAfter(' ')
+            source.contains(quoted(id)) &&
+                source.contains(quoted(path)) &&
+                !source.contains("TODO(\"未实现：" + id + "\")")
+        }.map { it.key }
+        assertTrue(missing.isEmpty(), "未实现或路径不符的端点: " + missing)
     }
 
     @Test
     fun endpointLayerHasNoUnknownOperations() {
-        val source = apiSource()
-        val known = endpoints.keys
         val found = Regex("\"([a-z0-9]+(?:-[a-z0-9]+)+)\"")
-            .findAll(source)
+            .findAll(apiSource())
             .map { it.groupValues[1] }
             .toSet()
-        val extra = found.filterNot { it in known }
+        val extra = found.filterNot { it in endpoints.keys }
         assertTrue(extra.isEmpty(), "契约里没有的操作名: " + extra)
     }
 
-    private fun apiSource(): String {
-        val root = projectRoot() ?: run {
-            assumeTrue(false, "找不到仓库根目录，跳过")
-            return ""
+    @Test
+    fun everyEndpointHasExpectedMethodAndPath() {
+        val wrong = mutableListOf<String>()
+        for ((id, signature) in endpoints) {
+            val method = signature.substringBefore(' ')
+            val path = signature.substringAfter(' ')
+            val source = apiFile(id)?.readText().orEmpty()
+            val found = Regex("http\\.(get|post|postAnonymous)\\(\\s*\"" + Regex.escape(path) + "\"")
+                .find(source)?.groupValues?.get(1)
+            val matched = when (method) {
+                "GET" -> found == "get"
+                else -> found == "post" || found == "postAnonymous"
+            }
+            if (!matched) wrong.add(id + ": expected " + method + " " + path + ", found " + found)
         }
-        val dir = File(root, "kook-http/src/main/kotlin/top/regadpole/kook/http/api")
-        assertTrue(dir.isDirectory, "端点层目录不存在: " + dir)
+        assertTrue(wrong.isEmpty(), "方法与路径不匹配的端点: " + wrong)
+    }
+
+    private fun apiFile(operationId: String): File? {
+        val tag = operationTags[operationId] ?: return null
+        val name = tagToApiFile[tag] ?: return null
+        val dir = apiDir() ?: return null
+        val file = File(dir, name)
+        return if (file.isFile) file else null
+    }
+
+    private fun quoted(value: String): String = "\"" + value + "\""
+
+    private fun apiSource(): String {
+        val dir = apiDir() ?: return ""
         return dir.listFiles { f -> f.name.endsWith(".kt") }
             ?.joinToString("\n") { it.readText() }
             .orEmpty()
+    }
+
+    private fun apiDir(): File? {
+        val root = projectRoot() ?: return null
+        val dir = File(root, "kook-http/src/main/kotlin/top/regadpole/kook/http/api")
+        return if (dir.isDirectory) dir else null
     }
 
     private fun projectRoot(): File? {
