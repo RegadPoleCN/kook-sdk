@@ -266,6 +266,8 @@ when (val result = handler.handle(bodyBytes)) {
 
 Webhook 的 `sn` 到 65535 后归 1（与 WebSocket 不同），去重器已按此实现。
 
+`kook-webhook` 是独立模块：`kook-framework` 不再传递依赖它，只需要 Webhook 入站的部署要自己显式引入 `top.regadpole.kook:kook-webhook`。
+
 `JdkWebhookAdapter` 是现成的 `HttpExchange` 薄封装；Ktor / Spring 适配器需要各自的服务端依赖，按需自己写三行转发即可。
 
 ## 事件丢失可见性
@@ -302,11 +304,13 @@ val bot = KookBot {
 ## 构建与测试
 
 ```bash
-./gradlew build          # 编译 + 全部单测
-./gradlew test           # 只跑测试
+./gradlew build           # 编译 + 全部单测
+./gradlew test            # 只跑测试
+./gradlew integrationTest # 真实 API 冒烟（需 KOOK_TOKEN，未设置时全部 skip）
+./gradlew :kook-gateway:slowTest  # 背压压力测试（设计尺度 1000×1s×4，约 4 分钟）
 ```
 
-当前 222 个用例全绿（core 77 / http 31 / gateway 38 / webhook 11 / framework 53 / java 12）。
+当前 245 个用例全绿（core 79 / http 44 / gateway 41 / webhook 11 / framework 55 / java 15）。
 
 测试不碰真实 API：网关用录制帧回放，HTTP 用 `FakeTransport`，Webhook 用离线构造的密文。覆盖范围包括信封 4 种 data 形态、限流 5 个响应头、sn 乱序重排、背压溢出记账、handler 超时与线程中断、虚拟线程执行器、卡片边界、命令解析 8 类语法、契约 MANIFEST sha256 校验。
 
