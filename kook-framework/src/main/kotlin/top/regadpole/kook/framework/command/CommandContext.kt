@@ -62,6 +62,7 @@ public class MessageCommandContext(
             MessageCreateRequest(
                 targetId = channelId,
                 content = KookJson.encodeToString(CardMessageSerializer, card),
+                type = 10,
             ),
         )
 }
