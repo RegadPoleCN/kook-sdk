@@ -81,8 +81,11 @@ public final class ChannelApi {
         return Bridge.blocking(cont -> delegate.roleUpdate(request, cont));
     }
 
-    public ChannelRoleOverwrite roleDelete(ChannelRoleCreateRequest request) {
-        return Bridge.blocking(cont -> delegate.roleDelete(request, cont));
+    public void roleDelete(ChannelRoleCreateRequest request) {
+        Bridge.blocking(cont -> {
+            delegate.roleDelete(request, cont);
+            return kotlin.Unit.INSTANCE;
+        });
     }
 
     public ChannelRoleSync roleSync(String channelId) {

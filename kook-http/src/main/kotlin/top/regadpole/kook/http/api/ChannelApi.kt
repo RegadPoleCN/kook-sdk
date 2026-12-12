@@ -92,12 +92,12 @@ public class ChannelApi internal constructor(private val http: KookHttp) {
             ChannelRoleOverwrite.serializer(),
         )
 
-    /** `POST /channel-role/delete`：删除一条权限覆写。 */
-    public suspend fun roleDelete(request: ChannelRoleCreateRequest): ChannelRoleOverwrite =
-        http.request(
-            http.post("/channel-role/delete", "channel-role-delete", http.json.bodyOf(request)),
-            ChannelRoleOverwrite.serializer(),
+    /** `POST /channel-role/delete`：删除一条权限覆写。契约的 `data` 为空对象，仍需校验 `code == 0`。 */
+    public suspend fun roleDelete(request: ChannelRoleCreateRequest) {
+        http.requestUnit(
+            http.post("/channel-role/delete", "channel-role-delete", http.json.bodyOf(request))
         )
+    }
 
     /** `POST /channel-role/sync`：把频道的权限覆写同步为与分组一致。 */
     public suspend fun roleSync(channelId: String): ChannelRoleSync =
