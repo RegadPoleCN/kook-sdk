@@ -92,7 +92,7 @@ subprojects {
                         pom {
                             name.set("kook-sdk :: " + project.name)
                             description.set("KOOK（开黑啦）机器人 SDK —— " + project.name)
-                            url.set("https://github.com/RegadPole/kook-sdk")
+                            url.set("https://github.com/RegadPoleCN/kook-sdk")
                             licenses {
                                 license {
                                     name.set("GNU Affero General Public License v3.0")
@@ -102,14 +102,14 @@ subprojects {
                             }
                             developers {
                                 developer {
-                                    id.set("RegadPole")
-                                    name.set("RegadPole")
+                                    id.set("RegadPoleCN")
+                                    name.set("RegadPoleCN")
                                 }
                             }
                             scm {
-                                connection.set("scm:git:https://github.com/RegadPole/kook-sdk.git")
-                                developerConnection.set("scm:git:ssh://git@github.com/RegadPole/kook-sdk.git")
-                                url.set("https://github.com/RegadPole/kook-sdk")
+                                connection.set("scm:git:https://github.com/RegadPoleCN/kook-sdk.git")
+                                developerConnection.set("scm:git:ssh://git@github.com/RegadPoleCN/kook-sdk.git")
+                                url.set("https://github.com/RegadPoleCN/kook-sdk")
                             }
                         }
                     }
