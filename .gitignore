@@ -37,3 +37,18 @@ Thumbs.db
 *.rej
 *.swp
 *~
+
+# ===== 凭据与签名材料 =====
+local.properties
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pfx
+secret.pgp
+*.asc
+
+# ===== JVM 崩溃转储（可能含内存中的 token） =====
+hs_err_pid*
+*.hprof
