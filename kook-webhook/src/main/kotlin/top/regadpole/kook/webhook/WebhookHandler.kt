@@ -18,7 +18,7 @@ import java.util.zip.Inflater
  * 不绑定任何 HTTP 框架：调用方拿到原始 body 字节丢进 [handle]，
  * 再按 [WebhookResult] 决定回什么。适配器见 `webhook/adapter` 包。
  *
- * **处理顺序不能换**（DESIGN 7.4）：
+ * **处理顺序不能换**：
  * 1. 压缩 → zlib 解压
  * 2. `{"encrypt": ...}` → AES 解密
  * 3. 解析 JSON

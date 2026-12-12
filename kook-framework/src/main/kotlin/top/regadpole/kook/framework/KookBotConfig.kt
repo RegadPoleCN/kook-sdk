@@ -10,7 +10,7 @@ import kotlin.time.Duration.Companion.seconds
 /**
  * 事件相关配置。
  *
- * 这里的每一项都直接对应 DESIGN 15 的并发模型，改任何一项都会改变丢失形态。
+ * 这里的每一项都直接对应下文的并发模型，改任何一项都会改变丢失形态。
  */
 public data class EventConfig(
     /** 有界通道容量。满了以后按 [overflow] 处理。 */

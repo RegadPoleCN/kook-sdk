@@ -18,7 +18,7 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 /**
- * 背压与并发闸门（DESIGN 11 / 15.2）。
+ * 背压与并发闸门。
  *
  * 这三条是 v4 踩过的坑，必须由测试钉死：
  * 1. SHED 下队列满要记账，不能静默丢；

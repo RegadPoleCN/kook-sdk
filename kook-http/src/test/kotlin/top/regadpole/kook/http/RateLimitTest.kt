@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test
 import java.util.concurrent.atomic.AtomicLong
 
 /**
- * 限流（DESIGN 11）。
+ * 限流。
  *
  * 服务端把「什么时候可以再发」写在响应头里，所以这里测的是**我们有没有听**：
  * 学到 remaining=0 + reset=N 之后，下一次 acquire 必须真的等到 reset 之后。

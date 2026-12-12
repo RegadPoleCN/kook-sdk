@@ -91,7 +91,7 @@ public value class Permissions(public val raw: Long) {
 /**
  * 计算某个用户在某个频道里的最终权限。
  *
- * 规则（按 KOOK 文档与实测行为归纳，见 DESIGN §5.4）：
+ * 规则（按 KOOK 文档与实测行为归纳）：
  * 1. 服务器级权限 [guild] 已由调用方从所有角色 OR 得到；若含 [Permission.ADMIN] 直接返回（管理员旁路）。
  * 2. 频道覆写 [overwrite]：`allow` 置位 → 授予；`deny` 置位 → 撤销。deny 优先于 allow。
  * 3. 限制位反过来：`allow` 置位 → 解除限制；`deny` 置位 → 加上限制。

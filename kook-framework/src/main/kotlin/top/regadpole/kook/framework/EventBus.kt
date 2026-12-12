@@ -31,7 +31,7 @@ public interface Subscription : AutoCloseable {
 /**
  * 事件总线。
  *
- * 三个设计约束，全部来自 DESIGN 6.2：
+ * 三个设计约束：
  *
  * 1. **类型安全**：用 `reified` 取 [KClass] 注册，不用字符串事件名。
  *    字符串 map 拼错只会在运行时静默失效，是最难排查的一类 bug。

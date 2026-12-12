@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test
 import java.util.concurrent.CopyOnWriteArrayList
 
 /**
- * 执行器选择（DESIGN 15.1）。
+ * 执行器选择。
  *
  * 这两条不是「能跑就行」的细节：
  * - handler 必须跑在**虚拟线程**上。用 Dispatchers.Default 会让阻塞式 handler 把

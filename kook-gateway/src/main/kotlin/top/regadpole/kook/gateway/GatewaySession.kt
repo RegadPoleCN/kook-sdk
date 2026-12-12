@@ -66,7 +66,7 @@ private sealed interface Inbound {
  * 一次网关连接的完整生命周期：建连 → 握手 → 心跳 + 收事件 → 结束。
  *
  * 一个实例只服务一次连接，**不复用**。zlib 的 [java.util.zip.Inflater] 是有状态的流，
- * 换连接必须换实例；否则上一段流的字典会让新流全部解压失败（DESIGN 7.3）。
+ * 换连接必须换实例；否则上一段流的字典会让新流全部解压失败。
  *
  * 这个类假定所有 suspend 方法都在**同一个单线程 dispatcher** 上被调用
  * （[KookDispatchers.gateway]），因此内部字段大多不是线程安全的。

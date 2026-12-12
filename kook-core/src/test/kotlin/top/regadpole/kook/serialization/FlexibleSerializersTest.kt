@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test
 /**
  * 容错序列化器的契约测试。
  *
- * 每个用例都对应 DESIGN §2.5 里一处真实存在的字段类型冲突。
+ * 每个用例都对应契约里一处真实存在的字段类型冲突。
  * 这些不是防御性编程，是实测的脏数据形态；删掉任何一个用例前先回看契约。
  */
 class FlexibleSerializersTest {

@@ -11,7 +11,7 @@ import top.regadpole.kook.KookConfigurationException
  * - [escape] 只应该作用在**用户提供的纯文本片段**上；
  * - 由本类生成的标签（`(met)` / `(rol)` / `(chn)` 等）绝不能再经过 [escape]，
  *   否则标签会被转义成字面量，提及参数直接失效。
- * - 命令解析也必须在转义**之前**完成（见 DESIGN.md §6），否则 `(met)123(met)`
+ * - 命令解析也必须在转义**之前**完成，否则 `(met)123(met)`
  *   这种占位符会被吃掉。
  */
 public object KMarkdown {

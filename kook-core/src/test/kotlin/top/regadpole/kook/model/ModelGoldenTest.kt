@@ -15,7 +15,7 @@ import top.regadpole.kook.serialization.KookJson
  * 领域模型的 golden JSON 反序列化测试。
  *
  * 每个用例用一段**贴近线上真实返回**的 JSON，而不是按模型字段顺序手写的理想 JSON。
- * 契约里有 20 处字段类型冲突（DESIGN §2.5），只按模型手写输入等于自证：
+ * 契约里有 20 处字段类型冲突，只按模型手写输入等于自证：
  * 类型冲突永远测不出来。
  */
 class ModelGoldenTest {

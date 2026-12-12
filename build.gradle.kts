@@ -66,7 +66,7 @@ subprojects {
         apply(plugin = "signing")
 
         // 产物形态：普通模块出 jar + sources；kook-java 额外出真正的 javadoc。
-        // Kotlin 模块的 javadoc 需要 Dokka，发布前再接（见 DESIGN §12 P7）。
+        // Kotlin 模块的 javadoc 需要 Dokka，发布前再接。
         if (name != "kook-bom") {
             plugins.withId("java") {
                 extensions.configure<JavaPluginExtension>("java") {

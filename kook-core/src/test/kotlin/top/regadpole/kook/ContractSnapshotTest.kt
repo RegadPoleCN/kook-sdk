@@ -12,7 +12,7 @@ import java.io.File
 import java.security.MessageDigest
 
 /**
- * 契约快照校验（DESIGN 11）。
+ * 契约快照校验：contract/ 下 22 个文件的 sha256 必须与 MANIFEST.json 一致。
  *
  * SDK 的每一个字段名、每一个端点路径都是从 `contract/` 抄下来的。契约一改，抄错的地方
  * 不会编译失败——只会安静地反序列化出一堆 null。所以这里对 MANIFEST 里记录的 sha256
@@ -81,6 +81,6 @@ internal class ContractSnapshotTest {
         val spec = Json.parseToJsonElement(File(root!!, "contract/openapi/kook-openapi.json").readText()).jsonObject
         val paths = spec.getValue("paths").jsonObject
         val count = paths.values.sumOf { it.jsonObject.size }
-        assertEquals(102, count, "契约的端点总数变了，DESIGN 2.1 的基线需要同步")
+        assertEquals(102, count, "契约的端点总数变了，请同步 contract/MANIFEST.json 与 kook-java 的端点覆盖测试。")
     }
 }

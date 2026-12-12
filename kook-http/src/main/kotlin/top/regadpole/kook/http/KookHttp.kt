@@ -45,7 +45,7 @@ public class KookHttp(
     /**
      * 每个请求默认带的 `Accept-Language`。
      *
-     * DESIGN 13 的 v5 决策：固定 `zh-cn`，因为 KOOK 的错误 message 只有中文版
+     * 固定 `zh-cn`：因为 KOOK 的错误 message 只有中文版
      * 是完整的，英文版缺字段。需要别的语言时在这里改。
      */
     public val acceptLanguage: String = DEFAULT_LANGUAGE,

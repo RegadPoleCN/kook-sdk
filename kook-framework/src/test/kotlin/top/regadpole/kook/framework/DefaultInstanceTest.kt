@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 /**
- * [KookBot.default] 的四条硬规则（DESIGN 14.4）。
+ * [KookBot.default] 的四条硬规则：
  *
  * JKook 的病根是库内部到处读单例：想写测试就得先污染全局状态，跑完还清不干净。
  * 所以这里刻意把规则写成可执行的断言，包括「读未注册的 default 必须抛异常且带修复代码」。

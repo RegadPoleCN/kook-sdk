@@ -9,7 +9,7 @@ import java.io.File
  * 端点覆盖测试（自动生成，勿手改）。
  *
  * 由 tools/gen-endpoints.mjs 从契约生成。契约新增端点时本测试直接变红，
- * 强制 review 契约 diff —— 这是 DESIGN 第 8 节第 3 条的全部目的。
+ * 强制 review 契约 diff —— 契约变更必须先过人工确认，不能被生成器静默吸收。
  */
 internal class EndpointCoverageTest {
 

@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 
 /**
- * WS 状态机回放（DESIGN 11 要求的「录制帧回放」）。
+ * WS 状态机回放（录制帧回放）。
  *
  * 用一个脚本化的假传输层灌帧，验证三件在生产里最容易错的事：
  * 1. 顺序交付；

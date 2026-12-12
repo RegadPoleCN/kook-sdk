@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 /**
- * 卡片 DSL 与契约边界（DESIGN 11）。
+ * 卡片 DSL 与契约边界。
  *
  * 这些数字来自契约文档，改错了会在服务端被静默拒绝（消息发不出去但不报错），
  * 所以每一条边界都要有测试钉住。

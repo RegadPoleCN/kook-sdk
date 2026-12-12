@@ -3,7 +3,7 @@ package top.regadpole.kook.event
 import kotlinx.serialization.json.JsonObject
 
 /**
- * 7 种消息事件。契约给每种各写了一份 `extra`，字段高度重叠（见 DESIGN §2.6 对照表），
+ * 7 种消息事件。契约给每种各写了一份 `extra`，字段高度重叠，
  * 这里共用 [MessageExtra] 超集模型，差异字段可空。
  *
  * type 8（音频）在 `x-envelope` 里有声明但没有 schema，落到 [UnknownEvent]。

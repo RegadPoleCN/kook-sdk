@@ -117,7 +117,7 @@ public class KookBot internal constructor(
 
     /** 事件总线。 */
     public val events: EventBus = EventBus { event, error ->
-        // handler 异常只记录，绝不断开网关（DESIGN 6.2 第 4 条）。
+        // handler 异常只记录，绝不断开网关。
         onHandlerError?.invoke(event, error)
     }
 

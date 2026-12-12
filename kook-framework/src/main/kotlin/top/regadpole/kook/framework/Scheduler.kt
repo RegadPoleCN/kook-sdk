@@ -14,7 +14,7 @@ import kotlin.time.Duration
  * - [scheduleAtFixedDelay]：上一次跑完再等固定间隔（默认，适合会慢的任务）
  * - [scheduleAtFixedRate]：按固定节拍触发，不等待上一次完成
  *
- * 刻意不做 KookBC 那种 tick 计数 + 任务 ID 管理（DESIGN 6.7）：
+ * 刻意不做 KookBC 那种 tick 计数 + 任务 ID 管理：
  * 协程的 [Job] 本身就是取消句柄，再包一层只会让用户多记一个 id。
  *
  * 所有任务都在**调用方给的 scope** 上跑，停止 bot 时随 scope 一起取消。

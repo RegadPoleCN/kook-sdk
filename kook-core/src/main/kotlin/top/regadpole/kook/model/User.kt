@@ -100,7 +100,7 @@ public data class UserBrief(
  * 契约 `/user/me` 的 schema 明确写 `{"color":{"type":"string"}}`，
  * 文档示例是 `{"color":"#34A853","text":"机器人"}`，`bg_color` 还会带 alpha
  * （`"#0096FF33"`）。全库只有 `guild-role` 的 `color` 是整数
- * （DESIGN §2.5 的 7 处 color 冲突里，属于字符串的是这里的两个）。
+ * （契约里 7 处 color 字段类型冲突中，属于字符串的是这里的两个）。
  */
 @Serializable
 public data class UserTag(

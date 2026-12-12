@@ -19,7 +19,7 @@ import top.regadpole.kook.http.transport.KookRequest
 /**
  * 信封解包测试：覆盖 data 的全部七种形态。
  *
- * 这七种不是猜的，是 102 个端点实测分布（DESIGN 2.2）。
+ * 这七种不是猜的，是 102 个端点实测分布。
  * 任何一处判错，对应的一批端点就会静默返回空值或抛假异常。
  */
 class EnvelopeTest {

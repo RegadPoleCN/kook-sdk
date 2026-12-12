@@ -175,7 +175,7 @@ public final class BotConfigBuilder {
 
     /**
      * 直接构造 {@link KookBot}。这是 {@code KookBot.builder()...build()} 的终点，
-     * 也是 DESIGN 10.2 里展示的用法。
+     * 与 Kotlin 侧 KookBotConfig 的用法一致。
      *
      * @throws IllegalArgumentException token 为空时
      */

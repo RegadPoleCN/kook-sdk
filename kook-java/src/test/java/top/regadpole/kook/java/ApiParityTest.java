@@ -13,7 +13,7 @@ import java.util.TreeSet;
 import org.junit.jupiter.api.Test;
 
 /**
- * Java 门面与 Kotlin 端点层的覆盖率强制测试（DESIGN 10）。
+ * Java 门面与 Kotlin 端点层的覆盖率强制测试。
  *
  * 门面是手写/生成的镜像层，最容易出的问题是「Kotlin 加了方法，Java 忘了补」。
  * 这个测试用反射逐对比方法名与参数个数，漏一个就红。
@@ -112,7 +112,7 @@ class ApiParityTest {
                 total++;
             }
         }
-        // DESIGN 5.2：102 个端点全部覆盖。
+        // 102 个端点全部覆盖。
         assertEquals(102, total, "Java 门面的公开方法总数应与 102 个端点一致");
     }
 

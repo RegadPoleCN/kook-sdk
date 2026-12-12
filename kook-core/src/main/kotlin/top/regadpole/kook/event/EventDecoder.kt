@@ -14,7 +14,7 @@ import kotlinx.serialization.json.jsonPrimitive
  * 1. kotlinx.serialization 的 `oneOf` 是"逐个尝试，第一个成功的算"，对 41 个分支
  *    意味着最坏 41 次完整反序列化；而且字段大量可空时**第一个分支几乎总是成功**，
  *    结果永远是 AddedReaction。
- * 2. 契约有 20 处类型冲突（DESIGN §2.5），oneOf 无法表达"哪个字段是判别式"。
+ * 2. 契约有 20 处类型冲突（见 contract/openapi/kook-openapi.json 的 x-id-rule），oneOf 无法表达"哪个字段是判别式"。
  * 3. 判别式是明确的：`d.type == 255` → 系统事件，再看 `d.extra.type` 字符串。
  *
  * 任何解析失败都返回 [UnknownEvent]，**绝不抛异常**——一个畸形帧不能让整个连接停摆。

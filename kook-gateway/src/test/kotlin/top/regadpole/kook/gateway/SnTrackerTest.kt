@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test
 /**
  * sn 追踪测试。
  *
- * 语义是 at-most-once（DESIGN 7.2）：resumeSn 回的是「已收到的最大 sn」，
+ * 语义是 at-most-once：resumeSn 回的是「已收到的最大 sn」，
  * 不是「已处理的最大 sn」。重复执行 /ban 比丢一次更难排查。
  */
 class SnTrackerTest {

@@ -62,7 +62,7 @@ public final class KookClient implements AutoCloseable {
 
     /** 用 bot token 创建默认客户端（OkHttp 传输 + 令牌桶限流）。 */
     public KookClient(String token) {
-        // Kotlin 次构造器没有 @JvmOverloads（主模块零 Jvm 注解，见 DESIGN 10），
+        // Kotlin 次构造器没有 @JvmOverloads（主模块零 Jvm 注解，Java 侧靠本模块显式包装），
         // 所以 Java 侧必须把 6 个参数全部给齐，不能靠默认值。
         this(new top.regadpole.kook.http.KookClient(token, new top.regadpole.kook.http.transport.OkHttpTransport(),
                 new top.regadpole.kook.http.ratelimit.TokenBucketRateLimiter(),

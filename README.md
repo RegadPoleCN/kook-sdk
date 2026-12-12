@@ -21,6 +21,7 @@
 - [构建与测试](#构建与测试)
 - [发布](#发布)
 - [契约与代码生成](#契约与代码生成)
+- [许可证](#许可证)
 
 ## 特性
 
@@ -314,7 +315,7 @@ val bot = KookBot {
 
 测试不碰真实 API：网关用录制帧回放，HTTP 用 `FakeTransport`，Webhook 用离线构造的密文。覆盖范围包括信封 4 种 data 形态、限流 5 个响应头、sn 乱序重排、背压溢出记账、handler 超时与线程中断、虚拟线程执行器、卡片边界、命令解析 8 类语法、契约 MANIFEST sha256 校验。
 
-工具链要求：JDK 21（`gradle.properties` 里 `org.gradle.java.installations.paths` 指向本机 JDK 21）。
+工具链要求：JDK 21。Gradle 会自动探测本机已安装的 JDK 21；若探测失败，用 `-Porg.gradle.java.installations.paths=/path/to/jdk21` 显式指定，不要把本机路径写进 `gradle.properties`。
 
 示例工程是复合构建，不需要先装到本地仓库：
 
@@ -333,6 +334,9 @@ export KOOK_TOKEN=你的机器人令牌
 # 带签名（不传这两个参数就不签名，本地构建不受影响）
 ./gradlew publish -PsigningKey="$(cat secret.pgp)" -PsigningPassword=...
 ```
+
+
+> `secret.pgp` 是签名私钥，绝不入库（已在 `.gitignore` 中）。
 
 `gradle.properties` 里的 `version` 当前是 `0.1.0-SNAPSHOT`；正式发版前改成 `0.1.0` 并去掉 SNAPSHOT 时间戳。Maven Central 账号、GPG 密钥、Portal token 需要自行准备。
 

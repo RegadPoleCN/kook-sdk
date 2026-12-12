@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 /**
- * [ClientRegistry]（DESIGN 14.5）。
+ * [ClientRegistry]。
  *
  * 这里不测 startAll 的真实启动（那要打真实网关），只测它不该做的事：
  * 不覆盖同名实例、不碰 [KookBot.default]、stopAll 对未启动实例是安全的。

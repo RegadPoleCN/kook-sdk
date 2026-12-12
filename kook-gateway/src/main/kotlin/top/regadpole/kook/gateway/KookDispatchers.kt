@@ -8,7 +8,7 @@ import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
 /**
- * 三个执行器（DESIGN 15.1）。
+ * 三个执行器。
  *
  * 为什么不直接用 `Dispatchers.Default`：
  * - 网关读循环必须**单线程且固定**。`Dispatchers.Default.limitedParallelism(1)` 只保证并发度为 1，

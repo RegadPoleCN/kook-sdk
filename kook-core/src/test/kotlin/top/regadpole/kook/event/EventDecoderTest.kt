@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test
 /**
  * 事件解码测试。
  *
- * 判别链是手写的（DESIGN 5.3）：d.type==255 -> 系统事件看 d.extra.type；1..12 -> 消息事件。
+ * 判别链是手写的：d.type==255 -> 系统事件看 d.extra.type；1..12 -> 消息事件。
  * 最关键的一条：任何畸形帧都必须落到 UnknownEvent，绝不能抛异常。
  */
 class EventDecoderTest {

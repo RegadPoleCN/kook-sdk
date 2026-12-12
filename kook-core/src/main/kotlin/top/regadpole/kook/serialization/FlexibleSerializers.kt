@@ -14,7 +14,7 @@ import kotlinx.serialization.json.JsonPrimitive
 /**
  * 把 JSON 的任意标量（字符串 / 数字 / 布尔）都读成 [String]。
  *
- * KOOK 的契约里 `id` 字段在 37 处声明为 string、11 处声明为 number（见 DESIGN §2.5），
+ * KOOK 的契约里 `id` 字段在 37 处声明为 string、11 处声明为 number，
  * 服务端实际也可能两种都给。所有 id 类字段都必须用这个序列化器，
  * 否则一旦收到 `"id": 123` 就整个响应反序列化失败。
  *
@@ -119,7 +119,7 @@ public object FlexibleLongSerializer : KSerializer<Long> {
  * 把 `null` / `false` / `{}` 都读成空列表，把单个对象读成单元素列表。
  *
  * 契约里 `attachments` 声明为 array，但 `direct-message-view` 实际返回 `false`，
- * `message-view` 返回 `null`（DESIGN §2.5）。
+ * `message-view` 返回 `null`。
  */
 public class FlexibleListSerializer<T>(
     private val elementSerializer: KSerializer<T>,
@@ -147,7 +147,7 @@ public class FlexibleListSerializer<T>(
 }
 
 /**
- * 分页的 `sort` 字段有三态：`{"id": -1}` / `[]` / 缺失（DESIGN §2.5）。
+ * 分页的 `sort` 字段有三态：`{"id": -1}` / `[]` / 缺失。
  *
  * 三种形态无法用强类型表达，统一落到 [JsonElement] 上由调用方自行解释。
  */

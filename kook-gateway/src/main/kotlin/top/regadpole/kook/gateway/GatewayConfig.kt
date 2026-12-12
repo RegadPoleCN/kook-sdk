@@ -6,7 +6,7 @@ import kotlin.time.Duration.Companion.seconds
 /**
  * 队列满时的行为。
  *
- * 这是 DESIGN 15.2 里唯一需要用户显式选择的语义分歧：
+ * 这是本配置里唯一需要用户显式选择的语义分歧：
  * 心跳优先还是零丢失优先。
  */
 public enum class OverflowPolicy {
@@ -20,7 +20,7 @@ public enum class OverflowPolicy {
 /**
  * 网关层配置。
  *
- * 所有默认值都对齐 DESIGN 15.2 / 15.4：容量 2048、64 个消费者、handler 超时 30s。
+ * 所有默认值都对齐上文的并发与重连约定：容量 2048、64 个消费者、handler 超时 30s。
  */
 public data class GatewayConfig(
     /** 是否要求服务端压缩帧。对应 `/gateway/index?compress=`，默认开启。 */

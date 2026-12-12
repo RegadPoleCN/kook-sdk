@@ -15,7 +15,7 @@ public open class KookException(
  * 服务端返回了非 0 的业务码。
  *
  * [code] 是信封里的 `code`，[message] 是信封里的 `message`。
- * 常见的非 0 码见 DESIGN 附录；401/403 这类 HTTP 层错误另见 [KookHttpException]。
+ * 常见的非 0 码见 KOOK 开放平台错误码文档；401/403 这类 HTTP 层错误另见 [KookHttpException]。
  */
 public class KookApiException(
     public val code: Int,

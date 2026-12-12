@@ -9,7 +9,7 @@ import java.nio.file.Files
 import java.nio.file.Path
 
 /**
- * 丢失台账的落盘与共享（DESIGN 15.3.3）。
+ * 丢失台账的落盘与共享。
  *
  * 三条硬约束在这里钉死：
  * 1. recordLoss 不阻塞（跑在读循环上，阻塞就等于制造新的丢失）；

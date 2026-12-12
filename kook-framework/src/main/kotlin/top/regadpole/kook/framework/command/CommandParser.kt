@@ -5,7 +5,7 @@ package top.regadpole.kook.framework.command
  *
  * 只做一件事：把一行 KMarkdown 原文切成"命令名 + 参数列表"。
  *
- * **必须在 KMarkdown 转义之前调用**（DESIGN 6.3）。KOOK 客户端发来的原文里，
+ * **必须在 KMarkdown 转义之前调用**。KOOK 客户端发来的原文里，
  * 提及是 `(met)123456(met)` 这种占位符；如果先转义，占位符会变成纯文本，
  * 用户参数就永远解析不出 User 了。这是本项目最容易踩的一个坑。
  *

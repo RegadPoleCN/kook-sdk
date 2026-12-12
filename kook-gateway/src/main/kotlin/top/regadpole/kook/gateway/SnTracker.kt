@@ -13,7 +13,7 @@ public data class LostRange(public val from: Int, public val to: Int) {
 /**
  * sn 追踪：乱序重排 + 空洞检测。
  *
- * 语义是 **at-most-once**（DESIGN 7.2，用户拍板）：
+ * 语义是 **at-most-once**：
  * [lastReceived] 表示「已收到的最大 sn」，不是「已处理」。PING 回传的就是它。
  *
  * 这样做的代价是崩溃时在途事件确定丢失（服务端不会重放），收益是**没有停滞风险**：

@@ -14,7 +14,7 @@ import org.junit.jupiter.api.Test
 /**
  * Webhook 处理管线测试。
  *
- * 处理顺序是硬性的（DESIGN 7.4）：解压 -> 解密 -> 解析 -> challenge -> verify_token -> sn 去重。
+ * 处理顺序是硬性的：解压 -> 解密 -> 解析 -> challenge -> verify_token -> sn 去重。
  * 顺序错了要么解不出来，要么把伪造请求当正常事件消费。
  */
 class WebhookHandlerTest {

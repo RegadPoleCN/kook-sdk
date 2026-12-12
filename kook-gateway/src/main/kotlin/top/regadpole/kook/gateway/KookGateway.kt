@@ -35,7 +35,7 @@ internal class QueuedEvent(
 /**
  * 网关：把 WebSocket 的字节流变成 [KookEvent] 流。
  *
- * 这是整个 SDK 最复杂的一个类，复杂度全部来自 DESIGN 7.1 的八步连接流程。
+ * 这是整个 SDK 最复杂的一个类，复杂度全部来自 KOOK 网关的八步连接流程。
  * 拆成两层：
  * - [GatewaySession] 负责**一次**连接（握手、心跳、读帧、zlib），失败即返回；
  * - 本类负责**跨连接**的策略（退避序列、resume 还是重取 gateway、session 何时作废）。
@@ -152,7 +152,7 @@ public class KookGateway(
     /**
      * 停止网关。
      *
-     * 顺序不可换（DESIGN 15.3.4）：
+     * 顺序不可换：
      * 1. 标记 stopping 并关闭当前 socket，让读循环尽快退出；
      * 2. 关闭队列，消费者把剩下的吃完；
      * 3. 等待最多 [GatewayConfig.shutdownGrace]，超时部分计入 SHUTDOWN_DISCARD；
@@ -327,7 +327,7 @@ public class KookGateway(
     /**
      * 会话作废：清空 sn 与暂存区，并逐条记账。
      *
-     * DESIGN 7.1 强调：**不能静默 clear**。暂存区里那些已经收到但没交付的帧
+     * **不能静默 clear**。暂存区里那些已经收到但没交付的帧
      * 会因为 session 重建而永久丢失，必须留下痕迹。
      */
     private fun resetSession(reason: String) {
@@ -446,7 +446,7 @@ public class KookGateway(
     // ------------------------------------------------------------ 丢失可见性输出
 
     /**
-     * 周期汇总（DESIGN 15.3.4）。
+     * 周期汇总。
      *
      * 只在**本周期有丢失**时打一条 WARN，避免空闲时刷屏。
      * 计数走 [EventJournal.losses] 热流累加，不读明细缓冲——缓冲会被覆盖，
@@ -479,7 +479,7 @@ public class KookGateway(
     }
 
     /**
-     * JVM 关闭钩子：best-effort 把剩余明细写日志（DESIGN 15.3.4）。
+     * JVM 关闭钩子：best-effort 把剩余明细写日志。
      *
      * **必须说清的限制**：SIGKILL / OOM Killer / 断电时这个钩子根本不会执行，
      * 此时丢失无法输出。要覆盖只能让每条丢失同步落盘（[EventJournal.appending]）。

@@ -20,7 +20,7 @@ import java.util.concurrent.Executors
  * - [FakeHttpTransport] 只回一条 `/gateway/index` 的成功响应；
  * - [FakeWsTransport] 把脚本化帧灌进 [KookWsListener]。
  *
- * 用它可以把 DESIGN 11 要求的「录制帧回放」做成确定性测试，不碰真实网络。
+ * 用它可以把「录制帧回放」做成确定性测试，不碰真实网络。
  */
 internal class FakeHttpTransport(
     private val gatewayUrl: String = "ws://fake/gateway",

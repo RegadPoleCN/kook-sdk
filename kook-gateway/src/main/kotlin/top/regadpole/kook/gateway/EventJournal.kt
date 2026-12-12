@@ -10,7 +10,7 @@ import java.util.concurrent.atomic.LongAdder
 /**
  * 事件丢失的原因。
  *
- * 这套分类是 DESIGN 15.3.1 的核心：at-most-once 的代价是丢事件，
+ * 这套分类是本模块丢失台账的核心：at-most-once 的代价是丢事件，
  * 但**丢不能静默**。KookyBot（`Client.kt:483`）收到帧就更新 sn，丢了没有任何痕迹；
  * 本 SDK 要求每一条丢失都有名字、有原因、有回调、有汇总。
  */
@@ -24,13 +24,13 @@ public enum class LossReason {
     /** handler 抛异常。事件被消费了但没处理成功。 */
     HANDLER_ERROR,
 
-    /** 帧反序列化失败（契约缺口，见 DESIGN 2.6 的 type 8 音频事件）。 */
+    /** 帧反序列化失败（契约缺口：type 8 音频事件在 contract/ 里没有对应模型）。 */
     DECODE_FAILED,
 
     /**
      * sn 出现空洞：中间那些帧没有到达。
      *
-     * 这是 DESIGN 15.3.1 六类之外的补充。原设计只有六类，但空洞是 at-most-once
+     * 这是上述六类之外的补充。原设计只有六类，但空洞是 at-most-once
      * 语义下最常见的丢失形态，归到任何一类都是错的：
      * 不是解析失败、不是 handler 问题、也不是 session 重建。
      * 不单列就只能静默，而"丢不能静默"是这套设计的核心。
@@ -68,7 +68,7 @@ public data class EventLoss(
 /**
  * 丢失记账。
  *
- * 三条硬约束（DESIGN 15.3.3）：
+ * 三条硬约束：
  * 1. [recordLoss] **不得阻塞、不得抛异常**——它跑在读循环路径上，阻塞就会制造新的丢失源。
  * 2. 计数与明细分离：明细有界（环形缓冲会被覆盖），计数用 [LongAdder] 单调递增。
  * 3. **不假装是审计日志**：默认只保最近 N 条。进程被 SIGKILL / OOM 时任何代码都来不及执行，

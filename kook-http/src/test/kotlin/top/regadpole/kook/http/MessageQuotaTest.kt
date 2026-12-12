@@ -16,7 +16,7 @@ import java.time.ZoneId
 import java.time.ZonedDateTime
 
 /**
- * 消息配额（DESIGN 7.5 / P6）。
+ * 消息配额。
  *
  * 这是全库唯一「服务端不报错但会静默丢消息」的限制，所以测试重点不是计数对不对，
  * 而是**它有没有在正确的时机叫停**。
