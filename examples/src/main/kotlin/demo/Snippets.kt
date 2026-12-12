@@ -18,14 +18,14 @@ import java.nio.file.Path
 import kotlin.time.Duration.Companion.seconds
 
 /**
- * README 里出现的代码片段，逐个编译校验，避免文档与实现漂移。
+ * 文档里出现的代码片段，逐个编译校验，避免文档与实现漂移。
  *
  * 这些函数不会被调用（除了 [httpOnly] 需要真实 token），只要求能通过编译。
  */
 @Suppress("unused")
 public object Snippets {
 
-    /** README「配置项」一节。 */
+    /** docs/configuration.md「Kotlin DSL」。 */
     public fun config(): KookBot {
         return KookBot {
             token = System.getenv("KOOK_TOKEN")
@@ -58,7 +58,7 @@ public object Snippets {
         }
     }
 
-    /** README「事件丢失可见性」一节的落盘用法。 */
+    /** docs/events-and-commands.md「事件丢失与 EventJournal」的落盘用法。 */
     public fun journalToFile(): KookBot {
         return KookBot {
             token = System.getenv("KOOK_TOKEN")
@@ -66,7 +66,7 @@ public object Snippets {
         }
     }
 
-    /** README「命令系统」一节。 */
+    /** docs/events-and-commands.md「命令」的完整写法。 */
     public fun commands(bot: KookBot) {
         bot.commands {
             prefixes = listOf("/", "!")
@@ -88,7 +88,7 @@ public object Snippets {
         }
     }
 
-    /** README「卡片消息」一节。 */
+    /** docs/messages-and-cards.md「卡片消息」的完整写法。 */
     public fun card(): CardMessage = cardMessage {
         card(theme = Theme.PRIMARY) {
             header("服务器状态")
@@ -101,7 +101,7 @@ public object Snippets {
         }
     }
 
-    /** README「只用 HTTP API」一节。 */
+    /** docs/http-api.md「只使用 HTTP API」的完整写法。 */
     public suspend fun httpOnly(token: String) {
         val client = KookClient(token = token)
         try {
@@ -117,7 +117,7 @@ public object Snippets {
         }
     }
 
-    /** README「Webhook」一节。 */
+    /** docs/gateway-webhook.md「Webhook」的完整写法。 */
     public fun webhook(bodyBytes: ByteArray): String {
         val handler = WebhookHandler(
             WebhookConfig(
@@ -136,7 +136,7 @@ public object Snippets {
         }
     }
 
-    /** README「快速开始」一节里的订阅写法。 */
+    /** docs/quickstart.md「订阅事件」的写法。 */
     public fun subscribe(bot: KookBot) {
         bot.on<TextMessageEvent> { event ->
             println("收到：" + event.base.content)
