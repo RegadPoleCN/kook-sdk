@@ -2,7 +2,6 @@ package top.regadpole.kook.java;
 
 import java.util.function.BiConsumer;
 import top.regadpole.kook.framework.EventConfig;
-import top.regadpole.kook.framework.JavaConfigs;
 import top.regadpole.kook.framework.KookBotConfig;
 import top.regadpole.kook.framework.MessageQuotaConfig;
 import top.regadpole.kook.framework.RateLimitConfig;

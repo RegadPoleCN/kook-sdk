@@ -4,6 +4,7 @@ import top.regadpole.kook.gateway.EventJournal
 import top.regadpole.kook.gateway.EventLoss
 import top.regadpole.kook.gateway.OverflowPolicy
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 /**
@@ -37,7 +38,39 @@ public data class EventConfig(
     public val lossSummaryInterval: Duration = 60.seconds,
     /** 丢失回调。同步执行，务必只做记账/打日志。 */
     public val onEventLoss: ((EventLoss) -> Unit)? = null,
-)
+) {
+    /**
+     * 用毫秒构造 [EventConfig]，供 Java 门面调用。
+     *
+     * Java 不能直接调用带 value class 字段和多默认参数的 Kotlin 构造器，
+     * 统一走这个工厂；主模块保持零 JvmStatic / JvmOverloads 注解。
+     */
+    public companion object {
+        public fun fromMillis(
+            queueCapacity: Int = 2048,
+            consumerCount: Int = 64,
+            overflow: OverflowPolicy = OverflowPolicy.SHED,
+            handlerTimeoutMillis: Long = 30_000L,
+            interruptibleHandlers: Boolean = false,
+            shutdownGraceMillis: Long = 5_000L,
+            journalCapacity: Int = 1024,
+            journal: EventJournal? = null,
+            lossSummaryIntervalMillis: Long = 60_000L,
+            onEventLoss: ((EventLoss) -> Unit)? = null,
+        ): EventConfig = EventConfig(
+            queueCapacity = queueCapacity,
+            consumerCount = consumerCount,
+            overflow = overflow,
+            handlerTimeout = handlerTimeoutMillis.milliseconds,
+            interruptibleHandlers = interruptibleHandlers,
+            shutdownGrace = shutdownGraceMillis.milliseconds,
+            journalCapacity = journalCapacity,
+            journal = journal,
+            lossSummaryInterval = lossSummaryIntervalMillis.milliseconds,
+            onEventLoss = onEventLoss,
+        )
+    }
+}
 
 /** 限流配置。 */
 public data class RateLimitConfig(

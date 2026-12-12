@@ -46,7 +46,7 @@ class JavaFacadeTest {
         // Java 源码既调不到也读不懂。这正是 JavaConfigs / BotConfigBuilder 存在的理由：
         // 对外只收毫秒数。要验证时长确实被转发，用数据类相等比较。
         assertEquals(
-                top.regadpole.kook.framework.JavaConfigs.eventConfig(
+                JavaConfigs.eventConfig(
                         16, 2, OverflowPolicy.BLOCK, 1234L, false, 999L, 1024, null, 5000L, null),
                 config.getEvents());
     }

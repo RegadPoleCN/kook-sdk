@@ -64,7 +64,7 @@ import top.regadpole.kook.gateway.EventJournal;
  *
  * <p>典型用法：
  * <pre>{@code
- * KookBot bot = new KookBot(JavaConfigs.botConfig(token));
+ * KookBot bot = KookBot.builder().token(token).build();
  * bot.on(TextMessageEvent.class, event -> {
  *     System.out.println(event.getExtra().getContent());
  * });
