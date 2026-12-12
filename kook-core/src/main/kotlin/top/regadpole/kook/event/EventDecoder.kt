@@ -25,23 +25,23 @@ public object EventDecoder {
     public fun decode(d: JsonObject, sn: Int = -1): KookEvent {
         val type = (d["type"] as? JsonPrimitive)?.intOrNull
         return when {
-            type == null -> UnknownEvent(null, null, d)
+            type == null -> UnknownEvent(sn, null, null, d)
             type == 255 -> decodeSystem(d, sn)
             type in 1..12 -> decodeMessage(d, type, sn)
-            else -> UnknownEvent(type, null, d)
+            else -> UnknownEvent(sn, type, null, d)
         }
     }
 
-    private fun decodeSystem(d: JsonObject, @Suppress("UNUSED_PARAMETER") sn: Int): KookEvent {
-        val extra = d["extra"] as? JsonObject ?: return UnknownEvent(255, null, d)
-        val evType = (extra["type"] as? JsonPrimitive)?.content ?: return UnknownEvent(255, null, d)
+    private fun decodeSystem(d: JsonObject, sn: Int): KookEvent {
+        val extra = d["extra"] as? JsonObject ?: return UnknownEvent(sn, 255, null, d)
+        val evType = (extra["type"] as? JsonPrimitive)?.content ?: return UnknownEvent(sn, 255, null, d)
         val base = runCatching {
             top.regadpole.kook.serialization.KookJson.decodeFromJsonElement(
                 SystemEventBase.serializer(),
                 d,
             )
         }.getOrNull() ?: SystemEventBase()
-        return buildSystem(evType, base, extra, d)
+        return buildSystem(evType, base, extra, d, sn)
     }
 
     @Suppress("CyclomaticComplexMethod", "LongMethod")
@@ -50,6 +50,7 @@ public object EventDecoder {
         base: SystemEventBase,
         extra: JsonObject,
         raw: JsonObject,
+        sn: Int,
     ): KookEvent {
         val body = extra["body"] as? JsonObject ?: JsonObject(emptyMap())
         fun <T> bodyOf(serializer: kotlinx.serialization.KSerializer<T>): T? = runCatching {
@@ -159,11 +160,11 @@ public object EventDecoder {
             "message_btn_click" -> bodyOf(MessageBtnClickBody.serializer())?.let {
                 MessageBtnClickEvent(base, it, raw)
             }
-            else -> UnknownEvent(255, evType, raw)
-        } ?: UnknownEvent(255, evType, raw)
+            else -> UnknownEvent(sn, 255, evType, raw)
+        } ?: UnknownEvent(sn, 255, evType, raw)
     }
 
-    private fun decodeMessage(d: JsonObject, type: Int, @Suppress("UNUSED_PARAMETER") sn: Int): KookEvent {
+    private fun decodeMessage(d: JsonObject, type: Int, sn: Int): KookEvent {
         val base = runCatching {
             top.regadpole.kook.serialization.KookJson.decodeFromJsonElement(
                 MessageEventBase.serializer(),
@@ -186,7 +187,7 @@ public object EventDecoder {
             9 -> KMarkdownMessageEvent(base, extra, d)
             10 -> CardMessageEvent(base, extra, d)
             12 -> ItemMessageEvent(base, extra, (d["content"] as? JsonObject), d)
-            else -> UnknownEvent(type, null, d)
+            else -> UnknownEvent(sn, type, null, d)
         }
     }
 
@@ -201,6 +202,6 @@ public object EventDecoder {
     public fun decode(element: JsonElement, sn: Int = -1): KookEvent =
         when (element) {
             is JsonObject -> decode(element, sn)
-            else -> UnknownEvent(null, null, JsonObject(emptyMap()))
+            else -> UnknownEvent(sn, null, null, JsonObject(emptyMap()))
         }
 }

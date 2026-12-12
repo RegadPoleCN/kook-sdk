@@ -60,17 +60,13 @@ public sealed interface SystemEvent : KookEvent {
  * 无法识别的事件。**不是可选项**：契约自己就漏了 type 8，
  * 服务端新增事件时 SDK 不能让进程崩掉。
  */
-public class UnknownEvent internal constructor(
+public data class UnknownEvent(
+    /** 网关帧的 `s` 字段或 Webhook 的 sn；无 sn 的调用为 -1。 */
+    public val signal: Int,
     public val type: Int?,
     public val extraType: String?,
-    raw: JsonObject,
-) : KookEventBase() {
-    init {
-        this.raw = raw
-    }
-
-    override fun toString(): String = "UnknownEvent(type=" + type + ", extraType=" + extraType + ")"
-}
+    override val raw: JsonObject,
+) : KookEvent
 
 /** 消息事件的公共外层字段（\`d\` 除去 \`extra\`）。 */
 @Serializable

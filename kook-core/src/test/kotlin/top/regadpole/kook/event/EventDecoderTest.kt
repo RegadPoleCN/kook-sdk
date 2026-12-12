@@ -79,6 +79,20 @@ class EventDecoderTest {
     }
 
     @Test
+    fun unknownTypeCarriesSignal() {
+        val event = EventDecoder.decode(Json.parseToJsonElement("{\"type\":99}").jsonObject, 42)
+        assertTrue(event is UnknownEvent)
+        assertEquals(42, (event as UnknownEvent).signal)
+    }
+
+    @Test
+    fun missingSnDefaultsToMinusOne() {
+        val event = decode("{\"type\":99}")
+        assertTrue(event is UnknownEvent)
+        assertEquals(-1, (event as UnknownEvent).signal)
+    }
+
+    @Test
     fun malformedBodyStillProducesEvent() {
         // body 字段类型全错时，base 仍要能产出事件，不能抛。
         val event = decode("{\"type\":255,\"extra\":{\"type\":\"joined_guild\",\"body\":123}}")
