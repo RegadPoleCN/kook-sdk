@@ -1,6 +1,7 @@
 package top.regadpole.kook.http
 
 import kotlinx.coroutines.delay
+import kotlinx.serialization.serializer
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -125,6 +126,15 @@ public class KookHttp(
             )
         }
     }
+
+    /**
+     * 执行一次调用并把 `data` 解析成 [T]，类型由 reified 参数推断。
+     *
+     * Kotlin 调用方优先用这个重载；需要自定义 serializer 或从 Java 调用时用
+     * [request] 的显式 deserializer 重载。
+     */
+    public suspend inline fun <reified T> request(request: KookRequest): T =
+        request(request, serializer<T>())
 
     /**
      * 执行一次调用，只校验 `code == 0`，忽略 `data`。
