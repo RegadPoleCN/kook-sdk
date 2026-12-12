@@ -40,7 +40,7 @@
 | `kook-http` | OkHttp 传输、信封解包、限流令牌桶、消息配额、21 组端点 | core |
 | `kook-gateway` | WS 状态机、sn 追踪、zlib、有界通道、丢失台账 | http |
 | `kook-webhook` | Webhook 解压/解密/challenge/去重 + JDK 适配器 | core |
-| `kook-framework` | `KookBot` 生命周期、事件总线、命令、会话、缓存、调度 | gateway, webhook |
+| `kook-framework` | `KookBot` 生命周期、事件总线、命令、会话、缓存、调度 | gateway |
 | `kook-java` | Java 门面（纯 Java 模块） | framework |
 | `kook-bom` | 版本对齐 | — |
 

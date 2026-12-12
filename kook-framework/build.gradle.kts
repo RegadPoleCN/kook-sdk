@@ -6,7 +6,6 @@ plugins {
 
 dependencies {
     api(project(":kook-gateway"))
-    api(project(":kook-webhook"))
     api(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.jdk8)
     testImplementation(libs.junit.jupiter)

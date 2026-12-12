@@ -10,6 +10,7 @@ repositories {
 dependencies {
     implementation("top.regadpole.kook:kook-framework:0.1.0-SNAPSHOT")
     implementation("top.regadpole.kook:kook-java:0.1.0-SNAPSHOT")
+    implementation("top.regadpole.kook:kook-webhook:0.1.0-SNAPSHOT")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
     runtimeOnly("org.slf4j:slf4j-simple:2.0.16")
 }
