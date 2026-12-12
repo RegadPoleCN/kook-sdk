@@ -1,9 +1,10 @@
 # KOOK 契约包 · 注意事项与推荐用法
 
 > 面向对象：要基于 KOOK 开放平台写 Kotlin SDK 的人。
-> 生成方式：`node scripts/export-contract.mjs`。除本文件外，其余内容都由脚本从 `dist/` 与 `official/docs/zh-cn/` 复制而来（22 个文件 + `MANIFEST.json` 清单），**不要手改**——下次导出会覆盖。
-> 本文件（`NOTES.md`）是唯一手写文件，不在 `MANIFEST.json` 里，导出不会动它。
-> 一致性校验：`node scripts/export-contract.mjs --check`，退出码非 0 表示契约已过期，需重新导出。
+> 内容来源：本目录从 KOOK 开放平台官方文档（kaiheila/api-docs，MIT）整理而来，共 22 个受校验文件 + `MANIFEST.json` 清单。**不要手改**：改动需同步 `MANIFEST.json` 里的 sha256，否则 `ContractSnapshotTest` 会失败。
+> 本文件（`NOTES.md`）是手写文件，不在 `MANIFEST.json` 的校验范围内。
+> 一致性校验：`./gradlew :kook-core:test --tests "*ContractSnapshotTest*"`。
+> 上游来源：kaiheila/api-docs（MIT License），commit 71c9cd56a86f493171e687ed3a40fe74db7452de。
 
 ---
 
@@ -536,21 +537,11 @@ scope 目前只有两个：`get_user_info`（`/api/v3/user/me`，OAuth 访问时
 ## 12. 契约刷新流程
 
 ```bash
-# 1. 校验当前契约是否过期（只读，退出码非 0 = 过期）
-npm run contract:check
-
-# 2. 若过期（上游文档或生成器变了）
-npm run all              # 重建 dist/：gen → events → types → check → verify → patch:check
-npm run contract         # 重新导出 contract/（重写 MANIFEST.json 的 sha256）
-npm run contract:check   # 再确认一次
-
-# 3. 看 diff，重点核对：
-#    - openapi/kook-openapi.yaml 的 paths 增删
-#    - kook-events.json 的 components.schemas 增删
-#    - MANIFEST.json 的 sourceCommit 变化
+# 校验：sha256 与 MANIFEST.json 不一致时，ContractSnapshotTest 会失败
+./gradlew :kook-core:test --tests "*ContractSnapshotTest*"
 ```
 
-`contract/` 已纳入版本控制（`.gitignore` 只忽略 `official/`、`dist/`、`node_modules/`、`tmp/`），所以每次刷新都是一次可 review 的提交。
+`contract/` 已纳入版本控制，每次刷新都是一次可 review 的提交。
 
 ---
 
@@ -573,15 +564,15 @@ npm run contract:check   # 再确认一次
 
 ## 14. 明确不在这份契约里的东西
 
-以下内容**故意排除**，需要时回 `api-docs/official/` 或站点查：
+以下内容**故意排除**，需要时到 KOOK 开放平台文档站查看：
 
 | 内容 | 为什么排除 |
 | --- | --- |
-| `official/oas/` 旧版 OAS | 2022-11 冻结，缺 40+ 端点与全部新字段，**不可当契约** |
+| 2022-11 冻结的旧版 OAS | 缺 40+ 端点与全部新字段，**不可当契约** |
 | `*.d.ts` 类型声明 | TypeScript 专用，Kotlin 用不上；需要时用 `openapi-typescript` 现场生成 |
 | `INDEX.md` / `VERIFICATION.json` / `MANIFEST.json`（dist 的） | 工程元数据，不是 SDK 输入 |
 | `guideline.md` / `privacy.md` / `milestones.md` | 站点内容，非技术契约 |
 | `changelog.md` | 变更历史，实现时不需要（但排障时可查） |
 | `example/` 目录 | 站点示例，与契约重复 |
 
-如果后续需要其中某项，改 `scripts/export-contract.mjs` 的 `GROUPS`/`EXCLUDED` 再导出即可，**不要手工往 contract/ 里拷文件**。
+需要补充文件时，同时更新 `MANIFEST.json` 的 groups 与 sha256。

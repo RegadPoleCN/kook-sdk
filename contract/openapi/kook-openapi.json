@@ -3,14 +3,13 @@
   "info": {
     "title": "KOOK 开放平台 API",
     "version": "docs-71c9cd56a",
-    "description": "本文件由 scripts/gen-oas.mjs 从 KOOK 官方中文文档自动生成，请勿手工修改。\n权威来源：official/docs/zh-cn/**（上游 kaiheila/api-docs，MIT，commit 71c9cd56a86f493171e687ed3a40fe74db7452de）。\n旧 OAS official/oas/kook-openapi-bundled.yaml 最后实质更新于 2022-11-03，本文件只把它当结构对照，不复制其 schema。\n每个 operation 带 x-source-file / x-source-lines / x-section / x-address / x-source-sha256 溯源；x-params-unverified、x-response-unverified 标注文档缺口。\n端点 102 个 = 文档 101 个 /api/v3 接口 + 1 个 /api/oauth2/token（见 CONFLICTS.md CH-004）。\n鉴权：官方文档只给文字说明（reference.md「鉴权」节），未提供 securitySchemes；本文件按 apiKey/header 建模，Bot token 用 Bot 前缀、OAuth2 用 Bearer 前缀，见 info.x-auth 与 CONFLICTS.md CH-008。\n",
+    "description": "本文件从 KOOK 开放平台官方文档整理生成，请勿手工修改。\n权威来源：kaiheila/api-docs（MIT），commit 71c9cd56a86f493171e687ed3a40fe74db7452de。\n上游另有一份 2022-11 冻结的旧 OAS，本文件只把它当结构对照，不复制其 schema。\n每个 operation 带 x-source-file / x-source-lines / x-section / x-address / x-source-sha256 溯源；x-params-unverified、x-response-unverified 标注文档缺口。\n端点 102 个 = 文档 101 个 /api/v3 接口 + 1 个 /api/oauth2/token（含 1 个文档未列出的 OAuth2 端点）。\n鉴权：官方文档只给文字说明（reference.md「鉴权」节），未提供 securitySchemes；本文件按 apiKey/header 建模，Bot token 用 Bot 前缀、OAuth2 用 Bearer 前缀，见 info.x-auth。\n",
     "x-generator-version": "gen-oas 2.0.0",
     "x-source": {
       "repo": "kaiheila/api-docs",
-      "fork": "RegadPoleCN/kook-api-docs",
       "branch": "main",
       "commit": "71c9cd56a86f493171e687ed3a40fe74db7452de",
-      "docsDir": "official/docs/zh-cn",
+      "docsDir": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn",
       "docsFiles": 46,
       "endpoints": 102
     },
@@ -48,8 +47,8 @@
         "oauth2": "Bearer"
       },
       "tokenSource": "开发者中心 → 机器人详情页（机器人 token）；POST /api/oauth2/token（OAuth2 access_token）",
-      "doc": "official/docs/zh-cn/reference.md#鉴权",
-      "note": "官方文档只给文字说明，没有提供 securitySchemes；本文件按 apiKey/header 建模，属于本站整理，见 CONFLICTS.md CH-008。"
+      "doc": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/reference.md#鉴权",
+      "note": "官方文档只给文字说明，没有提供 securitySchemes；本文件按 apiKey/header 建模，属于本站整理，见 info.x-auth。"
     },
     "x-conventions": {
       "baseUrl": "https://www.kookapp.cn/api",
@@ -61,7 +60,7 @@
       },
       "authorization": "Authorization: TOKEN_TYPE TOKEN（Bot 或 Bearer）",
       "language": "Accept-Language 头控制返回文案的 i18n",
-      "rateLimit": "基于 RFC 6585 扩展，详见 docs/zh-cn/rate-limit.md",
+      "rateLimit": "基于 RFC 6585 扩展，详见 kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/rate-limit.md",
       "pagination": {
         "page": "页码",
         "page_size": "每页数量，默认 50、最大 50",
@@ -72,7 +71,7 @@
         "meta": "page / page_total / page_size / total",
         "sort": "排序回显"
       },
-      "source": "official/docs/zh-cn/reference.md（BaseUrl / 鉴权 / 通用参数）"
+      "source": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/reference.md（BaseUrl / 鉴权 / 通用参数）"
     }
   },
   "externalDocs": {
@@ -261,7 +260,7 @@
         "type": "apiKey",
         "in": "header",
         "name": "Authorization",
-        "description": "机器人 token。请求头格式：Authorization: Bot <token>。token 在开发者中心「机器人详情」页获取；文档原文见 official/docs/zh-cn/reference.md 的「鉴权」节。文档未给出 OpenAPI securityScheme，本文件按 HTTP 头部凭据建模，TOKEN_TYPE 前缀由 description 说明（CONFLICTS.md CH-008）。"
+        "description": "机器人 token。请求头格式：Authorization: Bot <token>。token 在开发者中心「机器人详情」页获取；文档原文见 kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/reference.md 的「鉴权」节。文档未给出 OpenAPI securityScheme，本文件按 HTTP 头部凭据建模，TOKEN_TYPE 前缀由 description 说明（见 info.x-auth）。"
       },
       "oauth2Token": {
         "type": "apiKey",
@@ -342,7 +341,7 @@
           }
         },
         "x-op-name": "上传媒体文件",
-        "x-source-file": "docs/zh-cn/http/asset.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/asset.md",
         "x-source-lines": "9-40",
         "x-section": "### 上传媒体文件",
         "x-address": "/api/v3/asset/create",
@@ -415,7 +414,7 @@
           }
         },
         "x-op-name": "获取服务器 Badge",
-        "x-source-file": "docs/zh-cn/http/badge.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/badge.md",
         "x-source-lines": "9-35",
         "x-section": "### 获取服务器 Badge",
         "x-address": "/api/v3/badge/guild",
@@ -514,7 +513,7 @@
           }
         },
         "x-op-name": "加入黑名单",
-        "x-source-file": "docs/zh-cn/http/blacklist.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/blacklist.md",
         "x-source-lines": "75-105",
         "x-section": "### 加入黑名单",
         "x-address": "/api/v3/blacklist/create",
@@ -601,7 +600,7 @@
           }
         },
         "x-op-name": "移除黑名单",
-        "x-source-file": "docs/zh-cn/http/blacklist.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/blacklist.md",
         "x-source-lines": "106-134",
         "x-section": "### 移除黑名单",
         "x-address": "/api/v3/blacklist/delete",
@@ -762,7 +761,7 @@
           }
         },
         "x-op-name": "获取黑名单列表",
-        "x-source-file": "docs/zh-cn/http/blacklist.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/blacklist.md",
         "x-source-lines": "12-74",
         "x-section": "### 获取黑名单列表",
         "x-address": "/api/v3/blacklist/list",
@@ -861,7 +860,7 @@
           }
         },
         "x-op-name": "获取帖子分区列表",
-        "x-source-file": "docs/zh-cn/http/thread.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/thread.md",
         "x-source-lines": "90-154",
         "x-section": "### 获取帖子分区列表",
         "x-address": "/api/v3/category/list",
@@ -969,7 +968,7 @@
           }
         },
         "x-op-name": "创建频道角色权限",
-        "x-source-file": "docs/zh-cn/http/channel.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/channel.md",
         "x-source-lines": "563-600",
         "x-section": "### 创建频道角色权限",
         "x-address": "/api/v3/channel-role/create",
@@ -1062,7 +1061,7 @@
           }
         },
         "x-op-name": "删除频道角色权限",
-        "x-source-file": "docs/zh-cn/http/channel.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/channel.md",
         "x-source-lines": "681-710",
         "x-section": "### 删除频道角色权限",
         "x-address": "/api/v3/channel-role/delete",
@@ -1215,7 +1214,7 @@
           }
         },
         "x-op-name": "频道角色权限详情",
-        "x-source-file": "docs/zh-cn/http/channel.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/channel.md",
         "x-source-lines": "490-562",
         "x-section": "### 频道角色权限详情",
         "x-address": "/api/v3/channel-role/index",
@@ -1320,7 +1319,7 @@
           }
         },
         "x-op-name": "同步频道角色权限",
-        "x-source-file": "docs/zh-cn/http/channel.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/channel.md",
         "x-source-lines": "641-680",
         "x-section": "### 同步频道角色权限",
         "x-address": "/api/v3/channel-role/sync",
@@ -1442,7 +1441,7 @@
           }
         },
         "x-op-name": "更新频道角色权限",
-        "x-source-file": "docs/zh-cn/http/channel.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/channel.md",
         "x-source-lines": "601-640",
         "x-section": "### 更新频道角色权限",
         "x-address": "/api/v3/channel-role/update",
@@ -1653,7 +1652,7 @@
           }
         },
         "x-op-name": "根据用户 id 和服务器 id 获取用户所在语音频道",
-        "x-source-file": "docs/zh-cn/http/channel-user.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/channel-user.md",
         "x-source-lines": "11-88",
         "x-section": "### 根据用户 id 和服务器 id 获取用户所在语音频道",
         "x-address": "/api/v3/channel-user/get-joined-channel",
@@ -1844,7 +1843,7 @@
           }
         },
         "x-op-name": "创建频道",
-        "x-source-file": "docs/zh-cn/http/channel.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/channel.md",
         "x-source-lines": "171-240",
         "x-section": "### 创建频道",
         "x-address": "/api/v3/channel/create",
@@ -1923,7 +1922,7 @@
           }
         },
         "x-op-name": "删除频道",
-        "x-source-file": "docs/zh-cn/http/channel.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/channel.md",
         "x-source-lines": "346-371",
         "x-section": "### 删除频道",
         "x-address": "/api/v3/channel/delete",
@@ -2012,7 +2011,7 @@
           }
         },
         "x-op-name": "踢出语音频道中的用户",
-        "x-source-file": "docs/zh-cn/http/channel.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/channel.md",
         "x-source-lines": "459-489",
         "x-section": "### 踢出语音频道中的用户",
         "x-address": "/api/v3/channel/kickout",
@@ -2195,7 +2194,7 @@
           }
         },
         "x-op-name": "获取频道列表",
-        "x-source-file": "docs/zh-cn/http/channel.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/channel.md",
         "x-source-lines": "24-94",
         "x-section": "### 获取频道列表",
         "x-address": "/api/v3/channel/list",
@@ -2285,7 +2284,7 @@
           }
         },
         "x-op-name": "语音频道之间移动用户",
-        "x-source-file": "docs/zh-cn/http/channel.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/channel.md",
         "x-source-lines": "428-458",
         "x-section": "### 语音频道之间移动用户",
         "x-address": "/api/v3/channel/move-user",
@@ -2594,7 +2593,7 @@
           }
         },
         "x-op-name": "编辑频道",
-        "x-source-file": "docs/zh-cn/http/channel.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/channel.md",
         "x-source-lines": "241-345",
         "x-section": "### 编辑频道",
         "x-address": "/api/v3/channel/update",
@@ -2748,7 +2747,7 @@
           }
         },
         "x-op-name": "语音频道用户列表",
-        "x-source-file": "docs/zh-cn/http/channel.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/channel.md",
         "x-source-lines": "372-427",
         "x-section": "### 语音频道用户列表",
         "x-address": "/api/v3/channel/user-list",
@@ -2926,7 +2925,7 @@
           }
         },
         "x-op-name": "获取频道详情",
-        "x-source-file": "docs/zh-cn/http/channel.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/channel.md",
         "x-source-lines": "95-170",
         "x-section": "### 获取频道详情",
         "x-address": "/api/v3/channel/view",
@@ -3014,7 +3013,7 @@
           }
         },
         "x-op-name": "给某个消息添加回应",
-        "x-source-file": "docs/zh-cn/http/direct-message.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/direct-message.md",
         "x-source-lines": "331-359",
         "x-section": "### 给某个消息添加回应",
         "x-address": "/api/v3/direct-message/add-reaction",
@@ -3162,7 +3161,7 @@
           }
         },
         "x-op-name": "发送私信聊天消息",
-        "x-source-file": "docs/zh-cn/http/direct-message.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/direct-message.md",
         "x-source-lines": "172-214",
         "x-section": "### 发送私信聊天消息",
         "x-address": "/api/v3/direct-message/create",
@@ -3239,7 +3238,7 @@
           }
         },
         "x-op-name": "删除私信聊天消息",
-        "x-source-file": "docs/zh-cn/http/direct-message.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/direct-message.md",
         "x-source-lines": "249-278",
         "x-section": "### 删除私信聊天消息",
         "x-address": "/api/v3/direct-message/delete",
@@ -3334,7 +3333,7 @@
           }
         },
         "x-op-name": "删除消息的某个回应",
-        "x-source-file": "docs/zh-cn/http/direct-message.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/direct-message.md",
         "x-source-lines": "360-389",
         "x-section": "### 删除消息的某个回应",
         "x-address": "/api/v3/direct-message/delete-reaction",
@@ -3526,7 +3525,7 @@
           }
         },
         "x-op-name": "获取私信聊天消息列表",
-        "x-source-file": "docs/zh-cn/http/direct-message.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/direct-message.md",
         "x-source-lines": "55-114",
         "x-section": "### 获取私信聊天消息列表",
         "x-address": "/api/v3/direct-message/list",
@@ -3649,7 +3648,7 @@
           }
         },
         "x-op-name": "获取频道消息某回应的用户列表",
-        "x-source-file": "docs/zh-cn/http/direct-message.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/direct-message.md",
         "x-source-lines": "279-330",
         "x-section": "### 获取频道消息某回应的用户列表",
         "x-address": "/api/v3/direct-message/reaction-list",
@@ -3758,7 +3757,7 @@
           }
         },
         "x-op-name": "更新私信聊天消息",
-        "x-source-file": "docs/zh-cn/http/direct-message.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/direct-message.md",
         "x-source-lines": "215-248",
         "x-section": "### 更新私信聊天消息",
         "x-address": "/api/v3/direct-message/update",
@@ -3931,7 +3930,7 @@
           }
         },
         "x-op-name": "获取私信聊天消息详情",
-        "x-source-file": "docs/zh-cn/http/direct-message.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/direct-message.md",
         "x-source-lines": "115-171",
         "x-section": "### 获取私信聊天消息详情",
         "x-address": "/api/v3/direct-message/view",
@@ -4200,7 +4199,7 @@
           }
         },
         "x-op-name": "好友列表",
-        "x-source-file": "docs/zh-cn/http/friend.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/friend.md",
         "x-source-lines": "16-112",
         "x-section": "### 好友列表",
         "x-address": "/api/v3/friend",
@@ -4279,7 +4278,7 @@
           }
         },
         "x-op-name": "屏蔽用户",
-        "x-source-file": "docs/zh-cn/http/friend.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/friend.md",
         "x-source-lines": "200-227",
         "x-section": "### 屏蔽用户",
         "x-address": "/api/v3/friend/block",
@@ -4358,7 +4357,7 @@
           }
         },
         "x-op-name": "删除好友",
-        "x-source-file": "docs/zh-cn/http/friend.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/friend.md",
         "x-source-lines": "172-199",
         "x-section": "### 删除好友",
         "x-address": "/api/v3/friend/delete",
@@ -4444,7 +4443,7 @@
           }
         },
         "x-op-name": "处理好友申请",
-        "x-source-file": "docs/zh-cn/http/friend.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/friend.md",
         "x-source-lines": "143-171",
         "x-section": "### 处理好友申请",
         "x-address": "/api/v3/friend/handle-request",
@@ -4538,7 +4537,7 @@
           }
         },
         "x-op-name": "好友申请",
-        "x-source-file": "docs/zh-cn/http/friend.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/friend.md",
         "x-source-lines": "113-142",
         "x-section": "### 好友申请",
         "x-address": "/api/v3/friend/request",
@@ -4617,7 +4616,7 @@
           }
         },
         "x-op-name": "取消屏蔽用户",
-        "x-source-file": "docs/zh-cn/http/friend.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/friend.md",
         "x-source-lines": "228-255",
         "x-section": "### 取消屏蔽用户",
         "x-address": "/api/v3/friend/unblock",
@@ -4764,7 +4763,7 @@
           }
         },
         "x-op-name": "游戏列表",
-        "x-source-file": "docs/zh-cn/http/game.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/game.md",
         "x-source-lines": "16-81",
         "x-section": "### 游戏列表",
         "x-address": "/api/v3/game",
@@ -4877,7 +4876,7 @@
           }
         },
         "x-op-name": "添加游戏/音乐记录-开始玩/听",
-        "x-source-file": "docs/zh-cn/http/game.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/game.md",
         "x-source-lines": "205-250",
         "x-section": "### 添加游戏/音乐记录-开始玩/听",
         "x-address": "/api/v3/game/activity",
@@ -5005,7 +5004,7 @@
           }
         },
         "x-op-name": "添加游戏",
-        "x-source-file": "docs/zh-cn/http/game.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/game.md",
         "x-source-lines": "82-128",
         "x-section": "### 添加游戏",
         "x-address": "/api/v3/game/create",
@@ -5086,7 +5085,7 @@
           }
         },
         "x-op-name": "删除游戏",
-        "x-source-file": "docs/zh-cn/http/game.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/game.md",
         "x-source-lines": "177-204",
         "x-section": "### 删除游戏",
         "x-address": "/api/v3/game/delete",
@@ -5166,7 +5165,7 @@
           }
         },
         "x-op-name": "删除游戏/音乐记录-结束玩/听",
-        "x-source-file": "docs/zh-cn/http/game.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/game.md",
         "x-source-lines": "251-284",
         "x-section": "### 删除游戏/音乐记录-结束玩/听",
         "x-address": "/api/v3/game/delete-activity",
@@ -5302,7 +5301,7 @@
           }
         },
         "x-op-name": "更新游戏",
-        "x-source-file": "docs/zh-cn/http/game.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/game.md",
         "x-source-lines": "129-176",
         "x-section": "### 更新游戏",
         "x-address": "/api/v3/game/update",
@@ -5377,7 +5376,7 @@
           }
         },
         "x-op-name": "获取网关连接地址",
-        "x-source-file": "docs/zh-cn/http/gateway.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/gateway.md",
         "x-source-lines": "11-42",
         "x-section": "### 获取网关连接地址",
         "x-address": "/api/v3/gateway/index",
@@ -5554,7 +5553,7 @@
           }
         },
         "x-op-name": "服务器助力历史",
-        "x-source-file": "docs/zh-cn/http/guild.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/guild.md",
         "x-source-lines": "479-544",
         "x-section": "### 服务器助力历史",
         "x-address": "/api/v3/guild-boost/history",
@@ -5685,7 +5684,7 @@
           }
         },
         "x-op-name": "创建服务器表情",
-        "x-source-file": "docs/zh-cn/http/guild-emoji.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/guild-emoji.md",
         "x-source-lines": "86-131",
         "x-section": "### 创建服务器表情",
         "x-address": "/api/v3/guild-emoji/create",
@@ -5766,7 +5765,7 @@
           }
         },
         "x-op-name": "删除服务器表情",
-        "x-source-file": "docs/zh-cn/http/guild-emoji.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/guild-emoji.md",
         "x-source-lines": "161-188",
         "x-section": "### 删除服务器表情",
         "x-address": "/api/v3/guild-emoji/delete",
@@ -5930,7 +5929,7 @@
           }
         },
         "x-op-name": "获取服务器表情列表",
-        "x-source-file": "docs/zh-cn/http/guild-emoji.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/guild-emoji.md",
         "x-source-lines": "14-85",
         "x-section": "### 获取服务器表情列表",
         "x-address": "/api/v3/guild-emoji/list",
@@ -6018,7 +6017,7 @@
           }
         },
         "x-op-name": "更新服务器表情",
-        "x-source-file": "docs/zh-cn/http/guild-emoji.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/guild-emoji.md",
         "x-source-lines": "132-160",
         "x-section": "### 更新服务器表情",
         "x-address": "/api/v3/guild-emoji/update",
@@ -6113,7 +6112,7 @@
           }
         },
         "x-op-name": "添加服务器静音或闭麦",
-        "x-source-file": "docs/zh-cn/http/guild.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/guild.md",
         "x-source-lines": "419-448",
         "x-section": "### 添加服务器静音或闭麦",
         "x-address": "/api/v3/guild-mute/create",
@@ -6208,7 +6207,7 @@
           }
         },
         "x-op-name": "删除服务器静音或闭麦",
-        "x-source-file": "docs/zh-cn/http/guild.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/guild.md",
         "x-source-lines": "449-478",
         "x-section": "### 删除服务器静音或闭麦",
         "x-address": "/api/v3/guild-mute/delete",
@@ -6320,7 +6319,7 @@
           }
         },
         "x-op-name": "服务器静音闭麦列表",
-        "x-source-file": "docs/zh-cn/http/guild.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/guild.md",
         "x-source-lines": "376-418",
         "x-section": "### 服务器静音闭麦列表",
         "x-address": "/api/v3/guild-mute/list",
@@ -6440,7 +6439,7 @@
           }
         },
         "x-op-name": "创建服务器角色",
-        "x-source-file": "docs/zh-cn/http/guild-role.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/guild-role.md",
         "x-source-lines": "125-171",
         "x-section": "### 创建服务器角色",
         "x-address": "/api/v3/guild-role/create",
@@ -6489,7 +6488,7 @@
                   },
                   "role_id": {
                     "type": "string",
-                    "x-id-rule": "字段名以 _id 结尾，按文档之外的统一约定强制 string（CONFLICTS CH-001）",
+                    "x-id-rule": "字段名以 _id 结尾，按文档之外的统一约定强制 string（本仓库统一约定）",
                     "description": "角色 id",
                     "x-source-line": 237,
                     "x-original-area": "body",
@@ -6531,7 +6530,7 @@
           }
         },
         "x-op-name": "删除服务器角色",
-        "x-source-file": "docs/zh-cn/http/guild-role.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/guild-role.md",
         "x-source-lines": "224-252",
         "x-section": "### 删除服务器角色",
         "x-address": "/api/v3/guild-role/delete",
@@ -6587,7 +6586,7 @@
                   },
                   "role_id": {
                     "type": "string",
-                    "x-id-rule": "字段名以 _id 结尾，按文档之外的统一约定强制 string（CONFLICTS CH-001）",
+                    "x-id-rule": "字段名以 _id 结尾，按文档之外的统一约定强制 string（本仓库统一约定）",
                     "description": "服务器角色 id",
                     "x-source-line": 268,
                     "x-original-area": "body",
@@ -6645,7 +6644,7 @@
           }
         },
         "x-op-name": "赋予用户角色",
-        "x-source-file": "docs/zh-cn/http/guild-role.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/guild-role.md",
         "x-source-lines": "253-291",
         "x-section": "### 赋予用户角色",
         "x-address": "/api/v3/guild-role/grant",
@@ -6805,7 +6804,7 @@
           }
         },
         "x-op-name": "获取服务器角色列表",
-        "x-source-file": "docs/zh-cn/http/guild-role.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/guild-role.md",
         "x-source-lines": "66-124",
         "x-section": "### 获取服务器角色列表",
         "x-address": "/api/v3/guild-role/list",
@@ -6861,7 +6860,7 @@
                   },
                   "role_id": {
                     "type": "string",
-                    "x-id-rule": "字段名以 _id 结尾，按文档之外的统一约定强制 string（CONFLICTS CH-001）",
+                    "x-id-rule": "字段名以 _id 结尾，按文档之外的统一约定强制 string（本仓库统一约定）",
                     "description": "服务器角色 id",
                     "x-source-line": 306,
                     "x-original-area": "body",
@@ -6919,7 +6918,7 @@
           }
         },
         "x-op-name": "删除用户角色",
-        "x-source-file": "docs/zh-cn/http/guild-role.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/guild-role.md",
         "x-source-lines": "292-329",
         "x-section": "### 删除用户角色",
         "x-address": "/api/v3/guild-role/revoke",
@@ -6968,7 +6967,7 @@
                   },
                   "role_id": {
                     "type": "string",
-                    "x-id-rule": "字段名以 _id 结尾，按文档之外的统一约定强制 string（CONFLICTS CH-001）",
+                    "x-id-rule": "字段名以 _id 结尾，按文档之外的统一约定强制 string（本仓库统一约定）",
                     "description": "角色 id",
                     "x-source-line": 185,
                     "x-original-area": "body",
@@ -7077,7 +7076,7 @@
           }
         },
         "x-op-name": "更新服务器角色",
-        "x-source-file": "docs/zh-cn/http/guild-role.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/guild-role.md",
         "x-source-lines": "172-223",
         "x-section": "### 更新服务器角色",
         "x-address": "/api/v3/guild-role/update",
@@ -7177,7 +7176,7 @@
           }
         },
         "x-op-name": "踢出服务器",
-        "x-source-file": "docs/zh-cn/http/guild.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/guild.md",
         "x-source-lines": "343-375",
         "x-section": "### 踢出服务器",
         "x-address": "/api/v3/guild/kickout",
@@ -7266,7 +7265,7 @@
           }
         },
         "x-op-name": "离开服务器",
-        "x-source-file": "docs/zh-cn/http/guild.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/guild.md",
         "x-source-lines": "311-342",
         "x-section": "### 离开服务器",
         "x-address": "/api/v3/guild/leave",
@@ -7447,7 +7446,7 @@
           }
         },
         "x-op-name": "获取当前用户加入的服务器列表",
-        "x-source-file": "docs/zh-cn/http/guild.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/guild.md",
         "x-source-lines": "20-101",
         "x-section": "### 获取当前用户加入的服务器列表",
         "x-address": "/api/v3/guild/list",
@@ -7550,7 +7549,7 @@
           }
         },
         "x-op-name": "修改服务器中用户的昵称",
-        "x-source-file": "docs/zh-cn/http/guild.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/guild.md",
         "x-source-lines": "277-310",
         "x-section": "### 修改服务器中用户的昵称",
         "x-address": "/api/v3/guild/nickname",
@@ -7811,7 +7810,7 @@
           }
         },
         "x-op-name": "获取服务器中的用户列表",
-        "x-source-file": "docs/zh-cn/http/guild.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/guild.md",
         "x-source-lines": "192-276",
         "x-section": "### 获取服务器中的用户列表",
         "x-address": "/api/v3/guild/user-list",
@@ -8002,7 +8001,7 @@
           }
         },
         "x-op-name": "获取服务器详情",
-        "x-source-file": "docs/zh-cn/http/guild.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/guild.md",
         "x-source-lines": "102-191",
         "x-section": "### 获取服务器详情",
         "x-address": "/api/v3/guild/view",
@@ -8109,7 +8108,7 @@
           }
         },
         "x-op-name": "获取用户亲密度",
-        "x-source-file": "docs/zh-cn/http/intimacy.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/intimacy.md",
         "x-source-lines": "12-71",
         "x-section": "### 获取用户亲密度",
         "x-address": "/api/v3/intimacy/index",
@@ -8209,7 +8208,7 @@
           }
         },
         "x-op-name": "更新用户亲密度",
-        "x-source-file": "docs/zh-cn/http/intimacy.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/intimacy.md",
         "x-source-lines": "72-113",
         "x-section": "### 更新用户亲密度",
         "x-address": "/api/v3/intimacy/update",
@@ -8311,7 +8310,7 @@
           }
         },
         "x-op-name": "创建邀请链接",
-        "x-source-file": "docs/zh-cn/http/invite.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/invite.md",
         "x-source-lines": "78-114",
         "x-section": "### 创建邀请链接",
         "x-address": "/api/v3/invite/create",
@@ -8404,7 +8403,7 @@
           }
         },
         "x-op-name": "删除邀请链接",
-        "x-source-file": "docs/zh-cn/http/invite.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/invite.md",
         "x-source-lines": "115-144",
         "x-section": "### 删除邀请链接",
         "x-address": "/api/v3/invite/delete",
@@ -8623,7 +8622,7 @@
           }
         },
         "x-op-name": "邀请用户列表",
-        "x-source-file": "docs/zh-cn/http/invite.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/invite.md",
         "x-source-lines": "145-214",
         "x-section": "### 邀请用户列表",
         "x-address": "/api/v3/invite/invitees",
@@ -8807,7 +8806,7 @@
           }
         },
         "x-op-name": "获取邀请列表",
-        "x-source-file": "docs/zh-cn/http/invite.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/invite.md",
         "x-source-lines": "13-77",
         "x-section": "### 获取邀请列表",
         "x-address": "/api/v3/invite/list",
@@ -8899,7 +8898,7 @@
           }
         },
         "x-op-name": "给某个消息添加回应",
-        "x-source-file": "docs/zh-cn/http/message.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/message.md",
         "x-source-lines": "443-471",
         "x-section": "### 给某个消息添加回应",
         "x-address": "/api/v3/message/add-reaction",
@@ -9048,7 +9047,7 @@
           }
         },
         "x-op-name": "发送频道聊天消息",
-        "x-source-file": "docs/zh-cn/http/message.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/message.md",
         "x-source-lines": "251-321",
         "x-section": "### 发送频道聊天消息",
         "x-address": "/api/v3/message/create",
@@ -9131,7 +9130,7 @@
           }
         },
         "x-op-name": "删除频道聊天消息",
-        "x-source-file": "docs/zh-cn/http/message.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/message.md",
         "x-source-lines": "356-385",
         "x-section": "### 删除频道聊天消息",
         "x-address": "/api/v3/message/delete",
@@ -9231,7 +9230,7 @@
           }
         },
         "x-op-name": "删除消息的某个回应",
-        "x-source-file": "docs/zh-cn/http/message.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/message.md",
         "x-source-lines": "472-501",
         "x-section": "### 删除消息的某个回应",
         "x-address": "/api/v3/message/delete-reaction",
@@ -9541,7 +9540,7 @@
           }
         },
         "x-op-name": "获取频道聊天消息列表",
-        "x-source-file": "docs/zh-cn/http/message.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/message.md",
         "x-source-lines": "64-183",
         "x-section": "### 获取频道聊天消息列表",
         "x-address": "/api/v3/message/list",
@@ -9634,7 +9633,7 @@
           }
         },
         "x-op-name": "置顶频道消息",
-        "x-source-file": "docs/zh-cn/http/message.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/message.md",
         "x-source-lines": "544-573",
         "x-section": "### 置顶频道消息",
         "x-address": "/api/v3/message/pin",
@@ -9758,7 +9757,7 @@
           }
         },
         "x-op-name": "获取频道消息某回应的用户列表",
-        "x-source-file": "docs/zh-cn/http/message.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/message.md",
         "x-source-lines": "386-442",
         "x-section": "### 获取频道消息某回应的用户列表",
         "x-address": "/api/v3/message/reaction-list",
@@ -9868,7 +9867,7 @@
           }
         },
         "x-op-name": "发送管道消息",
-        "x-source-file": "docs/zh-cn/http/message.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/message.md",
         "x-source-lines": "502-543",
         "x-section": "### 发送管道消息",
         "x-address": "/api/v3/message/send-pipemsg",
@@ -9961,7 +9960,7 @@
           }
         },
         "x-op-name": "取消置顶频道消息",
-        "x-source-file": "docs/zh-cn/http/message.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/message.md",
         "x-source-lines": "574-603",
         "x-section": "### 取消置顶频道消息",
         "x-address": "/api/v3/message/unpin",
@@ -10086,7 +10085,7 @@
           }
         },
         "x-op-name": "更新频道聊天消息",
-        "x-source-file": "docs/zh-cn/http/message.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/message.md",
         "x-source-lines": "322-355",
         "x-section": "### 更新频道聊天消息",
         "x-address": "/api/v3/message/update",
@@ -10287,7 +10286,7 @@
           }
         },
         "x-op-name": "获取频道聊天消息详情",
-        "x-source-file": "docs/zh-cn/http/message.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/message.md",
         "x-source-lines": "184-250",
         "x-section": "### 获取频道聊天消息详情",
         "x-address": "/api/v3/message/view",
@@ -10469,7 +10468,7 @@
           }
         },
         "x-op-name": "创建模板",
-        "x-source-file": "docs/zh-cn/http/template.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/template.md",
         "x-source-lines": "179-234",
         "x-section": "### 创建模板",
         "x-address": "/api/v3/template/create",
@@ -10549,7 +10548,7 @@
           }
         },
         "x-op-name": "删除模板",
-        "x-source-file": "docs/zh-cn/http/template.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/template.md",
         "x-source-lines": "291-319",
         "x-section": "### 删除模板",
         "x-address": "/api/v3/template/delete",
@@ -10678,7 +10677,7 @@
           }
         },
         "x-op-name": "获取模板列表",
-        "x-source-file": "docs/zh-cn/http/template.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/template.md",
         "x-source-lines": "117-178",
         "x-section": "### 获取模板列表",
         "x-address": "/api/v3/template/list",
@@ -10869,7 +10868,7 @@
           }
         },
         "x-op-name": "更新模板",
-        "x-source-file": "docs/zh-cn/http/template.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/template.md",
         "x-source-lines": "235-290",
         "x-section": "### 更新模板",
         "x-address": "/api/v3/template/update",
@@ -11125,7 +11124,7 @@
           }
         },
         "x-op-name": "创建帖子",
-        "x-source-file": "docs/zh-cn/http/thread.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/thread.md",
         "x-source-lines": "155-234",
         "x-section": "### 创建帖子",
         "x-address": "/api/v3/thread/create",
@@ -11219,7 +11218,7 @@
           }
         },
         "x-op-name": "帖子/评论/回复删除",
-        "x-source-file": "docs/zh-cn/http/thread.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/thread.md",
         "x-source-lines": "458-488",
         "x-section": "### 帖子/评论/回复删除",
         "x-address": "/api/v3/thread/delete",
@@ -11430,7 +11429,7 @@
           }
         },
         "x-op-name": "帖子列表",
-        "x-source-file": "docs/zh-cn/http/thread.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/thread.md",
         "x-source-lines": "364-457",
         "x-section": "### 帖子列表",
         "x-address": "/api/v3/thread/list",
@@ -11760,7 +11759,7 @@
           }
         },
         "x-op-name": "回复列表",
-        "x-source-file": "docs/zh-cn/http/thread.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/thread.md",
         "x-source-lines": "489-639",
         "x-section": "### 回复列表",
         "x-address": "/api/v3/thread/post",
@@ -11914,7 +11913,7 @@
           }
         },
         "x-op-name": "评论/回复",
-        "x-source-file": "docs/zh-cn/http/thread.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/thread.md",
         "x-source-lines": "235-279",
         "x-section": "### 评论/回复",
         "x-address": "/api/v3/thread/reply",
@@ -12154,7 +12153,7 @@
           }
         },
         "x-op-name": "帖子详情",
-        "x-source-file": "docs/zh-cn/http/thread.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/thread.md",
         "x-source-lines": "280-363",
         "x-section": "### 帖子详情",
         "x-address": "/api/v3/thread/view",
@@ -12283,7 +12282,7 @@
           }
         },
         "x-op-name": "获取AccessToken",
-        "x-source-file": "docs/zh-cn/http/oauth.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/oauth.md",
         "x-source-lines": "10-49",
         "x-section": "### 获取AccessToken",
         "x-address": "/api/oauth2/token",
@@ -12394,7 +12393,7 @@
           }
         },
         "x-op-name": "创建私信聊天会话",
-        "x-source-file": "docs/zh-cn/http/user-chat.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/user-chat.md",
         "x-source-lines": "132-173",
         "x-section": "### 创建私信聊天会话",
         "x-address": "/api/v3/user-chat/create",
@@ -12474,7 +12473,7 @@
           }
         },
         "x-op-name": "删除私信聊天会话",
-        "x-source-file": "docs/zh-cn/http/user-chat.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/user-chat.md",
         "x-source-lines": "174-203",
         "x-section": "### 删除私信聊天会话",
         "x-address": "/api/v3/user-chat/delete",
@@ -12629,7 +12628,7 @@
           }
         },
         "x-op-name": "获取私信聊天会话列表",
-        "x-source-file": "docs/zh-cn/http/user-chat.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/user-chat.md",
         "x-source-lines": "14-76",
         "x-section": "### 获取私信聊天会话列表",
         "x-address": "/api/v3/user-chat/list",
@@ -12750,7 +12749,7 @@
           }
         },
         "x-op-name": "获取私信聊天会话详情",
-        "x-source-file": "docs/zh-cn/http/user-chat.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/user-chat.md",
         "x-source-lines": "77-131",
         "x-section": "### 获取私信聊天会话详情",
         "x-address": "/api/v3/user-chat/view",
@@ -12818,7 +12817,7 @@
           }
         },
         "x-op-name": "获取在线状态",
-        "x-source-file": "docs/zh-cn/http/user.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/user.md",
         "x-source-lines": "227-261",
         "x-section": "### 获取在线状态",
         "x-address": "/api/v3/user/get-online-status",
@@ -12990,7 +12989,7 @@
           }
         },
         "x-op-name": "获取当前用户信息",
-        "x-source-file": "docs/zh-cn/http/user.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/user.md",
         "x-source-lines": "15-93",
         "x-section": "### 获取当前用户信息",
         "x-address": "/api/v3/user/me",
@@ -13049,7 +13048,7 @@
           }
         },
         "x-op-name": "下线机器人",
-        "x-source-file": "docs/zh-cn/http/user.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/user.md",
         "x-source-lines": "172-198",
         "x-section": "### 下线机器人",
         "x-address": "/api/v3/user/offline",
@@ -13108,7 +13107,7 @@
           }
         },
         "x-op-name": "上线机器人",
-        "x-source-file": "docs/zh-cn/http/user.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/user.md",
         "x-source-lines": "199-226",
         "x-section": "### 上线机器人",
         "x-address": "/api/v3/user/online",
@@ -13302,7 +13301,7 @@
           }
         },
         "x-op-name": "获取目标用户信息",
-        "x-source-file": "docs/zh-cn/http/user.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/user.md",
         "x-source-lines": "94-171",
         "x-section": "### 获取目标用户信息",
         "x-address": "/api/v3/user/view",
@@ -13442,7 +13441,7 @@
           }
         },
         "x-op-name": "加入语音频道",
-        "x-source-file": "docs/zh-cn/http/voice.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/voice.md",
         "x-source-lines": "15-84",
         "x-section": "### 加入语音频道",
         "x-address": "/api/v3/voice/join",
@@ -13523,7 +13522,7 @@
           }
         },
         "x-op-name": "保持语音连接活跃",
-        "x-source-file": "docs/zh-cn/http/voice.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/voice.md",
         "x-source-lines": "160-188",
         "x-section": "### 保持语音连接活跃",
         "x-address": "/api/v3/voice/keep-alive",
@@ -13604,7 +13603,7 @@
           }
         },
         "x-op-name": "离开语音频道",
-        "x-source-file": "docs/zh-cn/http/voice.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/voice.md",
         "x-source-lines": "132-159",
         "x-section": "### 离开语音频道",
         "x-address": "/api/v3/voice/leave",
@@ -13708,7 +13707,7 @@
           }
         },
         "x-op-name": "获取频道列表",
-        "x-source-file": "docs/zh-cn/http/voice.md",
+        "x-source-file": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/http/voice.md",
         "x-source-lines": "85-131",
         "x-section": "### 获取频道列表",
         "x-address": "/api/v3/voice/list",

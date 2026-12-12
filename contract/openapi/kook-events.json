@@ -3,14 +3,13 @@
   "info": {
     "title": "KOOK 开放平台事件与信令契约",
     "version": "docs-71c9cd56a",
-    "description": "从 KOOK 官方文档 docs/zh-cn/event/*.md 与 websocket.md / webhook.md 抽取的事件与信令结构，供 SDK 生成强类型事件回调。\n事件不是 HTTP 端点，因此本契约 paths 为空对象；HTTP 端点见 kook-openapi.generated.yaml。\n事件区分方式：d.type = 255 为系统事件，再用 d.extra.type 判别具体类型；d.type 为 1/2/3/4/8/9/10/12 为消息事件。\n示例来自官方文档，其中含行内注释或尾随逗号的示例已按容错规则修复，修复路径记录在每个 schema 的 x-example-parse 注解。",
+    "description": "从 KOOK 官方中文文档的事件与连接章节抽取的事件与信令结构，供 SDK 生成强类型事件回调。\n事件不是 HTTP 端点，因此本契约 paths 为空对象；HTTP 端点见 kook-openapi.yaml。\n事件区分方式：d.type = 255 为系统事件，再用 d.extra.type 判别具体类型；d.type 为 1/2/3/4/8/9/10/12 为消息事件。\n示例来自官方文档，其中含行内注释或尾随逗号的示例已按容错规则修复，修复路径记录在每个 schema 的 x-example-parse 注解。",
     "x-generator-version": "gen-events 1.0.0",
     "x-source": {
       "repo": "kaiheila/api-docs",
-      "fork": "RegadPoleCN/kook-api-docs",
       "branch": "main",
       "commit": "71c9cd56a86f493171e687ed3a40fe74db7452de",
-      "docsDir": "official/docs/zh-cn",
+      "docsDir": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn",
       "eventFiles": 8,
       "events": 41,
       "signals": 7
@@ -58,7 +57,7 @@
         "sn"
       ],
       "dType": "1 文字 / 2 图片 / 3 视频 / 4 文件 / 8 音频 / 9 KMarkdown / 10 card / 255 系统",
-      "source": "docs/zh-cn/event/event-introduction.md"
+      "source": "kaiheila/api-docs@71c9cd56a86f:docs/zh-cn/event/event-introduction.md"
     },
     "x-signals": [
       {
@@ -2144,7 +2143,7 @@
                     },
                     "description": "被封禁成员 id 列表",
                     "x-original-type": "array",
-                    "x-id-rule": "字段名以 _id 结尾，按统一约定强制 string（CONFLICTS CH-001）"
+                    "x-id-rule": "字段名以 _id 结尾，按统一约定强制 string（本仓库统一约定）"
                   }
                 }
               }
@@ -2215,7 +2214,7 @@
                     },
                     "description": "被封禁成员 id 列表",
                     "x-original-type": "array",
-                    "x-id-rule": "字段名以 _id 结尾，按统一约定强制 string（CONFLICTS CH-001）"
+                    "x-id-rule": "字段名以 _id 结尾，按统一约定强制 string（本仓库统一约定）"
                   }
                 }
               }

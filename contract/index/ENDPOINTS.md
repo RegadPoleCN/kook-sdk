@@ -1,7 +1,7 @@
 # KOOK 端点总表（自动生成）
 
-> 生成器 gen-oas 2.0.0 · 源 commit 71c9cd56a86f493171e687ed3a40fe74db7452de · 端点 102 · 页面 21
-> 请勿手工修改；重新生成：`node scripts/gen-oas.mjs --deterministic`。
+> 源 commit 71c9cd56a86f493171e687ed3a40fe74db7452de · 端点 102 · 页面 21
+> 请勿手工修改：改动需同步 `MANIFEST.json` 里的 sha256，否则 `ContractSnapshotTest` 会失败。
 
 ## http/asset.md
 

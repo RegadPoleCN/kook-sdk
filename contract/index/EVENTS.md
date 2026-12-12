@@ -1,6 +1,6 @@
 # 事件与信令总表
 
-> 由 gen-events 1.0.0 从 docs/zh-cn 自动生成，勿手工修改。契约见 oas/kook-openapi.events.yaml，类型见 oas/kook-openapi.events.d.ts。
+> 勿手工修改。契约见 `openapi/kook-events.json`。
 
 事件 41 个（系统事件 34 / 消息事件 7）· 系统事件枚举 34 个 · 信令 7 条 · schema 54 个。
 
