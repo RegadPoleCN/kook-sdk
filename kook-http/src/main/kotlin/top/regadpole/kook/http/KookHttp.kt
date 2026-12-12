@@ -21,7 +21,6 @@ import top.regadpole.kook.http.transport.KookRawResponse
 import top.regadpole.kook.http.transport.KookRequest
 import top.regadpole.kook.http.transport.KookRequestBody
 import top.regadpole.kook.serialization.KookJson
-import top.regadpole.kook.serialization.RawEnvelope
 import kotlin.coroutines.cancellation.CancellationException
 
 /**
