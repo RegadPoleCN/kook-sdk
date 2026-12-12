@@ -359,4 +359,6 @@ Java 门面靠 `ApiParityTest` 反射比对强制对齐：Kotlin 侧每个 `susp
 
 ## 许可证
 
+Copyright (C) 2026 RegadPoleCN
+
 AGPL-3.0，见 [LICENSE](LICENSE)。
