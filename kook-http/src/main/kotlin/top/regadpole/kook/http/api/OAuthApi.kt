@@ -21,7 +21,11 @@ public class OAuthApi internal constructor(private val http: KookHttp) {
         )
 }
 
-/** `POST /api/oauth2/token` 的请求体（`application/x-www-form-urlencoded` 语义，但 KOOK 收 JSON）。 */
+/**
+ * `POST /api/oauth2/token` 的请求体（`application/x-www-form-urlencoded` 语义，但 KOOK 收 JSON）。
+ *
+ * **注意**：本类含凭据字段（clientSecret），请勿整体打印或写入日志。
+ */
 @Serializable
 public data class OAuthTokenRequest(
     @SerialName("grant_type") public val grantType: String = "authorization_code",

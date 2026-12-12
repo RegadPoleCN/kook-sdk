@@ -111,6 +111,8 @@ public data class MessageQuotaConfig(
  *     events { queueCapacity = 4096 }
  * }
  * ```
+ *
+ * **注意**：本类含凭据字段（token），请勿整体打印或写入日志。
  */
 public data class KookBotConfig(
     public val token: String,

@@ -46,7 +46,11 @@ public class VoiceApi internal constructor(private val http: KookHttp) {
     }
 }
 
-/** `POST /voice/join` 的请求体。 */
+/**
+ * `POST /voice/join` 的请求体。
+ *
+ * **注意**：本类含凭据字段（password），请勿整体打印或写入日志。
+ */
 @Serializable
 public data class VoiceJoinRequest(
     @SerialName("channel_id") public val channelId: String,

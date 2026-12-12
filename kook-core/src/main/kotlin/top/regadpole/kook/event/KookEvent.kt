@@ -68,7 +68,11 @@ public data class UnknownEvent(
     override val raw: JsonObject,
 ) : KookEvent
 
-/** 消息事件的公共外层字段（\`d\` 除去 \`extra\`）。 */
+/**
+ * 消息事件的公共外层字段（\`d\` 除去 \`extra\`）。
+ *
+ * **注意**：本类含凭据字段（verifyToken），请勿整体打印或写入日志。
+ */
 @Serializable
 public data class MessageEventBase(
     @SerialName("channel_type")
@@ -91,7 +95,11 @@ public data class MessageEventBase(
     public val verifyToken: String = "",
 ) : KookModel
 
-/** 系统事件的公共外层字段（\`d\` 除去 \`extra\`）。 */
+/**
+ * 系统事件的公共外层字段（\`d\` 除去 \`extra\`）。
+ *
+ * **注意**：本类含凭据字段（verifyToken），请勿整体打印或写入日志。
+ */
 @Serializable
 public data class SystemEventBase(
     @Serializable(with = FlexibleIntSerializer::class)

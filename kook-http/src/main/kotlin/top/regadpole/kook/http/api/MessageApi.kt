@@ -156,7 +156,11 @@ public data class MessageUpdateRequest(
     @SerialName("reply_msg_id") public val replyMsgId: String? = null,
 )
 
-/** `POST /message/send-pipemsg` 的请求体。 */
+/**
+ * `POST /message/send-pipemsg` 的请求体。
+ *
+ * **注意**：本类含凭据字段（accessToken），请勿整体打印或写入日志。
+ */
 @Serializable
 public data class PipeMsgRequest(
     @SerialName("access_token") public val accessToken: String,

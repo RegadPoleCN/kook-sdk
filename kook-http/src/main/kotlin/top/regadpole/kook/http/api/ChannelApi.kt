@@ -129,7 +129,11 @@ public data class ChannelCreateRequest(
     @SerialName("is_category") @Serializable(with = FlexibleIntSerializer::class) public val isCategory: Int? = null,
 )
 
-/** `POST /channel/update` 的请求体：全部可选，只传要改的。 */
+/**
+ * `POST /channel/update` 的请求体：全部可选，只传要改的。
+ *
+ * **注意**：本类含凭据字段（password），请勿整体打印或写入日志。
+ */
 @Serializable
 public data class ChannelUpdateRequest(
     @SerialName("channel_id") public val channelId: String,

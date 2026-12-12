@@ -239,6 +239,8 @@ public data class AssetInfo(
  * OAuth2 令牌，`POST /oauth2/token` 的返回。
  *
  * 这个端点**不进信封**：响应体直接是 `{access_token, expires_in, token_type, scope}`。
+ *
+ * **注意**：本类含凭据字段（accessToken），请勿整体打印或写入日志。
  */
 @Serializable
 public data class OAuthToken(
