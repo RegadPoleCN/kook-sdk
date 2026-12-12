@@ -16,6 +16,7 @@ import top.regadpole.kook.gateway.EventJournal
 import top.regadpole.kook.gateway.EventLoss
 import top.regadpole.kook.gateway.GatewayConfig
 import top.regadpole.kook.gateway.GatewayState
+import top.regadpole.kook.gateway.KookDispatchers
 import top.regadpole.kook.gateway.KookGateway
 import top.regadpole.kook.http.KookClient
 import top.regadpole.kook.http.ratelimit.MessageQuota
@@ -39,9 +40,59 @@ import top.regadpole.kook.http.ratelimit.TokenBucketRateLimiter
  *
  * 注意：一个 [KookBot] 实例对应一个 bot token，不能复用。
  */
-public class KookBot(
+public class KookBot internal constructor(
     public val config: KookBotConfig,
+    private val components: Components,
+    private val injectedGateway: KookGateway?,
+    private val dispatchers: KookDispatchers,
 ) : AutoCloseable {
+
+    public constructor(config: KookBotConfig) : this(
+        config = config,
+        components = Components.create(config),
+        injectedGateway = null,
+        dispatchers = KookDispatchers.defaults(),
+    )
+
+    /**
+     * 可注入的组件包：配额计数器与 HTTP 客户端必须共用同一个实例。
+     *
+     * 不是公共 API；测试与框架内部用它替换真实网络。
+     */
+    internal class Components internal constructor(
+        public val quota: MessageQuota?,
+        public val client: KookClient,
+    ) {
+        internal companion object {
+            internal fun create(config: KookBotConfig): Components {
+                val quota = if (config.messageQuota.enabled) {
+                    MessageQuota(
+                        dailyLimit = config.messageQuota.dailyLimit,
+                        alertAt = config.messageQuota.alertAt,
+                        onAlert = config.messageQuota.onAlert,
+                    )
+                } else {
+                    null
+                }
+                val client = KookClient(
+                    token = config.token,
+                    rateLimiter = buildRateLimiter(config.rateLimit.enabled, quota),
+                    maxRetries = config.rateLimit.maxRetries,
+                    acceptLanguage = config.acceptLanguage,
+                )
+                return Components(quota, client)
+            }
+
+            private fun buildRateLimiter(enabled: Boolean, quota: MessageQuota?): RateLimiter {
+                val base: RateLimiter = if (enabled) {
+                    TokenBucketRateLimiter()
+                } else {
+                    top.regadpole.kook.http.ratelimit.NoopRateLimiter
+                }
+                return if (quota != null) QuotaAwareRateLimiter(base, quota) else base
+            }
+        }
+    }
 
     private val job = SupervisorJob()
     private val scope = CoroutineScope(Dispatchers.Default + job)
@@ -57,22 +108,9 @@ public class KookBot(
      * 契约事实：配额超限**不报错**，服务端静默丢消息。所以它不能靠限流兜底，
      * 必须自己数并在打满时主动抛异常——否则用户只会看到"消息发了但没出现"。
      */
-    public val quota: MessageQuota? = if (config.messageQuota.enabled) {
-        MessageQuota(
-            dailyLimit = config.messageQuota.dailyLimit,
-            alertAt = config.messageQuota.alertAt,
-            onAlert = config.messageQuota.onAlert,
-        )
-    } else {
-        null
-    }
+    public val quota: MessageQuota? get() = components.quota
 
-    private val client: KookClient = KookClient(
-        token = config.token,
-        rateLimiter = buildRateLimiter(config.rateLimit.enabled, quota),
-        maxRetries = config.rateLimit.maxRetries,
-        acceptLanguage = config.acceptLanguage,
-    )
+    private val client: KookClient get() = components.client
 
     /** HTTP 客户端。需要用未封装的接口时从这里拿。 */
     public val http: KookClient get() = client
@@ -149,9 +187,10 @@ public class KookBot(
             onEventLoss = this.config.events.onEventLoss,
         )
 
-        val gw = KookGateway(
+        val gw = injectedGateway ?: KookGateway(
             client = client,
             config = config,
+            dispatchers = dispatchers,
             onEvent = { event -> handleEvent(event) },
             journal = this.config.events.journal,
         )
@@ -202,6 +241,7 @@ public class KookBot(
         gateway = null
         client.close()
         job.cancel()
+        dispatchers.close()
         stateFlow.value = BotState.Stopped
     }
 
@@ -246,11 +286,6 @@ public class KookBot(
      */
     public fun commands(block: CommandRegistry.() -> Unit) {
         commands.block()
-    }
-
-    private fun buildRateLimiter(enabled: Boolean, quota: MessageQuota?): RateLimiter {
-        val base: RateLimiter = if (enabled) TokenBucketRateLimiter() else top.regadpole.kook.http.ratelimit.NoopRateLimiter
-        return if (quota != null) QuotaAwareRateLimiter(base, quota) else base
     }
 
     public companion object {
