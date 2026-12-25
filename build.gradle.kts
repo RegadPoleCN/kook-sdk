@@ -1,5 +1,6 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.dokka.gradle.DokkaExtension
 import org.jetbrains.dokka.gradle.tasks.DokkaGeneratePublicationTask
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.kotlin.jvm) apply false
@@ -107,6 +108,20 @@ subprojects {
         }
         tasks.named("check") {
             dependsOn("detekt")
+        }
+    }
+
+    plugins.withId("org.jetbrains.dokka") {
+        val kdocSourceDirectory = layout.projectDirectory.dir("src/main/kotlin")
+        val kdocRemoteUrl = uri("https://github.com/RegadPoleCN/kook-sdk/blob/main/$name/src/main/kotlin")
+        extensions.configure<DokkaExtension>("dokka") {
+            dokkaSourceSets.named("main") {
+                sourceLink {
+                    localDirectory.set(kdocSourceDirectory)
+                    remoteUrl.set(kdocRemoteUrl)
+                    remoteLineSuffix.set("#L")
+                }
+            }
         }
     }
 
@@ -244,6 +259,26 @@ subprojects {
             }
         }
     }
+}
+
+tasks.register<Sync>("kdocSite") {
+    group = "documentation"
+    description = "Generates the standalone KDoc documentation site under build/kdoc-site"
+    into(layout.buildDirectory.dir("kdoc-site"))
+    from(layout.projectDirectory.dir("docs/kdoc"))
+    kotlinJavadocModules.forEach { moduleName ->
+        dependsOn(":$moduleName:dokkaGeneratePublicationHtml")
+        from(project(":$moduleName").layout.buildDirectory.dir("dokka/html")) {
+            into(moduleName)
+        }
+    }
+}
+
+tasks.register<Exec>("checkKdoc") {
+    group = "verification"
+    description = "Checks the generated standalone KDoc site under build/kdoc-site"
+    dependsOn("kdocSite")
+    commandLine("node", "tools/check-kdoc.mjs")
 }
 
 tasks.register<Exec>("checkDocs") {

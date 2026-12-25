@@ -282,7 +282,7 @@ Maven Central 发布使用 GradleUp NMCP 聚合上传：
 - 配置默认值只在 `docs/configuration.md` 维护，其他页面引用而不复制。
 - 站内链接使用相对路径；引用契约统一写 `../contract/...`。
 - 代码块必须可编译或来自 `examples/Snippets.kt`。
-- 文档生成只使用 Dokka（Kotlin 模块的 javadoc）；不做英文版。
+- 文档生成使用 Dokka：发布制品中的 Kotlin 模块 `*-javadoc.jar`，以及 `./gradlew kdocSite` 生成的独立 KDoc 站点（`build/kdoc-site/`，用 `./gradlew checkKdoc` 校验）；不做英文版。
 - `examples/Snippets.kt` 的 KDoc 标注必须与文档页名一致。
 
 ## 提交前检查清单

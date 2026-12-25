@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KOOK SDK KDoc</title>
+<style>
+  :root { color-scheme: light dark; --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --card: #f6f8fa; --border: #d1d9e0; --link: #0969da; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --card: #151b23; --border: #3d444d; --link: #4493f8; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; line-height: 1.6; }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 24px 64px; }
+  h1 { margin: 0 0 8px; font-size: 32px; }
+  .subtitle { margin: 0 0 32px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  a.card { display: block; padding: 18px 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); color: inherit; text-decoration: none; }
+  a.card:hover, a.card:focus-visible { border-color: var(--link); }
+  a.card strong { display: block; margin-bottom: 6px; color: var(--link); font-size: 18px; }
+  a.card span { color: var(--muted); font-size: 14px; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
+  footer p { margin: 8px 0; }
+  footer a { color: var(--link); }
+</style>
+</head>
+<body>
+<main>
+  <h1>KOOK SDK KDoc</h1>
+  <p class="subtitle">Kotlin 模块公开 API 参考文档（由 Dokka 生成，随 <code>main</code> 分支持续更新）。</p>
+  <div class="grid">
+    <a class="card" href="kook-core/index.html"><strong>kook-core</strong><span>领域模型、事件、权限、卡片与 KMarkdown，零 I/O</span></a>
+    <a class="card" href="kook-http/index.html"><strong>kook-http</strong><span>HTTP 传输、信封、分页、限流、重试与 21 组 API</span></a>
+    <a class="card" href="kook-gateway/index.html"><strong>kook-gateway</strong><span>WebSocket 网关、状态机、sn、zlib 与事件队列</span></a>
+    <a class="card" href="kook-webhook/index.html"><strong>kook-webhook</strong><span>Webhook 解压、解密、校验、去重与 JDK 适配器</span></a>
+    <a class="card" href="kook-framework/index.html"><strong>kook-framework</strong><span>机器人生命周期、事件总线、命令、会话、缓存、调度</span></a>
+  </div>
+  <footer>
+    <p><code>kook-java</code> 是纯 Java 门面，其 Javadoc 随 <code>kook-java-javadoc.jar</code> 发布，不包含在本站点中。</p>
+    <p>此站点只展示最新版本（<code>main</code> 分支）的 API；使用指南见 <a href="https://github.com/RegadPoleCN/kook-sdk/blob/main/docs/README.md">文档索引</a>，源码见 <a href="https://github.com/RegadPoleCN/kook-sdk">RegadPoleCN/kook-sdk</a>。</p>
+  </footer>
+</main>
+</body>
+</html>
