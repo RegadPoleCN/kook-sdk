@@ -323,4 +323,4 @@ Java 门面覆盖常用路径，但不是全部 Kotlin API：
 
 ---
 
-版本说明：本文面向 `0.1.x`，API 可能调整。完整 Java 示例见 `examples/src/main/java/demo/JavaDemo.java`。
+版本说明：本文面向 `0.1.x`；兼容性规则见[兼容性政策](compatibility.md)。完整 Java 示例见 `examples/src/main/java/demo/JavaDemo.java`。

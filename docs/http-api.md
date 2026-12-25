@@ -277,4 +277,4 @@ fun main() = kotlinx.coroutines.runBlocking {
 
 ---
 
-版本说明：本文面向 `0.1.x`，API 可能调整。端点与字段以 [contract/index/ENDPOINTS.md](../contract/index/ENDPOINTS.md) 和 [contract/NOTES.md](../contract/NOTES.md) 为准。
+版本说明：本文面向 `0.1.x`；兼容性规则见[兼容性政策](compatibility.md)。端点与字段以 [contract/index/ENDPOINTS.md](../contract/index/ENDPOINTS.md) 和 [contract/NOTES.md](../contract/NOTES.md) 为准。

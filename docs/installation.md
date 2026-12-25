@@ -1,6 +1,6 @@
 # 安装与构建
 
-本文说明如何从源码构建 KOOK SDK、运行示例，并把构建产物发布到本地 Maven 仓库供其他项目使用。
+本文说明如何从源码构建 KOOK SDK、运行示例，以及把构建产物发布到本地 Maven 仓库或 Maven Central。
 
 [返回文档索引](README.md)
 
@@ -28,7 +28,7 @@ JAVA_HOME=/path/to/jdk-21 ./gradlew build
 ## 获取源码
 
 ```bash
-git clone <仓库地址> kook-sdk
+git clone https://github.com/RegadPoleCN/kook-sdk.git kook-sdk
 cd kook-sdk
 ```
 
@@ -112,7 +112,7 @@ ls ~/.m2/repository/top/regadpole/kook/
 ./gradlew publishAllPublicationsToStagingRepository
 ```
 
-产物位于各模块的 `build/staging-repo/`。正式签名发布需要 `-PsigningKey` 与 `-PsigningPassword`；本地开发通常不需要。
+产物位于各模块的 `build/staging-repo/`。Maven Central 发布使用 GradleUp NMCP 聚合上传：`./gradlew publishAggregationToCentralPortal`；签名与 Central Portal 凭据使用四种 Gradle property，说明见[开发指南](development.md#maven-central-发布凭据与签名)。本地开发通常不需要这些凭据。
 
 ## 在 Gradle 项目中使用
 
@@ -228,4 +228,4 @@ Gradle 不会自动下载 JDK；toolchain 找不到匹配版本时会直接失�
 
 ---
 
-面向 `0.1.x`，API 可能调整。
+面向 `0.1.x`。兼容性规则见[兼容性政策](compatibility.md)。

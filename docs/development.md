@@ -11,7 +11,7 @@
 | JDK | 21 | Gradle toolchain 固定为 21 |
 | Gradle | 9.8.1（wrapper） | 不需要全局安装，使用 `./gradlew` |
 | Kotlin | 2.5.0 | 由构建脚本提供 |
-| Node.js | 20+ | 仅用于 `tools/` 下的代码生成脚本，无 npm 依赖 |
+| Node.js | 20+ | 仅用于 `tools/` 下的代码生成与文档检查脚本，无 npm 依赖 |
 
 首次构建需要联网下载 Gradle 发行版与 Maven 依赖。Gradle 发行版的 SHA-256 已固定在 `gradle/wrapper/gradle-wrapper.properties`。
 
@@ -38,7 +38,7 @@
 ├── kook-bom/                   # 版本 BOM
 ├── examples/                   # 独立复合构建的示例
 ├── contract/                   # 上游契约只读切片
-├── tools/                      # 代码生成脚本
+├── tools/                      # 代码生成与文档检查脚本
 ├── docs/                       # 本套文档
 └── README.md
 ```
@@ -81,21 +81,30 @@ kook-xxx/src/test/kotlin/top/regadpole/kook/xxx/
 - 六个代码模块都有 `*-javadoc.jar`（Kotlin 模块由 Dokka 生成）
 - `kook-bom` 只有 POM
 
+### 质量报告
+
+`./gradlew check` 运行全部检查并生成质量报告：
+
+- Detekt：各 Kotlin 模块的 `build/reports/detekt/detekt.html` 与 `detekt.xml`。Detekt 只报告问题（`ignoreFailures = true`），不会让 check 失败。
+- Kover：六个代码模块的 `build/reports/kover/html/index.html` 与 `report.xml`，只生成覆盖率报告，不设阈值。
+
+依赖验证信息位于 `gradle/verification-metadata.xml`，Gradle 解析依赖时会按其中的 SHA-256 校验。
+
 根构建对七个模块应用 `maven-publish`；Maven Central 发布使用 NMCP，凭据与签名配置见本文「发布」一节。
 
 ## 测试
 
 ### 默认测试
 
-`./gradlew build` 会运行各模块的单元测试，共约 245 个用例：
+`./gradlew build` 会运行各模块的单元测试，共 246 个用例：
 
-| 模块 | 用例数（约） | 重点 |
+| 模块 | 用例数 | 重点 |
 | --- | --- | --- |
 | kook-core | 79 | 模型序列化、事件判别、卡片校验、KMarkdown、权限 |
 | kook-http | 44 | 信封解包、异常映射、重试、端点覆盖一致性 |
 | kook-gateway | 41 | 握手、sn 重排、zlib、背压、状态机 |
 | kook-webhook | 11 | challenge、AES、sn 去重、处理顺序 |
-| kook-framework | 55 | 事件总线、命令、会话、缓存、生命周期 |
+| kook-framework | 56 | 事件总线、命令、会话、缓存、生命周期 |
 | kook-java | 15 | Java 门面与 Kotlin 行为一致性 |
 
 只跑某个模块：
@@ -254,13 +263,13 @@ Maven Central 发布使用 GradleUp NMCP 聚合上传：
 
 ### 当前状态
 
-- 版本为 `0.1.0-SNAPSHOT`，尚未发布 Maven Central。
+- 版本为 `0.1.0-SNAPSHOT`。
 - 发布配置（POM、sources、javadoc、签名、staging、NMCP Central Portal）已就绪；尚未实际执行发布。
-- 仓库没有内置 CI 工作流，提交前检查需在本地完成。
+- GitHub Actions 运行跨平台 CI（`.github/workflows/ci.yml`，Ubuntu / Windows / macOS）并每晚运行 `:kook-gateway:slowTest`（`.github/workflows/nightly.yml`）。提交前仍可在本地运行同一套检查。
 
 ## 文档维护
 
-- 文档共 12 篇，入口是 `docs/README.md`；新增页面必须同时更新索引与阅读路径。
+- 文档共 13 篇，入口是 `docs/README.md`；新增页面必须同时更新索引与阅读路径。
 - 配置默认值只在 `docs/configuration.md` 维护，其他页面引用而不复制。
 - 站内链接使用相对路径；引用契约统一写 `../contract/...`。
 - 代码块必须可编译或来自 `examples/Snippets.kt`。
@@ -279,7 +288,10 @@ Maven Central 发布使用 GradleUp NMCP 聚合上传：
 # 3. 契约零改动
 git diff -- contract
 
-# 4. 可选：压力测试
+# 4. 文档链接与锚点检查
+./gradlew checkDocs
+
+# 5. 可选：压力测试
 ./gradlew :kook-gateway:slowTest
 ```
 

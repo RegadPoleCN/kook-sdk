@@ -253,4 +253,4 @@ KookBot bot = KookBot.builder()
 
 ---
 
-版本说明：本文面向 `0.1.x`，API 可能调整。默认值以源码 `KookBotConfig` 为准。
+版本说明：本文面向 `0.1.x`；兼容性规则见[兼容性政策](compatibility.md)。默认值以源码 `KookBotConfig` 为准。

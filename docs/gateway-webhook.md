@@ -307,4 +307,4 @@ val bot = top.regadpole.kook.framework.KookBot {
 
 ---
 
-版本说明：本文面向 `0.1.x`，API 可能调整。Webhook 协议细节见 [contract/docs/webhook.md](../contract/docs/webhook.md)，网关协议见 [contract/docs/gateway.md](../contract/docs/http/gateway.md)。
+版本说明：本文面向 `0.1.x`；兼容性规则见[兼容性政策](compatibility.md)。Webhook 协议细节见 [contract/docs/webhook.md](../contract/docs/webhook.md)，网关协议见 [contract/docs/gateway.md](../contract/docs/http/gateway.md)。

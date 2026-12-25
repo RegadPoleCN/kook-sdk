@@ -36,16 +36,16 @@ Kotlin/JVM 的 KOOK 开放平台 SDK，覆盖 HTTP API、WebSocket 网关、Webh
 
 ## 安装
 
-SDK 目前从源码构建，尚未发布到 Maven Central：
+SDK 支持 Maven Central 发布（NMCP 聚合发布，配置见[开发指南](docs/development.md#maven-central-发布凭据与签名)），当前尚未实际发布。也可以从源码构建：
 
 ```bash
-git clone <仓库地址> kook-sdk
+git clone https://github.com/RegadPoleCN/kook-sdk.git kook-sdk
 cd kook-sdk
 ./gradlew build
 ./gradlew publishToMavenLocal
 ```
 
-Windows 使用 `gradlew.bat`。发布完成后，在项目中启用 `mavenLocal()` 并引入 BOM：
+Windows 使用 `gradlew.bat`。发布到本地 Maven 后，在项目中启用 `mavenLocal()` 并引入 BOM：
 
 ```kotlin
 repositories {
