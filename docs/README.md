@@ -20,6 +20,7 @@
 | [内部实现](internals.md) | 网关状态机、sn、zlib、Webhook 协议、背压 |
 | [开发指南](development.md) | 构建、测试、示例、契约与发布流程 |
 | [兼容性政策](compatibility.md) | 0.1.x 兼容承诺、版本号规则与保障方式 |
+| [KDoc API 参考](https://regadpolecn.github.io/kook-sdk/kdoc/) | 5 个 Kotlin 模块的在线 API 参考（随 main 更新） |
 
 ## 按任务阅读
 
@@ -63,7 +64,7 @@
 - 端点速查表：[contract/index/ENDPOINTS.md](../contract/index/ENDPOINTS.md)。
 - 事件速查表：[contract/index/EVENTS.md](../contract/index/EVENTS.md)。
 - 契约使用说明与已知差异：[contract/NOTES.md](../contract/NOTES.md)。
-- 本文档描述 SDK 的公开用法；当文档与实现不一致时，以源码 KDoc 和契约文件为准，并欢迎提交 [issue](https://github.com/RegadPoleCN/kook-sdk/issues)。
+- 本文档描述 SDK 的公开用法；当文档与实现不一致时，以[在线 KDoc API 参考](https://regadpolecn.github.io/kook-sdk/kdoc/)（源码 KDoc 的渲染结果）和契约文件为准，并欢迎提交 [issue](https://github.com/RegadPoleCN/kook-sdk/issues)。
 
 ## 文档约定
 

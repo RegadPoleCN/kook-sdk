@@ -6,6 +6,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- 独立 KDoc API 参考站点（<https://regadpolecn.github.io/kook-sdk/kdoc/>），由 GitHub Actions 构建并部署到 GitHub Pages，覆盖 5 个 Kotlin 模块。
+
 ## [0.1.0] - 2026-12-25
 
 ### Added
