@@ -1,6 +1,6 @@
 # KOOK 契约包 · 注意事项与推荐用法
 
-> 面向对象：要基于 KOOK 开放平台写 Kotlin SDK 的人。
+> 适用对象：基于 KOOK 开放平台开发 Kotlin SDK 的读者。
 > 内容来源：本目录从 KOOK 开放平台官方文档（kaiheila/api-docs，MIT）整理而来，共 22 个受校验文件 + `MANIFEST.json` 清单。**不要手改**：改动需同步 `MANIFEST.json` 里的 sha256，否则 `ContractSnapshotTest` 会失败。
 > 本文件（`NOTES.md`）是手写文件，不在 `MANIFEST.json` 的校验范围内。
 > 一致性校验：`./gradlew :kook-core:test --tests "*ContractSnapshotTest*"`。
@@ -8,11 +8,11 @@
 
 ---
 
-## 0. 一句话定位
+## 0. 概述
 
-这个目录是**上游文档 + 生成契约的只读切片**，只包含"写 SDK 时必须照着实现"的那部分，去掉了纯站点内容、旧版 OAS、中间产物。
+本目录是**上游文档 + 生成契约的只读切片**，仅包含实现 SDK 所需的规范内容，不包含纯站点内容、旧版 OAS 与中间产物。
 
-它解决三件事：
+主要回答以下三个问题：
 
 | 问题 | 由谁回答 |
 | --- | --- |
@@ -35,9 +35,9 @@ contract/
 │   ├── ENDPOINTS.md               # 102 个端点的一页速查表
 │   └── EVENTS.md                  # 41 个事件的一页速查表
 └── docs/
-    ├── reference.md               # 全局约定：BaseUrl / 信封 / 鉴权 / 分页（必读第一篇）
-    ├── websocket.md               # WS 长连接时序、sn 语义、重连退避（必读）
-    ├── webhook.md                 # Webhook 回调、Challenge 握手、加密（必读）
+    ├── reference.md               # 全局约定：BaseUrl / 信封 / 鉴权 / 分页（建议优先阅读）
+    ├── websocket.md               # WS 长连接时序、sn 语义、重连退避（建议阅读）
+    ├── webhook.md                 # Webhook 回调、Challenge 握手、加密（建议阅读）
     ├── rate-limit.md              # 限流响应头与 429 处理
     ├── oauth2.md                  # OAuth2 authorization_code 流程与 scope
     ├── objects.md                 # User / Guild / Role / Channel / Quote / Attachments
@@ -55,7 +55,7 @@ contract/
         └── asset.md               # 资源上传（multipart）
 ```
 
-### 读的顺序（不要跳）
+### 建议阅读顺序
 
 1. `docs/reference.md` —— 信封、鉴权、分页。所有接口共用。
 2. `openapi/kook-openapi.yaml` 的 `info.x-conventions` —— 同一套约定的机读版。
@@ -64,7 +64,7 @@ contract/
 
 ---
 
-## 2. 三份契约的角色分工（别搞混）
+## 2. 三份契约的角色分工
 
 | 文件 | 标准 | 能做什么 | 不能做什么 |
 | --- | --- | --- | --- |
@@ -95,7 +95,7 @@ contract/
 
 ---
 
-## 4. 契约的 7 个坑（**必读，踩了要返工**）
+## 4. 契约的 7 个重要约束
 
 ### 4.1 `components.schemas` 是空的
 
@@ -103,7 +103,7 @@ contract/
 
 后果：`openapi-typescript` 能生成，但产出的是 102 个互不相关的匿名类型，**没有可复用的 `User` / `Channel` 模型**。
 
-对策：DTO 手写（或从 `docs/objects.md` 手抄），只把契约当"字段名与类型的权威列表"。见 §5.1。
+对策：DTO 手写（或从 `docs/objects.md` 整理），仅将契约作为“字段名与类型的权威来源”。见 §5.1。
 
 ### 4.2 响应 `data` 有 4 种形态，44 个被标记为"空数据"
 
@@ -135,7 +135,7 @@ contract/
 - **HTTP 契约**：`const` 0 处，`type: ["null"]` **7 处**——`message/list`、`message/view`、`direct-message/list`、`direct-message/view` 的 `quote` / `mention_info` / `attachments`。这些字段"有值就是对象、无值就是 null"，Kotlin 侧用 `T?`，不要拿空对象兜底。
 - **事件契约**：`const` **93 处**，全部是 `type` 判别键与信令码，是事件分派的依据。
 
-老工具链（3.0 时代的校验器/生成器）遇到 `const` 与 `type: ["null"]` 会直接报错或静默丢字段，**别把这两份契约丢给 3.0 工具链**。
+旧版工具链（3.0 时代的校验器/生成器）遇到 `const` 与 `type: ["null"]` 会直接报错或静默丢字段，**不要将这两份契约交给 3.0 工具链**。
 
 ### 4.5 扩展字段是"溯源信息"，不是业务契约
 
@@ -154,13 +154,13 @@ contract/
 
 `kook-events.json`：54 个 schema、41 个事件（34 系统 + 7 消息）、7 条信令。但 **0 个 `example` 字段**，876 个事件字段里只有 217 个（约 25%）带 `description`。字段语义大量依赖 `docs/event/*.md` 和实测。
 
-对策：事件模型手写，用 `x-event-type` / `x-event-kind` 做判别键，别指望从 schema 读出含义。
+对策：事件模型手写，用 `x-event-type` / `x-event-kind` 做判别键，不能仅依赖 schema 判断含义。
 
 ---
 
 ## 5. 推荐用法：Kotlin SDK 分层
 
-不要试图"用 openapi-generator 一把梭"。契约的强项是**端点、参数、类型**，弱项是**模型、示例、时序**。推荐这套分层（每层都能独立测）：
+不建议直接使用 openapi-generator 生成全部代码。契约的强项是**端点、参数、类型**，弱项是**模型、示例、时序**。推荐采用以下分层（每层都能独立测试）：
 
 ```
 ┌─────────────────────────────────────────────┐
@@ -206,7 +206,7 @@ suspend fun <T> request(...): T =
 ```
 
 注意两点：
-- 写操作的 `data` 可能真的是 `{}`，此时 `T` 用 `Unit`/占位类型，别让"data 为空"被当成错误。
+- 写操作的 `data` 可能真的是 `{}`，此时 `T` 用 `Unit`/占位类型，不应将“data 为空”误判为错误。
 - 二进制端点（`/badge/guild`）**不经过信封**，走独立方法。
 
 ### 5.3 限流层：读头，不猜
@@ -221,7 +221,7 @@ suspend fun <T> request(...): T =
 | `X-Rate-Limit-Bucket` | 桶标识（不同桶独立计数） |
 | `X-Rate-Limit-Global` | 全局限流标记 |
 
-推荐实现：**按 `Bucket` 维护令牌桶状态**，`Remaining` 接近 0 时主动等待到 `Reset`；收到 429 时按 `Reset` 退避重试（带抖动），**不要**盲目指数退避——服务端已经告诉你什么时候恢复。
+推荐实现：**按 `Bucket` 维护令牌桶状态**，`Remaining` 接近 0 时主动等待到 `Reset`；收到 429 时按 `Reset` 退避重试（带抖动），**不要**盲目指数退避——服务端已给出恢复时间。
 
 429 时信封仍是 `{code,message,data}`，可以正常解析出 `message`。屡次超速可能**直接禁用 bot**，所以客户端限流是硬需求，不是优化项。
 
@@ -248,7 +248,7 @@ suspend fun <T> request(...): T =
 ⑧ 收到 RECONNECT → 清空消息队列与 sn，回 ①
 ```
 
-### 6.2 sn 语义（三条铁律）
+### 6.2 sn 语义（三条规则）
 
 1. **按序处理**：`sn` 严格自增，跳号要缓存等待，不能跳着处理。
 2. **乱序入 buffer**：收到 `sn > expected` 的事件先存，等前面的补齐。
@@ -294,7 +294,7 @@ RECONNECT 错误码：`40106` 缺参数、`40107` session 过期、`40108` sn �
 
 - 握手：收到 `{"s":0,"d":{"channel_type":"WEBHOOK","type":255,"challenge":"..."}}` 时，回 `{"s":0,"d":{"challenge":"..."}}`（**原样回显**）。这条也是事件契约里的 `WebhookChallengeRequest/Response`。
 - 加密回调：`EncryptedPayload` 需要按文档解密后再按事件处理。
-- **`sn` 到 65535 后从 1 重计**（WS 的 sn 是自增无上限）——两套 sn 语义不同，别共用同一套比较逻辑。
+- **`sn` 到 65535 后从 1 重计**（WS 的 sn 是自增无上限）——两套 sn 语义不同，不应共用同一套比较逻辑。
 - Webhook 是无状态 HTTP，不存在"重连"，但需要自己去重（同一 `sn` 可能重投）。
 
 ---
@@ -398,7 +398,7 @@ data class SystemAddedReaction(...) : KookEvent
 
 **消息配额**（`message.md` / `thread.md` 都有）：开发者账号维度单日 **10000** 条，北京时间 **12:00** 重置。计入的接口只有 6 个：`message/create`、`message/update`、`direct-message/create`、`direct-message/update`、`thread/create`、`thread/reply`。**临时消息不计入**；对 5 分钟内用户消息的首次回复有大幅折扣。
 
-→ SDK 建议：内置一个本地计数器 + 到点告警，别等 429。
+→ SDK 建议：内置一个本地计数器 + 到点告警，不应等到 429 再处理。
 
 私聊 `POST /direct-message/create`：`required = content`，用 `chat_code` 或 `target_id` 定位会话。
 
@@ -407,7 +407,7 @@ data class SystemAddedReaction(...) : KookEvent
 结构是 卡片(card) → 10 种模块 → 4 种元素 → 结构体。**这是 KOOK 最复杂的部分**，建议：
 
 - 用 Kotlin DSL 构造，不要手拼 JSON 字符串。
-- 卡片 JSON 里 `type` 是字符串枚举（`"card"`、`"section"`、`"image"`…），与消息 `type`（int）是**两套体系**，别混。
+- 卡片 JSON 里 `type` 是字符串枚举（`"card"`、`"section"`、`"image"`…），与消息 `type`（int）是**两套体系**，不可混用。
 - 资源（图片/文件）上传后**默认不可见**，必须作为卡片的 `image`/`file` 元素发送才可见（见 `cardmessage.md` 的资源可见性段）。
 - 卡片有尺寸/数量上限，构造器里做前置校验。
 
@@ -446,9 +446,9 @@ data class SystemAddedReaction(...) : KookEvent
 | 14 | 16384 | 上传文件 | 30 | 1073741824 | 开启录音 |
 | 15 | 32768 | 语音链接 | | | |
 
-注意 bit 20/21/24/25 是**限制位**（"拥有此限制"= 被禁用该能力），语义与普通权限位相反，SDK 里别统一按"有就是能用"处理。
+注意 bit 20/21/24/25 是**限制位**（"拥有此限制"= 被禁用该能力），语义与普通权限位相反，SDK 不应统一按“有就是能用”处理。
 
-Kotlin 里用 `@JvmInline value class Permissions(val raw: Int)` + `infix fun has(bit: Int)`，别用 `BooleanArray`（bit 位不连续，会错位）。
+Kotlin 里用 `@JvmInline value class Permissions(val raw: Int)` + `infix fun has(bit: Int)`，不应使用 `BooleanArray`（bit 位不连续，会错位）。
 
 ### 9.6 OAuth2（`docs/oauth2.md`）
 
@@ -459,7 +459,7 @@ Kotlin 里用 `@JvmInline value class Permissions(val raw: Int)` + `infix fun ha
 **这个端点是整份契约里唯一的两个例外之一**（另一个是 `/badge/guild` 二进制）：
 
 - `paths` 里的 key 是 `"/token"`，**不是** `"/oauth2/token"`——它靠 operation 级的 `servers: https://www.kookapp.cn/api/oauth2` 补前缀。只读 `paths` 拼 URL 会拼错。
-- 响应**不套信封**，直接是 `{access_token, expires_in, token_type, scope}`（标了 `x-response-envelope: false`）。别走通用解包逻辑。
+- 响应**不套信封**，直接是 `{access_token, expires_in, token_type, scope}`（标了 `x-response-envelope: false`）。不应走通用解包逻辑。
 - `security: []` + `x-auth: "none"`，调用时不带 `Authorization`。
 
 scope 目前只有两个：`get_user_info`（`/api/v3/user/me`，OAuth 访问时**仅返回基本信息**）、`get_user_guilds`（`/api/v3/guild/list`）。
@@ -484,7 +484,7 @@ scope 目前只有两个：`get_user_info`（`/api/v3/user/me`，OAuth 访问时
 
 ### 9.10 服务器管理：拉黑 / 静音 / 邀请 / 表情（`blacklist` `guild-mute` `invite` `guild-emoji`）
 
-这四组是"管理型 bot"的主力，参数都不多，但语义各有坑：
+这四组是“管理型 bot”的常用接口，参数都不多，但语义各有要点：
 
 - **拉黑**（`blacklist/create|delete|list`）：`create` 必填 `guild_id, target_id`，另有 `remark`（拉黑原因）与 `del_msg_days`（**连带删除最近 N 天的消息**，最大 7，默认 0 表示不删）。`list` 只要 `guild_id`。拉黑是**服务器维度**的，不是全局。
 - **静音**（`guild-mute/create|delete|list`）：`create`/`delete` 必填 `guild_id, user_id, type`——`type` 是**静音类型**：`1` = 麦克风闭麦、`2` = 耳机静音（不是"文字/语音"，也不是时长）。`list` 的 `return_type` 传 `"detail"` 才返回完整结构，否则只作兼容。
@@ -496,7 +496,7 @@ scope 目前只有两个：`get_user_info`（`/api/v3/user/me`，OAuth 访问时
 ### 9.11 关系与状态：好友 / 私聊 / 亲密度 / 在线状态（`friend` `user-chat` `intimacy` `user`）
 
 - **好友**（`friend`）：`request` 必填 `user_code, from`（`from` 是来源标识），可选 `guild_id`；`handle-request` 必填 `id, accept`，返回 **boolean**；`list` 用 `type` 过滤：`friend` 仅好友、`request` 仅申请列表、`block` 仅屏蔽列表。`block`/`unblock`/`delete` 都只要 `user_id`。
-- **私信会话**（`user-chat`）：`create` 只要 `target_id`，返回带 `chat_code` 的会话对象；后续 `direct-message/*` 用 `chat_code` 定位。**`user-chat` 是"会话"，`direct-message` 是"消息"**，两层别混。
+- **私信会话**（`user-chat`）：`create` 只要 `target_id`，返回带 `chat_code` 的会话对象；后续 `direct-message/*` 用 `chat_code` 定位。**`user-chat` 是“会话”，`direct-message` 是“消息”**，两者不可混用。
 - **亲密度**（`intimacy`）：`index` 查 `user_id`；`update` 必填 `user_id`，可写 `score` `social_info` `img_id`。
 - **在线状态**（`user/online` `user/offline` `user/get-online-status`）：这三个都是**机器人自己**的在线状态，不是用户的。`online`/`offline` 无参数（POST 空 body）；`get-online-status` 也无参数，返回 `{online: boolean, online_os: Array<String>}`，用来探活。
 
@@ -525,7 +525,7 @@ scope 目前只有两个：`get_user_info`（`/api/v3/user/me`，OAuth 访问时
 
 ## 11. 测试策略
 
-1. **契约快照测试**：把 `MANIFEST.json` 的 `sha256` 钉进测试，契约变了测试就红，强制 review diff。
+1. **契约快照测试**：把 `MANIFEST.json` 的 `sha256` 钉进测试，契约变化时测试失败，强制审阅差异。
 2. **信封解包单测**：`code=0`/`code!=0`/`data=null`/`data={}` 四种形态。
 3. **限流单测**：给定 5 个头，验证等待时长计算；429 重试次数上限。
 4. **WS 状态机单测**：用录制的帧序列回放（HELLO → EVENT sn=1,3,2 → PING/PONG → RECONNECT → resume）。这是最容易回归的地方，必须有。
@@ -541,7 +541,7 @@ scope 目前只有两个：`get_user_info`（`/api/v3/user/me`，OAuth 访问时
 ./gradlew :kook-core:test --tests "*ContractSnapshotTest*"
 ```
 
-`contract/` 已纳入版本控制，每次刷新都是一次可 review 的提交。
+`contract/` 已纳入版本控制，每次刷新都是一次可审阅的提交。
 
 ---
 
