@@ -23,11 +23,6 @@ Thumbs.db
 # ===== 本地暂存发布库 =====
 **/staging-repo/
 
-# ===== 内部设计稿（本地归档，不入库） =====
-/DESIGN.md
-
-# ===== 本地草稿与临时方案 =====
-/review/
 
 # ===== 自动生成产物 =====
 /ENDPOINTS.generated.md
