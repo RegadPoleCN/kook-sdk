@@ -36,6 +36,9 @@ jobs:
       - name: Compile examples
         shell: bash
         run: ./gradlew -p examples compileKotlin compileJava
+      - name: Build and check KDoc site
+        shell: bash
+        run: ./gradlew checkKdoc
       - name: Check documentation links
         shell: bash
         run: ./gradlew checkDocs

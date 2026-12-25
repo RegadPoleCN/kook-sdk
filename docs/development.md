@@ -275,6 +275,7 @@ Maven Central 发布使用 GradleUp NMCP 聚合上传：
 - 当前版本为 `0.1.0`（首个公开版本，2026-12-25，见 [CHANGELOG](../CHANGELOG.md)）。
 - 发布配置（POM、sources、javadoc、签名、staging、NMCP Central Portal）已就绪；由 `v*` tag 触发的 `.github/workflows/release.yml` 执行发布。
 - GitHub Actions 运行跨平台 CI（`.github/workflows/ci.yml`，Ubuntu / Windows / macOS）并每晚运行 `:kook-gateway:slowTest`（`.github/workflows/nightly.yml`）；推送 `v*` tag 时运行 Release 工作流。提交前仍可在本地运行同一套检查。
+- 推送 `main` 或手动触发 `.github/workflows/kdoc.yml` 时，构建并部署独立 KDoc 站点（需在仓库 Settings → Pages 将 Source 设为 GitHub Actions）。
 
 ## 文档维护
 
