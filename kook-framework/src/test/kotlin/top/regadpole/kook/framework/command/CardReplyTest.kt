@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 package top.regadpole.kook.framework.command
 
 import kotlinx.coroutines.runBlocking

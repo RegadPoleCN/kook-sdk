@@ -95,7 +95,7 @@ subprojects {
                             url.set("https://github.com/RegadPoleCN/kook-sdk")
                             licenses {
                                 license {
-                                    name.set("GNU Affero General Public License v3.0")
+                                    name.set("GNU Affero General Public License v3.0 or later")
                                     url.set("https://www.gnu.org/licenses/agpl-3.0.txt")
                                     distribution.set("repo")
                                 }

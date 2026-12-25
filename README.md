@@ -1,6 +1,6 @@
 # KOOK SDK
 
-Kotlin/JVM 的 KOOK 开放平台 SDK，覆盖 HTTP API、WebSocket 网关、Webhook、事件总线、命令、会话、卡片消息与 Java 互操作。当前版本 `0.1.0-SNAPSHOT`，要求 JDK 21，使用 AGPL-3.0 许可证。
+Kotlin/JVM 的 KOOK 开放平台 SDK，覆盖 HTTP API、WebSocket 网关、Webhook、事件总线、命令、会话、卡片消息与 Java 互操作。当前版本 `0.1.0-SNAPSHOT`，要求 JDK 21，使用 AGPL-3.0-or-later 许可证。
 
 [文档索引](docs/README.md) · [快速开始](docs/quickstart.md) · [示例项目](examples/)
 
@@ -118,4 +118,4 @@ Java 版本与运行方式见[快速开始](docs/quickstart.md)。
 
 ## 许可证
 
-[AGPL-3.0](LICENSE) © 2026 RegadPoleCN
+[AGPL-3.0-or-later](LICENSE) © 2026 RegadPoleCN

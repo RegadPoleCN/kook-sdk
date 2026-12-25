@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 package top.regadpole.kook.http.transport
 
 /** HTTP 方法。KOOK 只用到 GET 与 POST。 */

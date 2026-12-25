@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 package top.regadpole.kook.http.ratelimit
 
 /** 服务端在每次响应里回传的限流头。 */

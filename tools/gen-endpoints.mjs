@@ -72,6 +72,8 @@ function kotlinString(value) {
 function buildSkeleton(tag, list) {
   const className = tagToApiFile[tag].replace(/\.kt$/, '');
   const lines = [];
+  lines.push('// SPDX-License-Identifier: AGPL-3.0-or-later');
+  lines.push('');
   lines.push('package top.regadpole.kook.http.api');
   lines.push('');
   lines.push('/** ' + tag + '：由 tools/gen-endpoints.mjs 生成的骨架，待补全实现。 */');
@@ -136,6 +138,8 @@ fs.writeFileSync(path.join(root, 'ENDPOINTS.generated.md'), md.join('\n'), 'utf8
 
 function generatedEndpointCoverageTest() {
   const lines = [];
+  lines.push('// SPDX-License-Identifier: AGPL-3.0-or-later');
+  lines.push('');
   lines.push('package top.regadpole.kook.http.api');
   lines.push('');
   lines.push('import org.junit.jupiter.api.Assertions.assertEquals');
@@ -251,6 +255,8 @@ function generatedEndpointCoverageTest() {
 
 function generatedApiParityTest() {
   const lines = [];
+  lines.push('// SPDX-License-Identifier: AGPL-3.0-or-later');
+  lines.push('');
   lines.push('package top.regadpole.kook.http.api');
   lines.push('');
   lines.push('import org.junit.jupiter.api.Assertions.assertTrue');

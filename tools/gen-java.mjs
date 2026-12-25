@@ -126,6 +126,8 @@ for (const name of [...requestTypes].sort()) {
   // ListQuery 保留 Query 后缀，其余统一叫 Request：KookChannelListQuery / KookMessageCreateRequest。
   const cls = 'Kook' + name;
   const L = [];
+  L.push('// SPDX-License-Identifier: AGPL-3.0-or-later');
+  L.push('');
   L.push('package top.regadpole.kook.java.request;');
   L.push('');
   L.push('import top.regadpole.kook.http.api.' + name + ';');
@@ -183,6 +185,8 @@ for (const api of apis) {
     need(m.ret);
   }
   const L = [];
+  L.push('// SPDX-License-Identifier: AGPL-3.0-or-later');
+  L.push('');
   L.push('package top.regadpole.kook.java.api;');
   L.push('');
   L.push('import top.regadpole.kook.java.Bridge;');

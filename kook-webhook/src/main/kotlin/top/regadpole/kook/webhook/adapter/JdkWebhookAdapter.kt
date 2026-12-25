@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 package top.regadpole.kook.webhook.adapter
 
 import com.sun.net.httpserver.HttpExchange
