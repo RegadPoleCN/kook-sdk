@@ -245,3 +245,9 @@ subprojects {
         }
     }
 }
+
+tasks.register<Exec>("checkDocs") {
+    group = "verification"
+    description = "Checks relative links and anchors in README.md and docs/*.md"
+    commandLine("node", "tools/check-docs.mjs")
+}
