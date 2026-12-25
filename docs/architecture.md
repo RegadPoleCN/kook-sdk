@@ -234,7 +234,7 @@ KOOK 契约的类型冲突必须在模型层消化，不能散落到调用方：
 - 会话、调度器、缓存都是进程内状态；重启即丢失，不做持久化。
 - Webhook 只提供 JDK `HttpExchange` 适配器，其他框架需自行接 `WebhookHandler.handle`。
 - 发布配置已就绪，但尚未上传 Maven Central；当前使用源码构建。
-- Kotlin 模块暂不生成 javadoc jar（需要 Dokka）；`kook-java` 有 javadoc。
+- 六个代码模块都提供 javadoc jar：Kotlin 模块由 Dokka 生成，`kook-java` 由 Javadoc 生成。
 
 ---
 

@@ -1,8 +1,11 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.dokka.gradle.tasks.DokkaGeneratePublicationTask
 
 plugins {
     alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.kotlin.serialization) apply false
+    alias(libs.plugins.dokka) apply false
+    alias(libs.plugins.dokka.javadoc) apply false
 }
 
 val jdkVersion = 21
@@ -16,6 +19,14 @@ val publishableModules = setOf(
     "kook-framework",
     "kook-java",
     "kook-bom",
+)
+
+val kotlinJavadocModules = setOf(
+    "kook-core",
+    "kook-http",
+    "kook-gateway",
+    "kook-webhook",
+    "kook-framework",
 )
 
 subprojects {
@@ -42,6 +53,15 @@ subprojects {
             options.release.set(jdkVersion)
         }
         tasks.withType<Javadoc>().configureEach {
+            destinationDirectory.set(layout.buildDirectory.dir("javadoc"))
+            // Gradle 会预建 outputDirectory；受限 ACL 下 Javadoc 对已存在目录的 canWrite 会误报。
+            // 把 Javadoc 的 -d 指向它自己创建的新目录，生成后由 doLast 拷回标准位置。
+            val relocatedJavadoc = layout.buildDirectory.dir("javadoc-relocated")
+            (options as StandardJavadocDocletOptions).setDestinationDirectory(relocatedJavadoc.get().asFile)
+            doFirst { relocatedJavadoc.get().asFile.deleteRecursively() }
+            doLast {
+                relocatedJavadoc.get().asFile.copyRecursively(destinationDirectory.get().asFile, overwrite = true)
+            }
             options.encoding = "UTF-8"
             // 只报真错误，不因为「缺 @param」刷屏——门面方法的语义由 Kotlin 侧 KDoc 承载。
             (options as StandardJavadocDocletOptions).addStringOption("Xdoclint:all,-missing", "-quiet")
@@ -65,8 +85,8 @@ subprojects {
         apply(plugin = "maven-publish")
         apply(plugin = "signing")
 
-        // 产物形态：普通模块出 jar + sources；kook-java 额外出真正的 javadoc。
-        // Kotlin 模块的 javadoc 需要 Dokka，发布前再接。
+        // 产物形态：普通模块出 jar + sources，所有代码模块都出 javadoc。
+        // Kotlin 模块的 javadoc 由 Dokka 生成。
         if (name != "kook-bom") {
             plugins.withId("java") {
                 extensions.configure<JavaPluginExtension>("java") {
@@ -82,6 +102,17 @@ subprojects {
             }
         }
 
+        if (name in kotlinJavadocModules) {
+            plugins.withId("org.jetbrains.dokka-javadoc") {
+                val dokkaJavadoc = tasks.named<DokkaGeneratePublicationTask>("dokkaGeneratePublicationJavadoc")
+                tasks.register<Jar>("dokkaJavadocJar") {
+                    description = "A Javadoc JAR containing Dokka Javadoc"
+                    from(dokkaJavadoc.flatMap { it.outputDirectory })
+                    archiveClassifier.set("javadoc")
+                }
+            }
+        }
+
         afterEvaluate {
             extensions.configure<PublishingExtension>("publishing") {
                 publications {
@@ -89,6 +120,9 @@ subprojects {
                         // kook-bom 是 java-platform，组件名是 javaPlatform。
                         // 注意这里不能用裸 name——在 MavenPublication 块里它指 publication 名。
                         from(components[if (project.name == "kook-bom") "javaPlatform" else "java"])
+                        if (project.name in kotlinJavadocModules) {
+                            artifact(tasks.named("dokkaJavadocJar"))
+                        }
                         pom {
                             name.set("kook-sdk :: " + project.name)
                             description.set("KOOK（开黑啦）机器人 SDK —— " + project.name)

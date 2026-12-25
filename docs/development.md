@@ -78,7 +78,7 @@ kook-xxx/src/test/kotlin/top/regadpole/kook/xxx/
 
 - 各模块 `build/libs/*.jar`
 - 源码包 `*-sources.jar`（六个代码模块）
-- `kook-java` 额外有 `*-javadoc.jar`
+- 六个代码模块都有 `*-javadoc.jar`（Kotlin 模块由 Dokka 生成）
 - `kook-bom` 只有 POM
 
 根构建对七个模块应用 `maven-publish`；签名只在同时提供 `-PsigningKey` 和 `-PsigningPassword` 时启用。
@@ -240,7 +240,7 @@ node tools/gen-java.mjs
 ### 当前状态
 
 - 版本为 `0.1.0-SNAPSHOT`，尚未发布 Maven Central。
-- 发布配置（POM、sources、javadoc、签名、staging）已就绪。
+- 发布配置（POM、sources、javadoc、签名、staging）已就绪；Maven Central 发布链路尚未接入。
 - 仓库没有内置 CI 工作流，提交前检查需在本地完成。
 
 ## 文档维护
@@ -249,7 +249,7 @@ node tools/gen-java.mjs
 - 配置默认值只在 `docs/configuration.md` 维护，其他页面引用而不复制。
 - 站内链接使用相对路径；引用契约统一写 `../contract/...`。
 - 代码块必须可编译或来自 `examples/Snippets.kt`。
-- 不引入 Dokka、英文版或额外的文档生成工具。
+- 文档生成只使用 Dokka（Kotlin 模块的 javadoc）；不做英文版。
 - `examples/Snippets.kt` 的 KDoc 标注必须与文档页名一致。
 
 ## 提交前检查清单
