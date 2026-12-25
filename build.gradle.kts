@@ -6,6 +6,8 @@ plugins {
     alias(libs.plugins.kotlin.serialization) apply false
     alias(libs.plugins.dokka) apply false
     alias(libs.plugins.dokka.javadoc) apply false
+    alias(libs.plugins.nmcp) apply false
+    alias(libs.plugins.nmcp.aggregation)
 }
 
 val jdkVersion = 21
@@ -28,6 +30,51 @@ val kotlinJavadocModules = setOf(
     "kook-webhook",
     "kook-framework",
 )
+
+// Maven Central 发布凭据的 Gradle property 名。
+// 本地写在用户级 gradle.properties；CI 用 ORG_GRADLE_PROJECT_* 环境变量映射到同名属性。
+val releaseCredentialPropertyNames = listOf(
+    "mavenCentralUsername",
+    "mavenCentralPassword",
+    "signingKey",
+    "signingPassword",
+)
+
+nmcpAggregation {
+    centralPortal {
+        username.set(providers.gradleProperty("mavenCentralUsername"))
+        password.set(providers.gradleProperty("mavenCentralPassword"))
+        publishingType.set("AUTOMATIC")
+        publicationName.set("kook-sdk:$version")
+    }
+}
+
+dependencies {
+    publishableModules.forEach { add("nmcpAggregation", project(":$it")) }
+}
+
+tasks.register("checkPublishingCredentials") {
+    group = "publishing"
+    description = "Reports whether the Gradle properties required for Maven Central publishing are configured (never prints values)"
+    doLast {
+        releaseCredentialPropertyNames.forEach { propertyName ->
+            val state = if (providers.gradleProperty(propertyName).isPresent) "已配置" else "未配置"
+            println("$propertyName: $state")
+        }
+    }
+}
+
+gradle.taskGraph.whenReady {
+    val targetsCentral = allTasks.any { task ->
+        task.name.contains("ToCentralPortal") || task.name.contains("ToCentralSnapshots")
+    }
+    if (targetsCentral) {
+        val missing = releaseCredentialPropertyNames.filter { !providers.gradleProperty(it).isPresent }
+        if (missing.isNotEmpty()) {
+            throw GradleException("无法向 Maven Central 发布：缺少 Gradle property " + missing.joinToString(", ") + "。本地请写入用户级 gradle.properties；CI 请通过 ORG_GRADLE_PROJECT_* 环境变量提供。详见 docs/development.md 的「发布」一节。")
+        }
+    }
+}
 
 subprojects {
     group = rootProject.group
@@ -84,6 +131,7 @@ subprojects {
     if (name in publishableModules) {
         apply(plugin = "maven-publish")
         apply(plugin = "signing")
+        apply(plugin = "com.gradleup.nmcp")
 
         // 产物形态：普通模块出 jar + sources，所有代码模块都出 javadoc。
         // Kotlin 模块的 javadoc 由 Dokka 生成。
@@ -159,13 +207,13 @@ subprojects {
                 }
             }
 
-            // 签名：只有提供了 GPG 参数时才启用，本地构建不受影响。
-            //   ./gradlew publish -PsigningKey=... -PsigningPassword=...
+            // 签名：凭据来自 Gradle property。本地放在用户级 gradle.properties，CI 通过
+            // ORG_GRADLE_PROJECT_* 环境变量注入；不要把值写进项目文件或命令行参数。
             extensions.configure<org.gradle.plugins.signing.SigningExtension>("signing") {
-                val key = providers.gradleProperty("signingKey").orNull
-                val password = providers.gradleProperty("signingPassword").orNull
-                if (key != null && password != null) {
-                    useInMemoryPgpKeys(key, password)
+                val signingKey = providers.gradleProperty("signingKey")
+                val signingPassword = providers.gradleProperty("signingPassword")
+                if (signingKey.isPresent && signingPassword.isPresent) {
+                    useInMemoryPgpKeys(signingKey.get(), signingPassword.get())
                     sign(extensions.getByType<PublishingExtension>().publications)
                 }
             }

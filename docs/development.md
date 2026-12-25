@@ -81,7 +81,7 @@ kook-xxx/src/test/kotlin/top/regadpole/kook/xxx/
 - 六个代码模块都有 `*-javadoc.jar`（Kotlin 模块由 Dokka 生成）
 - `kook-bom` 只有 POM
 
-根构建对七个模块应用 `maven-publish`；签名只在同时提供 `-PsigningKey` 和 `-PsigningPassword` 时启用。
+根构建对七个模块应用 `maven-publish`；Maven Central 发布使用 NMCP，凭据与签名配置见本文「发布」一节。
 
 ## 测试
 
@@ -225,22 +225,37 @@ node tools/gen-java.mjs
 
 产物进入各模块的 `build/staging-repo/`，便于检查 POM、sources jar、javadoc jar 与签名文件。
 
-### 签名
+### Maven Central 发布凭据与签名
 
-签名是可选步骤，只在以下两个属性都存在时启用：
+Maven Central 发布使用 GradleUp NMCP 聚合上传：
 
 ```bash
-./gradlew publishAllPublicationsToStagingRepository \
-  -PsigningKey="$(cat secret.pgp)" \
-  -PsigningPassword="***"
+./gradlew publishAggregationToCentralPortal
 ```
 
-私钥、口令和 `local.properties` 均被 `.gitignore` 忽略，不要提交。
+上传前必须在 Gradle property 中配置下面四项。缺任意一项时，发布任务会在执行前失败并列出缺少的属性名（不会显示任何值）：
+
+| Gradle property | 用途 | CI 的 GitHub Environment secret |
+| --- | --- | --- |
+| `signingKey` | GPG ASCII-armored 私钥 | `SIGNING_KEY` |
+| `signingPassword` | GPG 口令 | `SIGNING_PASSWORD` |
+| `mavenCentralUsername` | Central Portal User Token 用户名 | `MAVEN_CENTRAL_USERNAME` |
+| `mavenCentralPassword` | Central Portal User Token 密码 | `MAVEN_CENTRAL_PASSWORD` |
+
+本地：把这四个键写入用户级 `%USERPROFILE%\.gradle\gradle.properties`（仓库外，不会被 Git 跟踪）。`signingKey` 要写成单行，换行用字面 `\n` 转义。CI：只在 GitHub 的 `release` environment 配置上表四个 secret，并映射成 `ORG_GRADLE_PROJECT_signingKey` 等同名环境变量。
+
+可查看配置状态（只报「已配置/未配置」，不显示值）：
+
+```bash
+./gradlew checkPublishingCredentials
+```
+
+不要把任何值写进项目内 `gradle.properties`、`local.properties`，也不要用 `-P` 在命令行上传。普通 `./gradlew build` 不需要这些属性。
 
 ### 当前状态
 
 - 版本为 `0.1.0-SNAPSHOT`，尚未发布 Maven Central。
-- 发布配置（POM、sources、javadoc、签名、staging）已就绪；Maven Central 发布链路尚未接入。
+- 发布配置（POM、sources、javadoc、签名、staging、NMCP Central Portal）已就绪；尚未实际执行发布。
 - 仓库没有内置 CI 工作流，提交前检查需在本地完成。
 
 ## 文档维护
