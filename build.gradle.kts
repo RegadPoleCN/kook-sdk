@@ -8,6 +8,8 @@ plugins {
     alias(libs.plugins.dokka.javadoc) apply false
     alias(libs.plugins.nmcp) apply false
     alias(libs.plugins.nmcp.aggregation)
+    alias(libs.plugins.detekt) apply false
+    alias(libs.plugins.kover) apply false
 }
 
 val jdkVersion = 21
@@ -89,6 +91,23 @@ subprojects {
                 // 全部 Kotlin 模块开启显式 API 模式
             }
         }
+
+        // detekt 只做最低限度的默认规则检查，先产出基线报告，不因告警失败。
+        apply(plugin = "io.gitlab.arturbosch.detekt")
+        extensions.configure<io.gitlab.arturbosch.detekt.extensions.DetektExtension>("detekt") {
+            buildUponDefaultConfig = true
+            ignoreFailures = true
+            parallel = true
+        }
+        tasks.withType<io.gitlab.arturbosch.detekt.Detekt>().configureEach {
+            reports {
+                html.required.set(true)
+                xml.required.set(true)
+            }
+        }
+        tasks.named("check") {
+            dependsOn("detekt")
+        }
     }
 
     plugins.withId("java-library") {
@@ -125,6 +144,12 @@ subprojects {
                 events("failed")
                 exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
             }
+        }
+
+        // Kover 只生成 HTML/XML 覆盖率报告，不设覆盖率门槛。
+        apply(plugin = "org.jetbrains.kotlinx.kover")
+        tasks.named("check") {
+            dependsOn("koverHtmlReport", "koverXmlReport")
         }
     }
 
