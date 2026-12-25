@@ -75,7 +75,7 @@
 
 ## 版本与兼容性
 
-当前版本为 `0.1.0-SNAPSHOT`。安装方式见[安装与构建](installation.md)。SDK 要求 JDK 21，使用 Gradle 9.8.1 的 wrapper 构建。
+当前版本为 `0.1.0`，版本历史见 [CHANGELOG](../CHANGELOG.md)。安装方式见[安装与构建](installation.md)。SDK 要求 JDK 21，使用 Gradle 9.8.1 的 wrapper 构建。
 
 `0.1.x` 的 patch 版本不删除、不修改已有公开 API，只做兼容性新增；1.0 之前的不兼容变更必须写入 CHANGELOG 并提升 minor。1.0 起按 SemVer。完整规则见[兼容性政策](compatibility.md)。
 

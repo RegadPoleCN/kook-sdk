@@ -92,7 +92,7 @@ cd kook-sdk
 ./gradlew publishToMavenLocal
 ```
 
-该任务会把六个库模块与 `kook-bom` 安装到本机的 Maven 本地仓库（通常是 `~/.m2/repository`）。版本号为 `0.1.0-SNAPSHOT`。
+该任务会把六个库模块与 `kook-bom` 安装到本机的 Maven 本地仓库（通常是 `~/.m2/repository`）。版本号为 `0.1.0`。
 
 发布后可以检查坐标是否存在：
 
@@ -118,7 +118,7 @@ ls ~/.m2/repository/top/regadpole/kook/
 
 ### Kotlin DSL
 
-在 `settings.gradle.kts` 或根项目的仓库配置中加入 `mavenLocal()`：
+从 Maven Central 使用 `0.1.0` 时，在 `settings.gradle.kts` 或根项目的仓库配置中加入 `mavenCentral()`；使用本地构建的产物时再加入 `mavenLocal()`：
 
 ```kotlin
 repositories {
@@ -131,7 +131,7 @@ repositories {
 
 ```kotlin
 dependencies {
-    implementation(platform("top.regadpole.kook:kook-bom:0.1.0-SNAPSHOT"))
+    implementation(platform("top.regadpole.kook:kook-bom:0.1.0"))
     implementation("top.regadpole.kook:kook-framework")
 }
 ```
@@ -140,7 +140,7 @@ BOM 只负责版本对齐，不会自动引入任何模块。使用 Java 门面�
 
 ```kotlin
 dependencies {
-    implementation(platform("top.regadpole.kook:kook-bom:0.1.0-SNAPSHOT"))
+    implementation(platform("top.regadpole.kook:kook-bom:0.1.0"))
     implementation("top.regadpole.kook:kook-java")
 }
 ```
@@ -149,7 +149,7 @@ dependencies {
 
 ```groovy
 dependencies {
-    implementation platform('top.regadpole.kook:kook-bom:0.1.0-SNAPSHOT')
+    implementation platform('top.regadpole.kook:kook-bom:0.1.0')
     implementation 'top.regadpole.kook:kook-framework'
 }
 ```
@@ -162,7 +162,7 @@ dependencies {
     <dependency>
       <groupId>top.regadpole.kook</groupId>
       <artifactId>kook-bom</artifactId>
-      <version>0.1.0-SNAPSHOT</version>
+      <version>0.1.0</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -214,7 +214,7 @@ Gradle 不会自动下载 JDK；toolchain 找不到匹配版本时会直接失�
 
 ### `publishToMavenLocal` 后其他项目找不到依赖
 
-确认目标项目仓库列表包含 `mavenLocal()`，并确认版本号是 `0.1.0-SNAPSHOT`。快照依赖可能被 Gradle 缓存，必要时使用 `--refresh-dependencies`。
+确认目标项目仓库列表包含对应仓库（Maven Central 或 `mavenLocal()`），并确认版本号是 `0.1.0`。如果仍解析到旧文件，可使用 `--refresh-dependencies` 刷新依赖缓存。
 
 ### 示例启动时报“请先设置环境变量 KOOK_TOKEN”
 

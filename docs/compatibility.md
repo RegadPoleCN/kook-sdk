@@ -8,7 +8,7 @@
 
 - patch 版本（如 `0.1.1`）：不删除、不修改已有公开 API，只做兼容性修复与新增。
 - minor 版本（如 `0.2.0`）：可以新增公开 API。
-- 1.0.0 之前允许不兼容变更：必须写入 `CHANGELOG.md` 并提升 minor 版本，不得在 patch 版本中进行。
+- 1.0.0 之前允许不兼容变更：必须写入 [CHANGELOG.md](../CHANGELOG.md) 并提升 minor 版本，不得在 patch 版本中进行。
 
 ## 1.0.0 起
 
@@ -24,4 +24,4 @@
 
 ## 保障方式
 
-五个 Kotlin 模块（kook-core、kook-http、kook-gateway、kook-webhook、kook-framework）启用了 `explicitApi()` 编译模式，公开声明必须显式标注可见性。项目没有接入 binary-compatibility-validator，也没有 `apiCheck` 或 `apiDump` 自动门禁；兼容性由代码审查与发布流程人工维护，**非自动保证**。升级前请阅读 CHANGELOG 与对应版本的发布说明。
+五个 Kotlin 模块（kook-core、kook-http、kook-gateway、kook-webhook、kook-framework）启用了 `explicitApi()` 编译模式，公开声明必须显式标注可见性。项目没有接入 binary-compatibility-validator，也没有 `apiCheck` 或 `apiDump` 自动门禁；兼容性由代码审查与发布流程人工维护，**非自动保证**。升级前请阅读 [CHANGELOG.md](../CHANGELOG.md) 与对应版本的发布说明。

@@ -224,7 +224,7 @@ node tools/gen-java.mjs
 ./gradlew publishToMavenLocal
 ```
 
-产物进入 `~/.m2/repository/top/regadpole/kook/`，坐标 `top.regadpole.kook:<module>:0.1.0-SNAPSHOT`。
+产物进入 `~/.m2/repository/top/regadpole/kook/`，坐标 `top.regadpole.kook:<module>:0.1.0`。
 
 ### 发布到暂存目录
 
@@ -261,11 +261,20 @@ Maven Central 发布使用 GradleUp NMCP 聚合上传：
 
 不要把任何值写进项目内 `gradle.properties`、`local.properties`，也不要用 `-P` 在命令行上传。普通 `./gradlew build` 不需要这些属性。
 
+### 0.1.0 发布说明
+
+最小发布清单：测试 → staging → Portal → tag。
+
+1. **测试**：在干净工作区运行 `./gradlew clean build`，确认 246 个测试全部通过；运行 `./gradlew checkDocs`。
+2. **staging**：运行 `./gradlew publishAllPublicationsToStagingRepository`，确认六个代码模块各有 jar、sources、javadoc，`kook-bom` 只有 POM；配置签名凭据后每个制品还应有 `.asc`。
+3. **Portal**：确认 GitHub `release` environment 的四个 secret 已按上表配置。在 release commit 上创建并推送 `v0.1.0` tag 后，`.github/workflows/release.yml` 会运行 `./gradlew clean build`、`./gradlew publishAggregationToCentralPortal` 上传 Maven Central，并用 `CHANGELOG.md` 创建 GitHub Release。本地配置好凭据时也可手动运行 `./gradlew publishAggregationToCentralPortal`。
+4. **tag**：`git tag -a v0.1.0 -m "kook-sdk 0.1.0"`，然后 `git push origin v0.1.0`。确认 workflow 成功、Central Portal 的 deployment 通过校验、GitHub Release notes 与 `CHANGELOG.md` 一致；tag 后不再修改已发布提交。
+
 ### 当前状态
 
-- 版本为 `0.1.0-SNAPSHOT`。
-- 发布配置（POM、sources、javadoc、签名、staging、NMCP Central Portal）已就绪；尚未实际执行发布。
-- GitHub Actions 运行跨平台 CI（`.github/workflows/ci.yml`，Ubuntu / Windows / macOS）并每晚运行 `:kook-gateway:slowTest`（`.github/workflows/nightly.yml`）。提交前仍可在本地运行同一套检查。
+- 当前版本为 `0.1.0`（首个公开版本，2026-12-25，见 [CHANGELOG](../CHANGELOG.md)）。
+- 发布配置（POM、sources、javadoc、签名、staging、NMCP Central Portal）已就绪；由 `v*` tag 触发的 `.github/workflows/release.yml` 执行发布。
+- GitHub Actions 运行跨平台 CI（`.github/workflows/ci.yml`，Ubuntu / Windows / macOS）并每晚运行 `:kook-gateway:slowTest`（`.github/workflows/nightly.yml`）；推送 `v*` tag 时运行 Release 工作流。提交前仍可在本地运行同一套检查。
 
 ## 文档维护
 

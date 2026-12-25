@@ -10,14 +10,14 @@
 
 ```kotlin
 dependencies {
-    implementation("top.regadpole.kook:kook-java:0.1.0-SNAPSHOT")
+    implementation("top.regadpole.kook:kook-java:0.1.0")
 }
 ```
 
 还需要 `kook-webhook` 时单独加：
 
 ```kotlin
-implementation("top.regadpole.kook:kook-webhook:0.1.0-SNAPSHOT")
+implementation("top.regadpole.kook:kook-webhook:0.1.0")
 ```
 
 Java 21 编译，运行时需要 Kotlin 标准库（由 Gradle 传递）。安装方式见[安装与构建](installation.md)。

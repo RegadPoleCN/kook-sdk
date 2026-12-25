@@ -1,8 +1,8 @@
 # KOOK SDK
 
-Kotlin/JVM 的 KOOK 开放平台 SDK，覆盖 HTTP API、WebSocket 网关、Webhook、事件总线、命令、会话、卡片消息与 Java 互操作。当前版本 `0.1.0-SNAPSHOT`，要求 JDK 21，使用 AGPL-3.0-or-later 许可证。
+Kotlin/JVM 的 KOOK 开放平台 SDK，覆盖 HTTP API、WebSocket 网关、Webhook、事件总线、命令、会话、卡片消息与 Java 互操作。当前版本 `0.1.0`，要求 JDK 21，使用 AGPL-3.0-or-later 许可证。
 
-[文档索引](docs/README.md) · [快速开始](docs/quickstart.md) · [示例项目](examples/)
+[文档索引](docs/README.md) · [快速开始](docs/quickstart.md) · [示例项目](examples/) · [更新日志](CHANGELOG.md)
 
 ## 特性
 
@@ -36,7 +36,7 @@ Kotlin/JVM 的 KOOK 开放平台 SDK，覆盖 HTTP API、WebSocket 网关、Webh
 
 ## 安装
 
-SDK 支持 Maven Central 发布（NMCP 聚合发布，配置见[开发指南](docs/development.md#maven-central-发布凭据与签名)），当前尚未实际发布。也可以从源码构建：
+SDK 的 0.1.0 版本通过 Maven Central 发布（GradleUp NMCP 聚合上传，流程见[开发指南](docs/development.md#maven-central-发布凭据与签名)）。也可以从源码构建：
 
 ```bash
 git clone https://github.com/RegadPoleCN/kook-sdk.git kook-sdk
@@ -54,7 +54,7 @@ repositories {
 }
 
 dependencies {
-    implementation(platform("top.regadpole.kook:kook-bom:0.1.0-SNAPSHOT"))
+    implementation(platform("top.regadpole.kook:kook-bom:0.1.0"))
     implementation("top.regadpole.kook:kook-framework")
 }
 ```

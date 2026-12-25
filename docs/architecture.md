@@ -233,7 +233,7 @@ KOOK 契约的类型冲突必须在模型层消化，不能散落到调用方：
 - `EntityCache` 只缓存服务器与频道，不是完整数据库；缓存未命中时命令的 `channel`/`guild` 可能为 `null`。
 - 会话、调度器、缓存都是进程内状态；重启即丢失，不做持久化。
 - Webhook 只提供 JDK `HttpExchange` 适配器，其他框架需自行接 `WebhookHandler.handle`。
-- Maven Central 发布链路（NMCP）已配置，尚未实际发布；当前使用源码构建。
+- Maven Central 发布链路（NMCP）已配置，0.1.0 为首个发布版本，由 `.github/workflows/release.yml` 在推送 `v*` tag 时发布。
 - 六个代码模块都提供 javadoc jar：Kotlin 模块由 Dokka 生成，`kook-java` 由 Javadoc 生成。
 
 ---
