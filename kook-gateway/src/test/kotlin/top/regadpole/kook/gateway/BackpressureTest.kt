@@ -32,6 +32,25 @@ internal class BackpressureTest {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var gateway: KookGateway? = null
 
+    /**
+     * 等丢失明细真的落到环形缓冲里再取。
+     *
+     * `lossCount` 是 LongAdder，`recordLoss` 先加计数、后写槽位，二者不是原子的；
+     * 只看计数会偶尔在读到非零后 drain 到空列表。反复 drain 累计到目标记录为止。
+     */
+    private suspend fun awaitLosses(
+        journal: EventJournal,
+        timeoutMs: Long = 10_000,
+        enough: (List<EventLoss>) -> Boolean,
+    ): List<EventLoss> = withTimeout(timeoutMs) {
+        val collected = mutableListOf<EventLoss>()
+        while (!enough(collected)) {
+            collected += journal.drain()
+            delay(10)
+        }
+        collected
+    }
+
     @AfterEach
     fun tearDown() = runBlocking {
         gateway?.stop()
@@ -70,10 +89,10 @@ internal class BackpressureTest {
         gw.start(scope)
 
         // 等读循环把 100 帧全吐完。
-        withTimeout(10_000) {
-            while (gw.journal.lossCount < 90L) delay(10)
+        val losses = awaitLosses(gw.journal) { list ->
+            list.count { it.reason == LossReason.QUEUE_OVERFLOW } >= 90
         }
-        val overflow = gw.journal.drain().count { it.reason == LossReason.QUEUE_OVERFLOW }
+        val overflow = losses.count { it.reason == LossReason.QUEUE_OVERFLOW }
         assertTrue(overflow >= 90, "QUEUE_OVERFLOW 应接近 99，实际 " + overflow)
         // 记账数 + 处理数 ≈ 总数，没有凭空消失的事件。
         assertTrue(handled.get() + overflow <= 100)
@@ -161,10 +180,10 @@ internal class BackpressureTest {
         gateway = gw
         gw.start(scope)
 
-        withTimeout(10_000) {
-            while (gw.journal.lossCount == 0L) delay(10)
+        val losses = awaitLosses(gw.journal) { list ->
+            list.any { it.reason == LossReason.HANDLER_TIMEOUT }
         }
-        assertTrue(gw.journal.drain().any { it.reason == LossReason.HANDLER_TIMEOUT })
+        assertTrue(losses.any { it.reason == LossReason.HANDLER_TIMEOUT })
     }
 
     @Test
@@ -196,11 +215,16 @@ internal class BackpressureTest {
         gateway = gw
         gw.start(scope)
 
+        // 中断标志在 handler 的 catch 里先置位，HANDLER_TIMEOUT 要等 dispatchWithTimeout 的
+        // 恢复路径才记账：必须分别等两件事都发生，不能任一发生就退出等待。
         withTimeout(10_000) {
-            while (!interrupted.get() && gw.journal.lossCount == 0L) delay(10)
+            while (!interrupted.get()) delay(10)
+        }
+        val losses = awaitLosses(gw.journal) { list ->
+            list.any { it.reason == LossReason.HANDLER_TIMEOUT }
         }
         assertTrue(interrupted.get(), "阻塞 handler 应收到 InterruptedException")
-        assertTrue(gw.journal.drain().any { it.reason == LossReason.HANDLER_TIMEOUT })
+        assertTrue(losses.any { it.reason == LossReason.HANDLER_TIMEOUT })
     }
 
     @Test

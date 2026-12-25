@@ -8,6 +8,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNotSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.util.concurrent.CopyOnWriteArrayList
@@ -51,10 +52,22 @@ internal class KookDispatchersTest {
                 launch(dispatchers.gateway) { threads += Thread.currentThread() }
             }
             jobs.joinAll()
-            val distinct = threads.map { it.name }.distinct()
+            // 按 Thread 对象判同，不按线程名。Gradle 的 Test 任务默认开断言，
+            // kotlinx.coroutines 检测到断言后会启用 DEBUG 的 CoroutineId，把正在跑协程的
+            // 线程名临时改成 "kook-gateway @coroutine#N"；joinAll 返回时最后一帧可能还没恢复。
+            val distinct = threads.distinct()
             assertEquals(1, distinct.size, "gateway 必须固定在一个线程上，实际 " + distinct)
-            assertEquals("kook-gateway", distinct.first())
+            assertEquals("kook-gateway", distinct.single().name.substringBefore(" @coroutine#"))
             assertFalse(threads.first().isVirtual, "网关线程应当是平台线程，便于 jstack 定位")
+
+            val another = KookDispatchers.defaults()
+            try {
+                val otherThreads = CopyOnWriteArrayList<Thread>()
+                launch(another.gateway) { otherThreads += Thread.currentThread() }.join()
+                assertNotSame(threads.first(), otherThreads.single(), "每个 dispatcher 的 gateway 线程不应共享")
+            } finally {
+                another.close()
+            }
         } finally {
             dispatchers.close()
         }

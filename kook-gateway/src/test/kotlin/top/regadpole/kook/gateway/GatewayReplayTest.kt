@@ -106,11 +106,16 @@ internal class GatewayReplayTest {
         }
         val gw = start(ws, received = received)
 
-        // 等它真的收到 RECONNECT 并记账。
-        withTimeout(5_000) {
-            while (gw.journal.lossCount == 0L) delay(10)
+        // 等它真的收到 RECONNECT 并记账。注意先到的 sn=2 会先记一条 SN_GAP，
+        // 不能只等 lossCount 非零（那会被 SN_GAP 提前解锁），要等到 SESSION_RESET。
+        val losses = withTimeout(5_000) {
+            val collected = mutableListOf<EventLoss>()
+            while (collected.none { it.reason == LossReason.SESSION_RESET }) {
+                collected += gw.journal.drain()
+                delay(10)
+            }
+            collected
         }
-        val losses = gw.journal.drain()
         assertTrue(losses.any { it.reason == LossReason.SESSION_RESET })
         // 挂起的 sn=2 没有被交付。
         assertTrue(received.none { it is MessageEvent && it.msgId == "m2" })
