@@ -125,7 +125,7 @@ public class QuotaAwareRateLimiter(
     public val quota: MessageQuota,
 ) : RateLimiter {
 
-    override suspend fun acquire(bucket: String) = acquire(bucket, temporary = false)
+    override suspend fun acquire(bucket: String): Unit = acquire(bucket, temporary = false)
 
     override suspend fun acquire(bucket: String, temporary: Boolean) {
         if (!quota.record(bucket, temporary)) {
@@ -138,7 +138,7 @@ public class QuotaAwareRateLimiter(
         delegate.acquire(bucket, temporary)
     }
 
-    override fun observe(headers: RateLimitHeaders) = delegate.observe(headers)
+    override fun observe(headers: RateLimitHeaders): Unit = delegate.observe(headers)
 
     override suspend fun onTooManyRequests(reset: Int): Boolean = delegate.onTooManyRequests(reset)
 }

@@ -199,7 +199,7 @@ public class CallbackEventJournal(
 
     override fun drain(): List<EventLoss> = delegate.drain()
 
-    override fun close() = delegate.close()
+    override fun close(): Unit = delegate.close()
 }
 
 /**

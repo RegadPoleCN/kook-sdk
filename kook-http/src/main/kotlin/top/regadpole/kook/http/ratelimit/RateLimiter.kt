@@ -64,9 +64,9 @@ public interface RateLimiter {
 
 /** 不限流的实现，给测试和「我自己管」的场景用。 */
 public object NoopRateLimiter : RateLimiter {
-    override suspend fun acquire(bucket: String) = Unit
+    override suspend fun acquire(bucket: String): Unit = Unit
 
-    override fun observe(headers: RateLimitHeaders) = Unit
+    override fun observe(headers: RateLimitHeaders): Unit = Unit
 
     // 不管理额度不等于放弃重试：429 重试是 [KookHttp] 的职责，
     // 这里没有意见，所以放行。否决重试会让「不限流」变成「一遇 429 就失败」。

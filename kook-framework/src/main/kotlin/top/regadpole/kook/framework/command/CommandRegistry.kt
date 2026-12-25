@@ -160,5 +160,5 @@ public class CommandRegistry {
     }
 
     /** 清空全部命令。 */
-    public fun clear() = commands.clear()
+    public fun clear(): Unit = commands.clear()
 }

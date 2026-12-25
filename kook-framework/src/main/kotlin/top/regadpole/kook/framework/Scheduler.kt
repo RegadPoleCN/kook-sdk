@@ -33,7 +33,7 @@ public class Scheduler(@PublishedApi internal val scope: CoroutineScope) {
             job.cancel()
         }
 
-        override fun close() = cancel()
+        override fun close(): Unit = cancel()
     }
 
     /**
@@ -210,4 +210,3 @@ public fun Scheduler.scheduleCron(
     }
     return Scheduler.Task(job)
 }
-

@@ -28,7 +28,7 @@ subprojects {
             compilerOptions {
                 jvmTarget.set(JvmTarget.JVM_21)
                 freeCompilerArgs.addAll("-jvm-default=no-compatibility")
-                // 显式 API 模式由 kook-core 单独开启；其余模块内部实现不需要
+                // 全部 Kotlin 模块开启显式 API 模式
             }
         }
     }

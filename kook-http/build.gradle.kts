@@ -14,6 +14,10 @@ dependencies {
     testRuntimeOnly(libs.junit.platform.launcher)
 }
 
+kotlin {
+    explicitApi()
+}
+
 // 真实 KOOK API 冒烟测试：单独源集，默认不进 build。
 val integrationTest = sourceSets.create("integrationTest") {
     compileClasspath += sourceSets["main"].output + configurations["testRuntimeClasspath"]
