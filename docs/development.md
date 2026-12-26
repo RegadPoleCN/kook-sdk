@@ -88,8 +88,6 @@ kook-xxx/src/test/kotlin/top/regadpole/kook/xxx/
 - Detekt：各 Kotlin 模块的 `build/reports/detekt/detekt.html` 与 `detekt.xml`。Detekt 只报告问题（`ignoreFailures = true`），不会让 check 失败。
 - Kover：六个代码模块的 `build/reports/kover/html/index.html` 与 `report.xml`，只生成覆盖率报告，不设阈值。
 
-依赖验证信息位于 `gradle/verification-metadata.xml`，Gradle 解析依赖时会按其中的 SHA-256 校验。
-
 根构建对七个模块应用 `maven-publish`；Maven Central 发布使用 NMCP，凭据与签名配置见本文「发布」一节。
 
 ## 测试
